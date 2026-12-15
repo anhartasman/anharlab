@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika Dasar — Anhar Lab</title>
+<meta name="description" content="Matematika dasar kelas 1 SD yang interaktif: materi bertahap, alat peraga, dan latihan soal dengan pembahasan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef8ff; --card:#fff; --ink:#0f172a; --muted:#475569; --faint:#94a3b8; --line:#dbeafe;
+  --sky:#0ea5e9; --sky-d:#0369a1; --sky-s:#e0f2fe; --yel:#facc15; --yel-s:#fef9c3; --org:#f97316;
+  --pink:#f43f5e; --pink-s:#ffe4e6; --grn:#10b981; --grn-s:#d1fae5; --vio:#8b5cf6; --vio-s:#ede9fe;
+  --r:22px; --shadow:0 10px 30px -12px rgba(2,132,199,.25); --u:30px;
+  --fh:"Baloo 2",system-ui,sans-serif; --fb:"Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--fb);color:var(--ink);background:var(--bg);background-image:radial-gradient(#cfe9fb 1.2px,transparent 1.2px);background-size:22px 22px;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px var(--fh)}
+.brand .logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--vio));color:#fff;font-size:20px;box-shadow:var(--shadow)}
+.crumb{color:var(--muted);font-weight:700}
+.crumb b{color:var(--sky-d)}
+.top .sp{flex:1}
+.tbtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:7px 12px;font-weight:800;display:inline-flex;gap:6px;align-items:center;text-decoration:none;transition:.15s}
+.tbtn:hover{border-color:var(--sky);transform:translateY(-1px)}
+.tbtn.off{opacity:.55}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:22px;max-width:1500px;margin:0 auto}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.side h3{font:800 13px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:6px 8px 10px}
+.tlist{display:flex;flex-direction:column;gap:6px}
+.titem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;border:2px solid transparent;background:transparent;text-align:left;font-weight:800;color:var(--muted);transition:.15s}
+.titem .em{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#fff;box-shadow:0 2px 0 var(--line);flex:none}
+.titem .no{font:700 12px var(--fh);color:var(--faint);margin-left:auto}
+.titem:hover{background:#fff}
+.titem.on{background:#fff;border-color:var(--c,var(--sky));color:var(--ink);box-shadow:var(--shadow)}
+.titem.on .em{background:var(--c,var(--sky));color:#fff;box-shadow:none}
+.titem.mix{margin-top:8px;background:linear-gradient(135deg,var(--yel-s),#fff);border-color:#fde68a}
+main{min-width:0}
+.head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head .big{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:var(--c);box-shadow:0 8px 0 rgba(0,0,0,.08);color:#fff}
+.head small{font-weight:800;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.head h1{font:800 clamp(26px,3.4vw,40px)/1.05 var(--fh);margin:2px 0 0}
+.tabs{margin-left:auto;display:flex;gap:6px;background:#fff;padding:6px;border-radius:18px;box-shadow:var(--shadow)}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:13px;font-weight:800;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tab kbd{font:700 10px var(--fb);opacity:.5;border:1px solid currentColor;border-radius:5px;padding:0 4px}
+.tab.on{background:var(--c);color:#fff}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;border:2px solid #fff}
+.panel{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.55;margin:0 0 14px;font-weight:600}
+.lead b{color:var(--c)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.tips li{background:#fff;border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.45;border-left:6px solid var(--c);box-shadow:0 4px 0 var(--line)}
+.ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font:800 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c);padding:5px 10px;border-radius:99px}
+.ex-title{font:800 26px var(--fh)}
+.btn{border:0;border-radius:14px;padding:10px 16px;font-weight:800;background:var(--c,var(--sky));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:.12s;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.ml{margin-left:auto}
+.stage{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#f8fcff,#fff);border:2px dashed var(--line)}
+.say{font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.5;margin:14px 2px;min-height:2.6em}
+.say b{color:var(--c);font-size:1.1em}
+.ex-nav{display:flex;align-items:center;gap:12px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);transition:.2s;cursor:pointer}
+.dots i.on{background:var(--c);transform:scale(1.25)}
+.dots i.done{background:var(--c);opacity:.45}
+.eq{font:800 clamp(40px,6vw,72px)/1 var(--fh);letter-spacing:.02em;display:flex;gap:.3em;align-items:center;flex-wrap:wrap;justify-content:center}
+.eq .r{color:var(--c)}
+.eq .q{color:var(--faint)}
+.eq.md{font-size:clamp(28px,4vw,44px)}
+/* number line */
+.nl{width:100%;max-width:900px;height:auto;overflow:visible}
+.nl .axis{stroke:#334155;stroke-width:3;stroke-linecap:round}
+.nl .tick{stroke:#334155;stroke-width:2}
+.nl .lab{font:700 15px var(--fh);fill:#334155;text-anchor:middle}
+.nl .hl-y{fill:var(--yel)}.nl .hl-g{fill:#6ee7b7}.nl .hl-b{fill:#7dd3fc}.nl .hl-p{fill:#fda4af}
+.nl .hop{fill:none;stroke:var(--org);stroke-width:3;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .35s forwards}
+.nl .hopl{font:800 12px var(--fh);fill:var(--org);text-anchor:middle;opacity:0;animation:fade .3s forwards}
+.nl .frog{font-size:26px;text-anchor:middle;transition:transform .4s}
+.nl .clk{cursor:pointer}
+.nl .clk:hover circle.hit{fill:var(--sky-s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+/* ten frames */
+.frames{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.frame{display:grid;grid-template-columns:repeat(5,40px);gap:5px;padding:7px;border:3px solid #334155;border-radius:10px;background:#fff}
+.frame span{width:40px;height:40px;border-radius:8px;border:2px dashed #cbd5e1;display:grid;place-items:center}
+.frame span.a::after,.frame span.b::after,.frame span.x::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--sky);animation:pin .25s ease backwards}
+.frame span.b::after{background:var(--org)}
+.frame span.x{position:relative}
+.frame span.x::after{background:#cbd5e1}
+.frame span.x::before{content:"✕";position:absolute;color:var(--pink);font:900 26px var(--fh);z-index:1}
+@keyframes pin{from{transform:scale(0)}}
+/* blocks */
+.b10{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;justify-content:center;min-height:60px}
+.rods{display:flex;gap:6px}
+.rod{display:flex;flex-direction:column-reverse;gap:2px;padding:3px;background:#1d4ed8;border-radius:6px;animation:pin .3s backwards}
+.rod i{width:20px;height:18px;background:#60a5fa;border-radius:3px}
+.units{display:grid;grid-template-columns:repeat(3,24px);gap:4px;align-content:end}
+.unit{width:24px;height:24px;border-radius:5px;background:var(--org);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);animation:pin .3s backwards}
+.b10.hi-t .rod{outline:4px solid var(--yel);outline-offset:3px}
+.b10.hi-o .unit{outline:3px solid var(--yel);outline-offset:2px}
+.tc{color:#1d4ed8}.oc{color:var(--org)}
+/* controls */
+.prak{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.ctrls{display:flex;flex-direction:column;gap:12px}
+.ctrls h4{margin:0;font:800 18px var(--fh)}
+.ctl{display:grid;grid-template-columns:1fr 40px 40px 40px;gap:6px;align-items:center;background:#f8fcff;border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.ctl .ctl-l{grid-column:1/-1;font-weight:800;color:var(--muted);font-size:14px}
+.ctl input{grid-column:1/2;grid-row:2;accent-color:var(--c);width:100%}
+.ctl output{font:800 24px var(--fh);text-align:center;color:var(--c)}
+.ctl-b{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 22px var(--fh);line-height:1}
+.ctl-b:hover{border-color:var(--c)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:44px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font-weight:800}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.note{background:var(--yel-s);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.45;font-size:15px}
+.big-n{font:800 clamp(64px,10vw,120px)/1 var(--fh)}
+.flip{min-width:110px;padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:#fff;text-align:center;cursor:pointer;transition:.2s}
+.flip small{display:block;font-weight:800;color:var(--muted);font-size:13px}
+.flip b{font:800 42px/1.1 var(--fh)}
+.flip.hid b{color:var(--faint)}
+.flip:hover{transform:translateY(-2px)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.emo{font-size:34px;line-height:1;display:inline-block}
+.items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px}
+.it{position:relative;font-size:38px;line-height:1;padding:4px;border-radius:12px;cursor:pointer;transition:.15s;user-select:none;background:none;border:0}
+.it:hover{transform:scale(1.1)}
+.it.done{background:var(--grn-s)}
+.it .badge{position:absolute;top:-6px;right:-6px;background:var(--grn);color:#fff;font:800 13px/22px var(--fh);min-width:22px;height:22px;border-radius:99px;text-align:center;animation:pin .2s}
+.it.gone{opacity:.25;filter:grayscale(1)}
+.group{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:18px;background:#fff;border:2px solid var(--line);min-width:120px}
+.group .cnt{font:800 34px var(--fh);color:var(--c)}
+.pair{display:inline-flex;gap:2px;padding:6px 8px;border:3px solid var(--grn);border-radius:16px;background:var(--grn-s);font-size:30px;animation:pin .3s backwards}
+.pair.solo{border-color:var(--pink);border-style:dashed;background:var(--pink-s)}
+.grid20{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px}
+.grid20 button{border:2px solid var(--line);background:#fff;border-radius:10px;font:800 18px var(--fh);padding:6px 0}
+.grid20.col button.ev{background:#dbeafe;border-color:#93c5fd}
+.grid20.col button.od{background:#ffedd5;border-color:#fdba74}
+.grid20 button.on{outline:3px solid var(--ink)}
+.story{font-size:clamp(19px,1.8vw,24px);line-height:1.6;font-weight:700;max-width:760px;text-align:center}
+.story .kw{border-radius:8px;padding:0 4px;transition:.2s}
+.story.kws .kw.add{background:#bbf7d0;box-shadow:0 0 0 2px var(--grn)}
+.story.kws .kw.sub{background:#fecdd3;box-shadow:0 0 0 2px var(--pink)}
+.tower{display:flex;flex-direction:column-reverse;gap:3px;align-items:center;min-height:40px}
+.tower i{width:44px;height:16px;border-radius:5px;background:var(--c2,var(--sky));box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);animation:pin .2s backwards}
+.cmp-sym{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:800 64px var(--fh);background:var(--yel-s);border:4px solid var(--yel);transition:.2s}
+.cmp-sym.hid{color:var(--faint);background:#f1f5f9;border-color:#e2e8f0}
+.seq{display:flex;align-items:flex-end;gap:0;flex-wrap:wrap;justify-content:center}
+.seq .sv{display:flex;flex-direction:column;align-items:center}
+.seq .hopx{font:800 16px var(--fh);color:var(--org);height:26px;display:flex;align-items:center;padding:0 4px}
+.seq .hopx::before{content:"";width:34px;height:16px;border:3px solid var(--org);border-bottom:0;border-radius:30px 30px 0 0;margin-right:2px}
+.shape-svg{width:min(360px,80vw);height:auto}
+.shape-svg .side{stroke:#334155;stroke-width:6;stroke-linecap:round;cursor:pointer;transition:.15s}
+.shape-svg .side.hi{stroke:var(--pink);stroke-width:10}
+.shape-svg .corner{fill:#fff;stroke:#334155;stroke-width:3;cursor:pointer}
+.shape-svg .corner.hi{fill:var(--yel);stroke:var(--org)}
+.shape-svg .num{font:800 20px var(--fh);fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800}
+.lv{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;max-width:560px}
+.lv-row{display:flex;align-items:center;gap:10px}
+.lv-row b{width:110px;font-weight:800;text-align:right;flex:none}
+.lv-row svg{height:auto;display:block}
+.ruler{background-image:repeating-linear-gradient(90deg,#cbd5e1 0 2px,transparent 2px var(--u));padding-top:4px}
+.mv{display:flex;align-items:flex-end;gap:10px;padding:10px 20px;border-bottom:4px solid #334155}
+.mv svg{width:auto;display:block}
+.matches{display:flex;flex-direction:column-reverse}
+.match{width:9px;height:var(--u);position:relative;display:block}
+.match::before{content:"";position:absolute;inset:2px 1px 0;background:#e9c58a;border-radius:2px;box-shadow:inset -2px 0 0 #c99a55}
+.match::after{content:"";position:absolute;left:-1px;top:-1px;width:11px;height:9px;border-radius:50% 50% 40% 40%;background:#dc2626}
+.match.in{animation:pin .25s backwards}
+/* quiz */
+.qz-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.qdots i.now{background:var(--c);transform:scale(1.25)}
+.qdots i.ok{background:var(--grn)}
+.qdots i.bad{background:var(--pink)}
+.qcard{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.qtag{font-weight:800;font-size:13px;background:var(--sky-s);color:var(--sky-d);padding:4px 12px;border-radius:99px}
+.qprompt{font:800 clamp(38px,5vw,60px)/1.15 var(--fh);overflow-wrap:anywhere}
+.qprompt.long{font:700 clamp(20px,2vw,26px)/1.5 var(--fb);max-width:720px}
+.qinst{margin:0;font-weight:800;color:var(--muted);font-size:18px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:720px}
+.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch{border:3px solid var(--line);background:#fff;border-radius:18px;padding:14px 12px;font:800 clamp(20px,2.2vw,28px)/1.2 var(--fh);box-shadow:0 5px 0 var(--line);transition:.12s;position:relative}
+.ch:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px)}
+.ch kbd{position:absolute;left:10px;top:8px;font:700 11px var(--fb);color:var(--faint)}
+.ch.ok{background:var(--grn-s);border-color:var(--grn);box-shadow:0 5px 0 #6ee7b7;animation:bump .4s}
+.ch.bad{background:var(--pink-s);border-color:var(--pink);box-shadow:0 5px 0 #fda4af;animation:shake .4s}
+.ch:disabled{cursor:default}
+@keyframes bump{50%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fb{width:100%;max-width:720px;border-radius:18px;padding:14px 16px;text-align:left;font-weight:700;line-height:1.5;display:flex;gap:12px;align-items:center;animation:pop .3s}
+.fb.ok{background:var(--grn-s);border:2px solid #6ee7b7}
+.fb.bad{background:var(--yel-s);border:2px solid #fde68a}
+.fb .ico{font-size:34px}
+.fb .txt{flex:1}
+.fb .txt b{display:block;font:800 20px var(--fh)}
+.result{text-align:center}
+.stars{font-size:54px;letter-spacing:6px}
+.stars .off{filter:grayscale(1);opacity:.3}
+.score{font:800 64px var(--fh);color:var(--c)}
+.review{display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:16px}
+.rv{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:#f8fafc;border-left:6px solid var(--grn);font-weight:600;line-height:1.45}
+.rv.bad{border-color:var(--pink)}
+.rv .q{font-weight:800}
+.rv small{display:block;color:var(--muted)}
+.qset{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;color:var(--muted)}
+.qset .seg button{flex:none;padding:5px 12px}
+.mixgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px 0}
+.mixgrid label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+.mixgrid label:has(input:checked){border-color:var(--sky);background:var(--sky-s)}
+.mixgrid input{width:20px;height:20px;accent-color:var(--sky)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:1100px){.prak{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding:12px}
+  .side{position:static;max-height:none}
+  .side h3{display:none}
+  .tlist{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .titem{flex:none}.titem .no{display:none}
+  .tabs{margin-left:0;width:100%}.tab{flex:1;justify-content:center}
+  .crumb{display:none}
+  .frame{grid-template-columns:repeat(5,30px)}.frame span{width:30px;height:30px}
+  .frame span.a::after,.frame span.b::after,.frame span.x::after{width:20px;height:20px}
+  :root{--u:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="logo">🧪</span>Anhar Lab</a>
+  <span class="crumb">/ <b>Matematika Dasar</b></span>
+  <span class="sp"></span>
+  <button class="tbtn" id="sndBtn" title="Suara benar/salah">🔊 <span>Suara</span></button>
+  <button class="tbtn" id="fsBtn" title="Layar penuh (F)">⛶ <span>Layar</span></button>
+  <a class="tbtn" href="../">🏠 <span>Beranda</span></a>
+</header>
+<div class="layout">
+  <aside class="side"><h3>Materi kelas 1 SD</h3><nav class="tlist" id="tlist"></nav></aside>
+  <main id="main"></main>
+</div>
+
+<script>
+"use strict";
+/* ================= utils ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = (a) => a[rnd(0, a.length - 1)];
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = rnd(0, i); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const rep = (v, n) => Array.from({ length: Math.max(0, n) }, () => v);
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function perms(items) { if (items.length <= 1) return [items]; const out = []; items.forEach((it, i) => { for (const p of perms([...items.slice(0, i), ...items.slice(i + 1)])) out.push([it, ...p]); }); return out; }
+function buildChoices(correct, pool, n = 4) {
+  const d = shuffle([...new Set(pool)].filter((x) => x !== correct)).slice(0, n - 1);
+  const v = shuffle([correct, ...d]);
+  return { choices: v.map(String), correctIndex: v.indexOf(correct) };
+}
+const KIDS = ["Budi", "Ani", "Siti", "Dodi", "Rina"];
+const CMP_LABEL = { ">": "Lebih besar", "<": "Lebih kecil", "=": "Sama besar" };
+function compareNumbers(min, max) {
+  const a = rnd(min, max); let b = a;
+  if (Math.random() >= 0.2) { do { b = rnd(min, max); } while (b === a); }
+  return { a, b, symbol: a > b ? ">" : a < b ? "<" : "=" };
+}
+const UNIT_W = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan"];
+function numName(n) {
+  if (n < 10) return UNIT_W[n];
+  if (n === 10) return "sepuluh";
+  if (n === 11) return "sebelas";
+  if (n < 20) return `${UNIT_W[n - 10]} belas`;
+  if (n === 100) return "seratus";
+  const t = Math.floor(n / 10), o = n % 10;
+  return o === 0 ? `${UNIT_W[t]} puluh` : `${UNIT_W[t]} puluh ${UNIT_W[o]}`;
+}
+
+/* ================= sound & speech ================= */
+let SOUND = localStorage.getItem("anharlab.mtk.sound") !== "0";
+let actx = null;
+function tone(f, t, d, type = "sine", v = 0.2) {
+  const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(v, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + t + d);
+  o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + d);
+}
+function sfx(kind) {
+  if (!SOUND) return;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch { return; }
+  if (kind === "ok") { tone(523.25, 0, .12); tone(659.25, .1, .12); tone(783.99, .2, .22); }
+  else if (kind === "bad") { tone(220, 0, .25, "sawtooth", .15); tone(196, .15, .3, "sawtooth", .15); }
+  else if (kind === "pop") tone(660 + Math.random() * 300, 0, .08, "triangle", .12);
+  else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .25));
+}
+function speak(t) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "id-ID"; u.rate = .85; speechSynthesis.speak(u);
+}
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  const cs = ["#0ea5e9", "#facc15", "#f43f5e", "#10b981", "#8b5cf6", "#f97316"];
+  for (let i = 0; i < 90; i++) { const p = document.createElement("i"); p.style.left = Math.random() * 100 + "%"; p.style.background = pick(cs); p.style.animationDelay = Math.random() * .8 + "s"; p.style.animationDuration = 1.8 + Math.random() * 1.6 + "s"; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
+}
+
+/* ================= visual builders ================= */
+function nline(min, max, o = {}) {
+  const W = 860, pad = 26, n = max - min, st = (W - 2 * pad) / n, y = 78, X = (v) => pad + (v - min) * st;
+  const hl = o.hl || {}, hops = o.hops || [];
+  let s = `<svg class="nl" viewBox="0 0 ${W} 120">`;
+  s += `<line class="axis" x1="${pad - 14}" y1="${y}" x2="${W - pad + 14}" y2="${y}"/>`;
+  for (let v = min; v <= max; v++) {
+    s += `<g class="${o.clickable ? "clk" : ""}" data-v="${v}">`;
+    if (o.clickable) s += `<circle class="hit" cx="${X(v)}" cy="${y + 20}" r="15" fill="transparent"/>`;
+    if (hl[v]) s += `<circle class="hl-${hl[v]}" cx="${X(v)}" cy="${y + 22}" r="14"/>`;
+    s += `<line class="tick" x1="${X(v)}" y1="${y - 7}" x2="${X(v)}" y2="${y + 7}"/><text class="lab" x="${X(v)}" y="${y + 27}">${v}</text></g>`;
+  }
+  hops.forEach((h, i) => {
+    const x1 = X(h.from), x2 = X(h.to), mx = (x1 + x2) / 2, hh = Math.min(46, 16 + Math.abs(x2 - x1) * 0.35);
+    s += `<path class="hop" style="animation-delay:${i * (o.hopDelay ?? 0.16)}s" d="M${x1} ${y - 8} Q ${mx} ${y - 8 - hh * 2} ${x2} ${y - 8}"/>`;
+    if (h.label) s += `<text class="hopl" style="animation-delay:${i * (o.hopDelay ?? 0.16)}s" x="${mx}" y="${y - 12 - hh}">${h.label}</text>`;
+  });
+  if (o.frog != null) s += `<text class="frog" x="${X(o.frog)}" y="${y - 10}">🐸</text>`;
+  return s + "</svg>";
+}
+function frames(cells) {
+  const total = Math.max(10, Math.ceil(cells.length / 10) * 10); let s = '<div class="frames">';
+  for (let f = 0; f < total / 10; f++) { s += '<div class="frame">'; for (let i = 0; i < 10; i++) { const c = cells[f * 10 + i] || ""; s += `<span class="${c}" style="--d:${i}"></span>`; } s += "</div>"; }
+  return s + "</div>";
+}
+const rod = () => `<span class="rod">${"<i></i>".repeat(10)}</span>`;
+const b10 = (t, o, cls = "") => `<div class="b10 ${cls}"><div class="rods">${rep(0, t).map(rod).join("")}</div><div class="units">${'<span class="unit"></span>'.repeat(o)}</div></div>`;
+const eq = (parts, cls = "") => `<div class="eq ${cls}">${parts.map((p) => typeof p === "string" ? `<span>${p}</span>` : `<span class="${p[1]}">${p[0]}</span>`).join("")}</div>`;
+const tower = (n, c) => `<div class="tower" style="--c2:${c}">${'<i></i>'.repeat(n)}</div>`;
+
+const SHAPES = [
+  { id: "lingkaran", label: "Lingkaran", sides: 0, corners: 0, objects: [["jam dinding", "🕰️"], ["roda", "🛞"], ["koin", "🪙"], ["matahari", "☀️"]] },
+  { id: "oval", label: "Oval", sides: 0, corners: 0, objects: [["telur", "🥚"], ["daun", "🍃"]] },
+  { id: "segitiga", label: "Segitiga", sides: 3, corners: 3, objects: [["atap rumah", "🏠"], ["penggaris segitiga", "📐"], ["topi ulang tahun", "🥳"]] },
+  { id: "persegi", label: "Persegi", sides: 4, corners: 4, objects: [["papan catur", "♟️"], ["jendela", "🪟"], ["ubin lantai", "🔲"]] },
+  { id: "persegiPanjang", label: "Persegi Panjang", sides: 4, corners: 4, objects: [["buku", "📕"], ["pintu", "🚪"], ["papan tulis", "🧑‍🏫"]] },
+];
+const SHAPE_COLORS = ["#0ea5e9", "#f59e0b", "#f43f5e", "#10b981", "#8b5cf6"];
+const POLY = { segitiga: [[100, 14], [186, 166], [14, 166]], persegi: [[24, 10], [176, 10], [176, 162], [24, 162]], persegiPanjang: [[6, 38], [194, 38], [194, 140], [6, 140]] };
+function shapeSVG(id, color, o = {}) {
+  let s = `<svg class="shape-svg" viewBox="-10 -10 220 196">`;
+  if (id === "lingkaran") return s + `<circle cx="100" cy="88" r="82" fill="${color}" stroke="#334155" stroke-width="6"/></svg>`;
+  if (id === "oval") return s + `<ellipse cx="100" cy="88" rx="60" ry="86" fill="${color}" stroke="#334155" stroke-width="6"/></svg>`;
+  const P = POLY[id], sides = o.sides || [], corners = o.corners || [];
+  s += `<polygon points="${P.map((p) => p.join(",")).join(" ")}" fill="${color}"/>`;
+  P.forEach((p, i) => {
+    const q = P[(i + 1) % P.length], k = sides.indexOf(i);
+    s += `<line class="side ${k >= 0 ? "hi" : ""}" data-side="${i}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
+    if (k >= 0) { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, cx = 100, cy = 100, dx = mx - cx, dy = my - cy, L = Math.hypot(dx, dy) || 1; s += `<circle cx="${mx + dx / L * 22}" cy="${my + dy / L * 22}" r="14" fill="#fff" stroke="#f43f5e" stroke-width="3"/><text class="num" x="${mx + dx / L * 22}" y="${my + dy / L * 22}">${k + 1}</text>`; }
+  });
+  if (o.showCorners) P.forEach((p, i) => { const k = corners.indexOf(i); s += `<circle class="corner ${k >= 0 ? "hi" : ""}" data-corner="${i}" cx="${p[0]}" cy="${p[1]}" r="${k >= 0 ? 16 : 11}"/>`; if (k >= 0) s += `<text class="num" x="${p[0]}" y="${p[1] + 1}">${k + 1}</text>`; });
+  return s + "</svg>";
+}
+
+/* object icons (own simple drawings), uniformly scaled */
+const ICONS = {
+  buku: { w: 44, h: 56, svg: (c) => `<rect x="2" y="1" width="40" height="54" rx="4" fill="${c}"/><rect x="2" y="1" width="7" height="54" rx="3" fill="#0f172a" opacity=".25"/><rect x="15" y="12" width="20" height="6" rx="2" fill="#fff" opacity=".85"/>` },
+  pensilV: { w: 14, h: 100, svg: (c) => `<rect x="1" y="1" width="12" height="11" rx="2" fill="#f9a8d4"/><rect x="1" y="11" width="12" height="5" fill="#94a3b8"/><rect x="1" y="16" width="12" height="68" fill="${c}"/><polygon points="1,84 13,84 7,100" fill="#fde68a"/><polygon points="5.3,95 8.7,95 7,100" fill="#334155"/>` },
+  lilin: { w: 24, h: 70, svg: (c) => `<path d="M12 1c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12Z" fill="#fb923c"/><path d="M12 7c2 3 3 5 3 6.5a3 3 0 0 1-6 0C9 12 10 10 12 7Z" fill="#fde047"/><rect x="11" y="18" width="2" height="5" fill="#334155"/><rect x="3" y="22" width="18" height="48" rx="3" fill="${c}"/>` },
+  botolMinum: { w: 28, h: 74, svg: (c) => `<rect x="8" y="1" width="12" height="9" rx="2" fill="#334155"/><path d="M6 14c0-3 3-4 8-4s8 1 8 4v2c3 2 5 5 5 9v45a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V25c0-4 2-7 5-9Z" fill="${c}"/><rect x="5" y="32" width="18" height="16" rx="3" fill="#fff" opacity=".7"/>` },
+  pensil: { w: 100, h: 14, svg: (c) => `<polygon points="0,7 16,1 16,13" fill="#fde68a"/><polygon points="0,7 5,5.1 5,8.9" fill="#334155"/><rect x="16" y="1" width="68" height="12" fill="${c}"/><rect x="84" y="1" width="5" height="12" fill="#94a3b8"/><rect x="89" y="1" width="11" height="12" rx="2" fill="#f9a8d4"/>` },
+  sedotan: { w: 100, h: 8, svg: (c) => `<rect x="0" y="1" width="100" height="6" rx="3" fill="${c}"/>${range(0, 8).map((i) => `<rect x="${6 + i * 11}" y="1" width="4" height="6" fill="#fff" opacity=".7"/>`).join("")}` },
+  bus: { w: 100, h: 46, svg: (c) => `<rect x="1" y="2" width="98" height="34" rx="7" fill="${c}"/>${range(0, 5).map((i) => `<rect x="${7 + i * 15}" y="8" width="11" height="11" rx="2" fill="#e0f2fe"/>`).join("")}<rect x="86" y="8" width="9" height="20" rx="2" fill="#e0f2fe"/><circle cx="22" cy="37" r="8" fill="#1e293b"/><circle cx="78" cy="37" r="8" fill="#1e293b"/><circle cx="22" cy="37" r="3" fill="#cbd5e1"/><circle cx="78" cy="37" r="3" fill="#cbd5e1"/>` },
+  mobil: { w: 72, h: 36, svg: (c) => `<path d="M4 18h6l10-12h26l12 12h10a3 3 0 0 1 3 3v6H1v-6a3 3 0 0 1 3-3Z" fill="${c}"/><path d="M22 9h10v9H14ZM35 9h9l9 9H35Z" fill="#e0f2fe"/><circle cx="18" cy="28" r="7" fill="#1e293b"/><circle cx="54" cy="28" r="7" fill="#1e293b"/><circle cx="18" cy="28" r="2.6" fill="#cbd5e1"/><circle cx="54" cy="28" r="2.6" fill="#cbd5e1"/>` },
+  sepeda: { w: 62, h: 36, svg: (c) => `<circle cx="13" cy="23" r="11" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="49" cy="23" r="11" fill="none" stroke="#1e293b" stroke-width="3"/><path d="M13 23 24 10h18l7 13M24 10l8 13 10-13M20 5h9M42 10l-2-7h6" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>` },
+  kereta: { w: 124, h: 42, svg: (c) => `<rect x="1" y="6" width="56" height="26" rx="4" fill="${c}"/><rect x="62" y="10" width="44" height="22" rx="4" fill="${c}" opacity=".8"/><path d="M106 14h10l6 10v8h-16Z" fill="${c}"/><rect x="8" y="11" width="12" height="9" rx="2" fill="#e0f2fe"/><rect x="25" y="11" width="12" height="9" rx="2" fill="#e0f2fe"/><rect x="42" y="11" width="10" height="9" rx="2" fill="#e0f2fe"/><rect x="69" y="14" width="12" height="8" rx="2" fill="#e0f2fe"/><rect x="87" y="14" width="12" height="8" rx="2" fill="#e0f2fe"/>${[12, 44, 74, 98, 114].map((x) => `<circle cx="${x}" cy="35" r="6" fill="#1e293b"/>`).join("")}` },
+  truk: { w: 92, h: 44, svg: (c) => `<rect x="1" y="2" width="60" height="30" rx="3" fill="${c}"/><path d="M64 10h14l12 12v10H64Z" fill="${c}" opacity=".85"/><path d="M68 13h9l8 9H68Z" fill="#e0f2fe"/><circle cx="18" cy="35" r="7.5" fill="#1e293b"/><circle cx="76" cy="35" r="7.5" fill="#1e293b"/><circle cx="18" cy="35" r="2.8" fill="#cbd5e1"/><circle cx="76" cy="35" r="2.8" fill="#cbd5e1"/>` },
+  motor: { w: 58, h: 36, svg: (c) => `<circle cx="11" cy="25" r="9.5" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="47" cy="25" r="9.5" fill="none" stroke="#1e293b" stroke-width="4"/><path d="M14 14h20l8 9H20Z" fill="${c}"/><path d="M38 6l6 17M36 6h8" stroke="#334155" stroke-width="3" stroke-linecap="round"/><rect x="16" y="9" width="14" height="5" rx="2" fill="#1e293b"/>` },
+  penghapus: { w: 44, h: 20, svg: (c) => `<rect x="1" y="2" width="42" height="16" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="2" width="20" height="16" rx="4" fill="${c}"/>` },
+  klipKertas: { w: 34, h: 12, svg: (c) => `<path d="M30 4H7a3 3 0 0 0 0 6h22a1.6 1.6 0 0 0 0-3.2H10" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>` },
+};
+const iconSVG = (id, color, style) => { const ic = ICONS[id]; return `<svg viewBox="0 0 ${ic.w} ${ic.h}" style="${style}">${ic.svg(color)}</svg>`; };
+const measureVis = (id, color, units, showMatches = true) =>
+  `<div class="mv">${iconSVG(id, color, `height:calc(var(--u) * ${units})`)}<div class="matches" style="${showMatches ? "" : "visibility:hidden"}">${range(1, units).map((i) => `<span class="match in" style="animation-delay:${i * .08}s"></span>`).join("")}</div></div>`;
+const lenVis = (items, ruler = false) =>
+  `<div class="lv">${items.map((it) => `<div class="lv-row"><b>${esc(it.label)}</b><div class="${ruler ? "ruler" : ""}">${iconSVG(it.objectId, it.color, `width:calc(var(--u) * ${it.height})`)}</div></div>`).join("")}</div>`;
+
+/* ================= question generators (port of mymatika) ================= */
+const G = {};
+G.addition = () => {
+  const add = Math.random() < .5; let a, b, c;
+  if (add) { a = rnd(0, 20); b = rnd(0, 20 - a); c = a + b; } else { a = rnd(0, 20); b = rnd(0, a); c = a - b; }
+  const pool = [-2, -1, 1, 2, 3, -3].map((o) => c + o).filter((x) => x >= 0 && x <= 20);
+  return { prompt: `${a} ${add ? "+" : "-"} ${b} = ?`, instruction: "Berapakah hasil perhitungan soal di atas?", ...buildChoices(c, pool),
+    explanation: add ? `${a} + ${b} = ${c}, karena ${a} ditambah ${b} sama dengan ${c}.` : `${a} - ${b} = ${c}, karena ${a} dikurangi ${b} sama dengan ${c}.` };
+};
+G.comparison = () => {
+  if (Math.random() < .5) {
+    const { a, b, symbol } = compareNumbers(0, 20); const ch = shuffle([">", "<", "="]);
+    return { prompt: `${a} ... ${b}`, instruction: "Tanda yang tepat untuk soal di atas adalah?", choices: ch, correctIndex: ch.indexOf(symbol),
+      explanation: symbol === "=" ? `${a} sama dengan ${b}, jadi tandanya adalah =.` : symbol === ">" ? `${a} lebih besar dari ${b}, jadi tandanya adalah >.` : `${a} lebih kecil dari ${b}, jadi tandanya adalah <.` };
+  }
+  const [na, nb] = shuffle(KIDS).slice(0, 2), obj = pick(["permen", "mainan", "kelereng", "stiker", "kue"]);
+  const { a, b, symbol } = compareNumbers(1, 20), ch = shuffle(Object.values(CMP_LABEL));
+  const rel = symbol === "=" ? "sama banyak dengan" : symbol === ">" ? "lebih besar daripada" : "lebih kecil daripada";
+  return { prompt: `${na} punya ${a} ${obj}. ${nb} punya ${b} ${obj}.`, instruction: `Jumlah ${obj} ${na} dibandingkan ${nb}, bagaimana?`, choices: ch, correctIndex: ch.indexOf(CMP_LABEL[symbol]),
+    explanation: `${cap(obj)} ${na} (${a}) ${rel} ${obj} ${nb} (${b}).` };
+};
+G.ordering = () => {
+  const before = Math.random() < .5, n = before ? rnd(1, 20) : rnd(0, 19), c = before ? n - 1 : n + 1;
+  const pool = [n, c - 1, c + 1, c + 2, c - 2].filter((x) => x >= 0 && x <= 20);
+  return { prompt: before ? `Angka sebelum ${n} adalah?` : `Angka sesudah ${n} adalah?`, ...buildChoices(c, pool),
+    explanation: before ? `Angka sebelum ${n} adalah ${c}, karena ${c} tepat sebelum ${n} saat berhitung.` : `Angka sesudah ${n} adalah ${c}, karena ${c} tepat setelah ${n} saat berhitung.` };
+};
+G.parity = () => {
+  const even = Math.random() < .5, ok = (x) => (x % 2 === 0) === even;
+  let c = rnd(0, 20); if (!ok(c)) c = c < 20 ? c + 1 : c - 1;
+  const others = []; while (others.length < 3) { const x = rnd(0, 20); if (!ok(x) && !others.includes(x)) others.push(x); }
+  const v = shuffle([c, ...others]);
+  return { prompt: `Manakah bilangan ${even ? "genap" : "ganjil"}?`, choices: v.map(String), correctIndex: v.indexOf(c),
+    explanation: even ? `${c} adalah bilangan genap karena habis dibagi 2.` : `${c} adalah bilangan ganjil karena tidak habis dibagi 2.` };
+};
+/* stories: [[kata kunci]] marks the keyword that tells add/subtract */
+const STORIES = [
+  { s: "kelereng", e: "🔵", add: "{n} punya {a} kelereng. Ia [[menang]] {b} kelereng saat bermain. Berapa jumlah kelereng {n} sekarang?", sub: "{n} punya {a} kelereng. Ia [[memberikan]] {b} kelereng kepada adiknya. Berapa [[sisa]] kelereng {n} sekarang?" },
+  { s: "apel", e: "🍎", add: "{n} memetik {a} apel di kebun. Ia memetik {b} apel [[lagi]]. Berapa jumlah apel yang dipetik {n}?", sub: "{n} membawa {a} apel ke sekolah. Ia [[memberikan]] {b} apel kepada temannya. Berapa [[sisa]] apel {n}?" },
+  { s: "permen", e: "🍬", add: "{n} membeli {a} permen di warung. Ia membeli [[lagi]] {b} permen. Berapa jumlah permen {n} sekarang?", sub: "{n} punya {a} permen. Ia [[memakan]] {b} permen. Berapa [[sisa]] permen {n}?" },
+  { s: "balon", e: "🎈", add: "{n} memegang {a} balon. Ayah [[memberinya]] {b} balon lagi. Berapa jumlah balon {n} sekarang?", sub: "{n} punya {a} balon. Sebanyak {b} balon [[terbang]] ke langit. Berapa [[sisa]] balon {n}?" },
+  { s: "buku", e: "📘", add: "{n} menaruh {a} buku di rak. Ia [[menambahkan]] {b} buku lagi. Berapa jumlah buku di rak?", sub: "{n} punya {a} buku cerita. Ia [[meminjamkan]] {b} buku kepada temannya. Berapa [[sisa]] buku {n}?" },
+  { s: "bebek", e: "🦆", add: "{n} melihat {a} bebek di kolam. [[Datang]] {b} bebek lagi. Berapa jumlah bebek di kolam sekarang?", sub: "{n} melihat {a} bebek di kolam. Sebanyak {b} bebek [[berenang pergi]]. Berapa [[sisa]] bebek di kolam?" },
+  { s: "kue", e: "🧁", add: "{n} membuat {a} kue. Ia membuat {b} kue [[lagi]]. Berapa jumlah kue yang dibuat {n}?", sub: "{n} membawa {a} kue ke pesta. Sebanyak {b} kue sudah [[dimakan]]. Berapa [[sisa]] kue {n}?" },
+  { s: "stiker", e: "⭐", add: "{n} punya {a} stiker. Ia [[mendapat]] {b} stiker baru. Berapa jumlah stiker {n} sekarang?", sub: "{n} punya {a} stiker. Ia [[menempelkan]] {b} stiker di bukunya. Berapa [[sisa]] stiker {n}?" },
+  { s: "bunga", e: "🌸", add: "{n} memetik {a} bunga di taman. Ia memetik {b} bunga [[lagi]]. Berapa jumlah bunga yang dipetik {n}?", sub: "{n} membawa {a} bunga. Ia [[memberikan]] {b} bunga kepada ibu. Berapa [[sisa]] bunga {n}?" },
+  { s: "mobil mainan", e: "🚗", add: "{n} punya {a} mobil mainan. Ia [[diberi]] {b} mobil mainan lagi. Berapa jumlah mobil mainan {n}?", sub: "{n} punya {a} mobil mainan. Ia [[menghadiahkan]] {b} mobil mainan kepada temannya. Berapa [[sisa]] mobil mainan {n}?" },
+  { s: "telur", e: "🥚", add: "{n} mengumpulkan {a} telur di kandang. Ia mengumpulkan {b} telur [[lagi]]. Berapa jumlah telur yang dikumpulkan {n}?", sub: "{n} membawa {a} telur. Sebanyak {b} telur [[pecah]] di jalan. Berapa [[sisa]] telur {n}?" },
+  { s: "ikan", e: "🐟", add: "{n} melihat {a} ikan di akuarium. Ia [[menambah]] {b} ikan lagi. Berapa jumlah ikan di akuarium?", sub: "{n} punya {a} ikan di akuarium. Ia [[memberikan]] {b} ikan kepada temannya. Berapa [[sisa]] ikan {n}?" },
+  { s: "pensil", e: "✏️", add: "{n} punya {a} pensil. Ia membeli {b} pensil [[lagi]]. Berapa jumlah pensil {n} sekarang?", sub: "{n} punya {a} pensil. Ia [[kehilangan]] {b} pensil. Berapa [[sisa]] pensil {n}?" },
+  { s: "donat", e: "🍩", add: "{n} membeli {a} donat. Ia membeli {b} donat [[lagi]]. Berapa jumlah donat {n}?", sub: "{n} punya {a} donat. Ia [[memakan]] {b} donat. Berapa [[sisa]] donat {n}?" },
+  { s: "kerang", e: "🐚", add: "{n} mengumpulkan {a} kerang di pantai. Ia mengumpulkan {b} kerang [[lagi]]. Berapa jumlah kerang {n}?", sub: "{n} punya {a} kerang. Ia [[memberikan]] {b} kerang kepada adiknya. Berapa [[sisa]] kerang {n}?" },
+];
+const fillStory = (tpl, p) => tpl.replace(/\{n\}/g, p.n).replace(/\{a\}/g, p.a).replace(/\{b\}/g, p.b);
+const plainStory = (t) => t.replace(/\[\[(.+?)\]\]/g, "$1");
+const markStory = (t, add) => esc(t).replace(/\[\[(.+?)\]\]/g, `<span class="kw ${add ? "add" : "sub"}">$1</span>`);
+let lastStory = -1;
+G.wordProblem = () => {
+  const add = Math.random() < .5, n = pick(KIDS); let i; do { i = rnd(0, STORIES.length - 1); } while (i === lastStory); lastStory = i;
+  const st = STORIES[i]; let a, b, c;
+  if (add) { a = rnd(1, 9); b = rnd(1, 10 - a); c = a + b; } else { a = rnd(1, 10); b = rnd(1, a); c = a - b; }
+  const pool = [-2, -1, 1, 2, 3, -3].map((o) => c + o).filter((x) => x >= 0 && x <= 20);
+  return { prompt: plainStory(fillStory(add ? st.add : st.sub, { n, a, b })), ...buildChoices(c, pool),
+    explanation: add ? `Jumlah ${st.s} bertambah, jadi dijumlahkan: ${a} + ${b} = ${c}.` : `Jumlah ${st.s} berkurang, jadi dikurangi: ${a} - ${b} = ${c}.` };
+};
+G.shape = () => {
+  const k = rnd(0, 2), others = (sh) => shuffle(SHAPES.filter((x) => x.id !== sh.id).map((x) => x.label)).slice(0, 3);
+  if (k === 0) { const sh = pick(SHAPES), ch = shuffle([sh.label, ...others(sh)]);
+    return { prompt: "", instruction: "Apakah nama bentuk ini?", visual: { type: "shape", shapeId: sh.id, color: pick(SHAPE_COLORS) }, choices: ch, correctIndex: ch.indexOf(sh.label), explanation: `Bentuk ini disebut ${sh.label}.` }; }
+  if (k === 1) { const sh = pick(SHAPES.filter((x) => x.sides > 0)), sides = Math.random() < .5, c = sides ? sh.sides : sh.corners;
+    return { prompt: "", instruction: sides ? "Berapa jumlah sisi bentuk ini?" : "Berapa jumlah sudut bentuk ini?", visual: { type: "shape", shapeId: sh.id, color: pick(SHAPE_COLORS) }, ...buildChoices(c, [2, 3, 4, 5, 6]),
+      explanation: sides ? `${sh.label} memiliki ${sh.sides} sisi.` : `${sh.label} memiliki ${sh.corners} sudut.` }; }
+  const sh = pick(SHAPES), obj = pick(sh.objects)[0], ch = shuffle([sh.label, ...others(sh)]);
+  return { prompt: `${cap(obj)} berbentuk apa?`, choices: ch, correctIndex: ch.indexOf(sh.label), explanation: `${cap(obj)} berbentuk ${sh.label.toLowerCase()}.` };
+};
+const FRUITS = [["🍎", "apel"], ["🍌", "pisang"], ["🍊", "jeruk"], ["🍬", "permen"], ["⭐", "bintang"]];
+G.visual = () => {
+  const [e, l] = pick(FRUITS), a = rnd(1, 5), b = rnd(1, 5), c = a + b;
+  const pool = [-2, -1, 1, 2, 3, -3].map((o) => c + o).filter((x) => x >= 0 && x <= 10);
+  return { prompt: `${e.repeat(a)} + ${e.repeat(b)} = ?`, emoji: true, instruction: "Berapakah hasil perhitungan soal di atas?", ...buildChoices(c, pool), explanation: `Ada ${a} ${l} ditambah ${b} ${l} sama dengan ${c} ${l}.` };
+};
+const ANIMALS = [["🐦", "burung"], ["🐱", "kucing"], ["🐔", "ayam"], ["🐶", "anjing"], ["🐟", "ikan"], ["🐝", "lebah"]];
+G.numberRow = () => {
+  const objs = shuffle(ANIMALS).slice(0, 3), counts = [];
+  while (counts.length < 3) { const x = rnd(1, 9); if (!counts.includes(x)) counts.push(x); }
+  const correct = counts.join(" - "), wrong = shuffle(perms(counts).map((p) => p.join(" - ")).filter((l) => l !== correct)).slice(0, 3), ch = shuffle([correct, ...wrong]);
+  return { prompt: objs.map((o, i) => o[0].repeat(counts[i])).join("    "), emoji: true, instruction: "Berapa baris bilangan yang sesuai dengan gambar di atas?", choices: ch, correctIndex: ch.indexOf(correct),
+    explanation: `Ada ${counts.map((c, i) => `${c} ${objs[i][1]}`).join(", ")}, jadi baris bilangannya adalah ${correct}.` };
+};
+G.pattern = () => {
+  const up = Math.random() < .5, step = pick([2, 3, 4, 5]), tot = step * 3, start = up ? rnd(1, 5) : rnd(tot + 1, tot + 5);
+  const seq = [start]; for (let i = 0; i < 3; i++) seq.push(seq[i] + (up ? step : -step));
+  const c = seq[3], shown = seq.slice(0, 3), pool = [-3, -2, -1, 1, 2, 3].map((o) => c + o).filter((x) => x >= 0);
+  return { prompt: `${shown.join(", ")}, __`, instruction: "Angka berapa yang tepat untuk melengkapi pola di atas?", ...buildChoices(c, pool),
+    explanation: `Pola ini selalu ${up ? "bertambah" : "berkurang"} ${step}, jadi angka berikutnya adalah ${shown[2]} ${up ? "+" : "-"} ${step} = ${c}.` };
+};
+const TALL = [["buku", "buku", "#0ea5e9"], ["pensilV", "pensil", "#f59e0b"], ["lilin", "lilin", "#ef4444"], ["botolMinum", "botol minum", "#8b5cf6"]];
+const ORDER_SETS = [[["bus", "Bus"], ["mobil", "Mobil"], ["sepeda", "Sepeda"]], [["kereta", "Kereta"], ["truk", "Truk"], ["motor", "Motor"]], [["pensil", "Pensil"], ["penghapus", "Penghapus"], ["klipKertas", "Klip Kertas"]]];
+const SET_COLORS = ["#0ea5e9", "#f59e0b", "#10b981"];
+G.measure = () => {
+  const k = rnd(0, 2);
+  if (k === 0) { const [id, label, color] = pick(TALL), u = rnd(2, 6), { choices, correctIndex } = buildChoices(u, [-2, -1, 1, 2, 3].map((o) => u + o).filter((x) => x >= 1));
+    return { prompt: "", instruction: `Berapa tinggi ${label} tersebut?`, visual: { type: "measure", objectId: id, color, units: u }, choices: choices.map((n) => `${n} korek api`), correctIndex, explanation: `Tinggi ${label} sama dengan ${u} korek api.` }; }
+  if (k === 1) { const [id, l, color] = pick([["pensil", "pensil", "#0ea5e9"], ["sedotan", "sedotan", "#f59e0b"]]); const ha = rnd(2, 8); let hb; do { hb = rnd(2, 8); } while (hb === ha);
+    const A = `${cap(l)} A`, B = `${cap(l)} B`, longer = ha > hb ? A : B, shorter = ha > hb ? B : A, ch = shuffle([longer, shorter]);
+    return { prompt: "", instruction: `Manakah ${l} yang lebih panjang?`, visual: { type: "lengths", items: [{ label: A, objectId: id, color, height: ha }, { label: B, objectId: id, color, height: hb }] }, choices: ch, correctIndex: ch.indexOf(longer), explanation: `${longer} lebih panjang daripada ${shorter}.` }; }
+  const set = pick(ORDER_SETS), hs = []; while (hs.length < 3) { const x = rnd(3, 9); if (!hs.includes(x)) hs.push(x); } hs.sort((a, b) => b - a);
+  const items = shuffle(set.map((o, i) => ({ label: o[1], objectId: o[0], color: SET_COLORS[i], height: hs[i] })));
+  const correct = set.map((o) => o[1]).join(" > "), wrong = shuffle(perms(set.map((o) => o[1])).map((p) => p.join(" > ")).filter((l) => l !== correct)).slice(0, 3), ch = shuffle([correct, ...wrong]);
+  return { prompt: "", instruction: "Urutkan benda dari yang paling panjang sampai paling pendek!", visual: { type: "lengths", items }, choices: ch, correctIndex: ch.indexOf(correct), explanation: `Urutan dari paling panjang ke paling pendek adalah ${correct}.` };
+};
+G.placeValue = () => {
+  const n = rnd(10, 99), t = Math.floor(n / 10), o = n % 10;
+  if (Math.random() < .5) { const askT = Math.random() < .5, c = askT ? t : o;
+    return { prompt: `${n}`, instruction: askT ? "Berapa angka puluhan dari bilangan di atas?" : "Berapa angka satuan dari bilangan di atas?", ...buildChoices(c, range(0, 9)),
+      explanation: `${n} terdiri dari ${t} puluhan dan ${o} satuan, jadi angka ${askT ? "puluhannya" : "satuannya"} adalah ${c}.` }; }
+  const correct = `${t} puluhan ${o} satuan`, wrong = new Set(); while (wrong.size < 3) { const l = `${rnd(0, 9)} puluhan ${rnd(0, 9)} satuan`; if (l !== correct) wrong.add(l); }
+  const ch = shuffle([correct, ...wrong]);
+  return { prompt: `${n}`, instruction: "Manakah penguraian nilai tempat yang tepat untuk bilangan di atas?", choices: ch, correctIndex: ch.indexOf(correct), explanation: `${n} = ${t} puluhan + ${o} satuan, karena ${t} x 10 + ${o} = ${n}.` };
+};
+function nameDistractors(n) { const t = Math.floor(n / 10), o = n % 10; return [...new Set([o * 10 + t, n + 10, n - 10, n + 1, n - 1, n + 9, n - 9, t * 10, o, n + 11, n - 11])].filter((x) => x >= 1 && x <= 99 && x !== n); }
+G.numberName = () => {
+  const n = Math.random() < .4 ? rnd(1, 9) * 10 : rnd(1, 99);
+  if (Math.random() < .5) { const { choices, correctIndex } = buildChoices(n, nameDistractors(n));
+    return { prompt: `${n}`, instruction: "Manakah nama bilangan yang benar untuk angka di atas?", choices: choices.map((c) => numName(+c)), correctIndex, explanation: `Angka ${n} dibaca "${numName(n)}".` }; }
+  return { prompt: numName(n), instruction: "Manakah angka yang sesuai dengan nama bilangan di atas?", ...buildChoices(n, nameDistractors(n)), explanation: `"${numName(n)}" adalah angka ${n}.` };
+};
+G.comparisonTens = () => {
+  if (Math.random() < .5) {
+    const { a, b, symbol } = compareNumbers(10, 99); const ch = shuffle([">", "<", "="]);
+    return { prompt: `${a} ... ${b}`, instruction: "Tanda yang tepat untuk soal di atas adalah?", choices: ch, correctIndex: ch.indexOf(symbol),
+      explanation: symbol === "=" ? `${a} sama dengan ${b}, jadi tandanya adalah =.` : symbol === ">" ? `${a} lebih besar dari ${b}, jadi tandanya adalah >.` : `${a} lebih kecil dari ${b}, jadi tandanya adalah <.` };
+  }
+  const [na, nb] = shuffle(KIDS).slice(0, 2), obj = pick(["permen", "mainan", "kelereng", "stiker", "kue"]);
+  const { a, b, symbol } = compareNumbers(10, 99), ch = shuffle(Object.values(CMP_LABEL));
+  const rel = symbol === "=" ? "sama banyak dengan" : symbol === ">" ? "lebih besar daripada" : "lebih kecil daripada";
+  return { prompt: `${na} punya ${a} ${obj}. ${nb} punya ${b} ${obj}.`, instruction: `Jumlah ${obj} ${na} dibandingkan ${nb}, bagaimana?`, choices: ch, correctIndex: ch.indexOf(CMP_LABEL[symbol]), explanation: `${cap(obj)} ${na} (${a}) ${rel} ${obj} ${nb} (${b}).` };
+};
+
+/* ================= controls ================= */
+function ctl(k, label, min, max, val) { return `<div class="ctl" data-k="${k}"><span class="ctl-l">${label}</span><input type="range" min="${min}" max="${max}" value="${val}"><button class="ctl-b" data-d="-1" aria-label="kurangi">−</button><output>${val}</output><button class="ctl-b" data-d="1" aria-label="tambah">+</button></div>`; }
+function seg(k, opts, cur) { return `<div class="seg" data-k="${k}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}">${l}</button>`).join("")}</div>`; }
+function bind(root, S, draw) {
+  $$(".ctl", root).forEach((c) => {
+    const k = c.dataset.k, r = $("input", c), o = $("output", c);
+    const set = (v) => { v = Math.max(+r.min, Math.min(+r.max, v)); r.value = v; o.textContent = v; if (S[k] !== v) { S[k] = v; sfx("pop"); draw(k); } };
+    r.oninput = () => set(+r.value); $$(".ctl-b", c).forEach((b) => (b.onclick = () => set(S[k] + +b.dataset.d)));
+  });
+  $$(".seg", root).forEach((g) => {
+    const k = g.dataset.k;
+    $$("button", g).forEach((b) => (b.onclick = () => { $$("button", g).forEach((x) => x.classList.toggle("on", x === b)); const v = b.dataset.v; S[k] = isNaN(+v) ? v : +v; sfx("pop"); draw(k); }));
+  });
+}
+function setRange(root, k, min, max, S) {
+  const c = $(`.ctl[data-k="${k}"]`, root), r = $("input", c); r.min = min; r.max = max;
+  S[k] = Math.max(min, Math.min(max, S[k])); r.value = S[k]; $("output", c).textContent = S[k];
+}
+
+/* ================= topics ================= */
+const T = [];
+const topic = (o) => T.push(o);
+
+topic({
+  id: "addition", label: "Penjumlahan & Pengurangan", short: "Tambah & Kurang", emoji: "➕", color: "#0ea5e9",
+  intro: "<b>Menjumlah</b> artinya menggabungkan benda sehingga jadi lebih banyak. <b>Mengurangi</b> artinya mengambil sebagian sehingga jadi lebih sedikit. Kita bisa menghitungnya dengan meloncat di garis bilangan.",
+  tips: ["➕ Tambah = loncat ke <b>kanan</b>, angkanya makin besar.", "➖ Kurang = loncat ke <b>kiri</b>, angkanya makin kecil.", "🧠 Mulai dari angka yang lebih besar agar loncatannya sedikit."],
+  example() {
+    const add = Math.random() < .5; let a, b, c;
+    if (add) { a = rnd(4, 12); b = rnd(2, Math.min(7, 20 - a)); c = a + b; } else { a = rnd(9, 18); b = rnd(2, 7); c = a - b; }
+    const sg = add ? "+" : "−", d = add ? 1 : -1, hops = range(1, b).map((i) => ({ from: a + d * (i - 1), to: a + d * i, label: i }));
+    const fr = add ? frames([...rep("a", a), ...rep("b", b)]) : frames([...rep("a", c), ...rep("x", b)]);
+    return { title: `${a} ${sg} ${b} = ?`, steps: [
+      { say: `Mulai dari angka <b>${a}</b>. Katak 🐸 berdiri di angka ${a}.`, html: nline(0, 20, { frog: a, hl: { [a]: "y" } }) + frames(rep("a", a)) },
+      { say: add ? `${sg} ${b} artinya katak loncat <b>${b} kali ke kanan</b>.` : `${sg} ${b} artinya katak loncat <b>${b} kali ke kiri</b>.`, html: nline(0, 20, { frog: c, hops, hl: { [a]: "y" } }) + fr },
+      { say: `Katak berhenti di angka <b>${c}</b>. Coba hitung bulatan yang ${add ? "ada" : "tidak dicoret"}: juga ${c}!`, html: nline(0, 20, { frog: c, hops, hopDelay: 0, hl: { [a]: "y", [c]: "g" } }) + fr },
+      { say: `Jadi <b>${a} ${sg} ${b} = ${c}</b>. ${add ? "Menjumlah = menggabungkan." : "Mengurangi = mengambil."}`, html: eq([String(a), sg, String(b), "=", [c, "r"]]) },
+    ] };
+  },
+  prak(el) {
+    const S = { op: "+", a: 8, b: 5, hide: 0 };
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur soal</h4>${seg("op", [["+", "➕ Tambah"], ["-", "➖ Kurang"]], "+")}${ctl("a", "Angka pertama", 0, 20, 8)}${ctl("b", "Angka kedua", 0, 12, 5)}${seg("hide", [[0, "👀 Hasil terlihat"], [1, "🙈 Sembunyikan hasil"]], 0)}<p class="note">💡 Minta murid menebak dulu, lalu buka hasilnya.</p></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = () => {
+      setRange(el, "b", 0, S.op === "+" ? 20 - S.a : S.a, S);
+      const add = S.op === "+", c = add ? S.a + S.b : S.a - S.b, d = add ? 1 : -1;
+      const hops = range(1, S.b).map((i) => ({ from: S.a + d * (i - 1), to: S.a + d * i }));
+      out.innerHTML = eq([String(S.a), add ? "+" : "−", String(S.b), "=", S.hide ? ["?", "q"] : [c, "r"]]) +
+        nline(0, 20, { frog: S.hide ? S.a : c, hops: S.hide ? [] : hops, hl: S.hide ? { [S.a]: "y" } : { [S.a]: "y", [c]: "g" }, hopDelay: .08 }) +
+        (add ? frames([...rep("a", S.a), ...rep("b", S.b)]) : frames([...rep("a", c), ...rep("x", S.b)]));
+    };
+    bind(el, S, draw); draw();
+  },
+});
+
+topic({
+  id: "comparison", label: "Perbandingan Angka", short: "Banding 0–20", emoji: "⚖️", color: "#f59e0b",
+  intro: "Membandingkan artinya mencari mana yang <b>lebih banyak</b>, <b>lebih sedikit</b>, atau <b>sama banyak</b>. Kita memakai tanda <b>&gt;</b> (lebih besar), <b>&lt;</b> (lebih kecil), dan <b>=</b> (sama dengan).",
+  tips: ["🐊 Tanda &gt; dan &lt; seperti mulut buaya: selalu <b>terbuka ke angka yang lebih besar</b>.", "📏 Di garis bilangan, angka yang lebih kanan pasti lebih besar.", "= dipakai kalau jumlahnya sama persis."],
+  example() {
+    const { a, b, symbol } = compareNumbers(2, 15), word = symbol === ">" ? "lebih besar dari" : symbol === "<" ? "lebih kecil dari" : "sama dengan";
+    const tw = (hl) => `<div class="row" style="align-items:flex-end;gap:40px"><div class="group">${tower(a, "#0ea5e9")}<span class="cnt">${a}</span></div><div class="cmp-sym ${hl ? "" : "hid"}">${hl ? (symbol === ">" ? "&gt;" : symbol === "<" ? "&lt;" : "=") : "?"}</div><div class="group">${tower(b, "#f97316")}<span class="cnt">${b}</span></div></div>`;
+    return { title: `${a} ... ${b}`, steps: [
+      { say: `Ada dua tumpukan balok: <b>${a}</b> dan <b>${b}</b>.`, html: tw(false) },
+      { say: symbol === "=" ? `Tingginya sama! Jumlahnya <b>sama banyak</b>.` : `Tumpukan <b>${Math.max(a, b)}</b> lebih tinggi, jadi ${Math.max(a, b)} lebih banyak.`, html: tw(false) + nline(0, 20, { hl: { [a]: "b", [b]: "y" } }) },
+      { say: symbol === "=" ? `Karena sama banyak, tandanya <b>=</b>.` : `Mulut buaya 🐊 terbuka ke angka yang lebih besar, yaitu <b>${Math.max(a, b)}</b>.`, html: tw(true) },
+      { say: `Jadi <b>${a} ${word} ${b}</b>.`, html: eq([String(a), [symbol === ">" ? "&gt;" : symbol === "<" ? "&lt;" : "=", "r"], String(b)]) },
+    ] };
+  },
+  prak(el) {
+    const S = { a: 12, b: 7 }; let shown = false;
+    el.innerHTML = `<div class="prak"><div class="stage"><div data-out></div><div class="row" data-guess><b>Tebak tandanya:</b><button class="btn" data-g=">">&gt;</button><button class="btn" data-g="<">&lt;</button><button class="btn" data-g="=">=</button><button class="btn ghost" data-g="show">Buka</button></div><div data-fb></div></div><div class="ctrls card"><h4>🎛 Atur angka</h4>${ctl("a", "Angka kiri", 0, 20, 12)}${ctl("b", "Angka kanan", 0, 20, 7)}<button class="btn ghost" data-rand>🎲 Acak angka</button><p class="note">🐊 Mulut buaya selalu terbuka ke angka yang lebih besar.</p></div></div>`;
+    const out = $("[data-out]", el), fb = $("[data-fb]", el);
+    const sym = () => (S.a > S.b ? ">" : S.a < S.b ? "<" : "=");
+    const draw = (k) => {
+      if (k) { shown = false; fb.innerHTML = ""; }
+      const s = sym(), e = s === ">" ? "&gt;" : s === "<" ? "&lt;" : "=";
+      out.innerHTML = `<div class="row" style="align-items:flex-end;gap:36px"><div class="group">${tower(S.a, "#0ea5e9")}<span class="cnt">${S.a}</span></div><div class="cmp-sym ${shown ? "" : "hid"}">${shown ? e : "?"}</div><div class="group">${tower(S.b, "#f97316")}<span class="cnt">${S.b}</span></div></div>`;
+    };
+    $$("[data-g]", el).forEach((b) => (b.onclick = () => {
+      const g = b.dataset.g, s = sym(); shown = true;
+      if (g !== "show") { const ok = g === s; sfx(ok ? "ok" : "bad"); fb.innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><span class="ico">${ok ? "🎉" : "💪"}</span><div class="txt"><b>${ok ? "Tepat sekali!" : "Hampir! Lihat lagi ya."}</b>${S.a} ${s === ">" ? "lebih besar dari" : s === "<" ? "lebih kecil dari" : "sama dengan"} ${S.b}.</div></div>`; }
+      draw();
+    }));
+    $("[data-rand]", el).onclick = () => { const r = compareNumbers(0, 20); S.a = r.a; S.b = r.b; $$(".ctl", el).forEach((c) => { const k = c.dataset.k; $("input", c).value = S[k]; $("output", c).textContent = S[k]; }); draw(1); };
+    bind(el, S, draw); draw();
+  },
+});
+
+topic({
+  id: "ordering", label: "Urutan Angka", short: "Sebelum & Sesudah", emoji: "🔢", color: "#10b981",
+  intro: "Saat berhitung, angka selalu berurutan: 1, 2, 3, 4, … Angka <b>sebelum</b> berarti satu langkah ke belakang (kurang 1). Angka <b>sesudah</b> berarti satu langkah ke depan (tambah 1).",
+  tips: ["⬅️ Sebelum = mundur 1 langkah = <b>angka − 1</b>.", "➡️ Sesudah = maju 1 langkah = <b>angka + 1</b>.", "🎵 Bisa juga sambil menyanyikan hitungan dari 0."],
+  example() {
+    const n = rnd(3, 17);
+    return { title: `Sebelum & sesudah ${n}`, steps: [
+      { say: `Kita lihat angka <b>${n}</b> di garis bilangan.`, html: nline(0, 20, { frog: n, hl: { [n]: "y" } }) },
+      { say: `Mundur satu langkah ke kiri: angka <b>sebelum ${n}</b> adalah <b>${n - 1}</b>.`, html: nline(0, 20, { frog: n - 1, hops: [{ from: n, to: n - 1, label: "−1" }], hl: { [n]: "y", [n - 1]: "b" } }) },
+      { say: `Maju satu langkah ke kanan: angka <b>sesudah ${n}</b> adalah <b>${n + 1}</b>.`, html: nline(0, 20, { frog: n + 1, hops: [{ from: n, to: n + 1, label: "+1" }], hl: { [n]: "y", [n + 1]: "g" } }) },
+      { say: `Jadi urutannya <b>${n - 1}, ${n}, ${n + 1}</b>.`, html: `<div class="row"><div class="flip"><small>Sebelum</small><b>${n - 1}</b></div><div class="flip" style="border-color:var(--yel)"><small>Angka</small><b>${n}</b></div><div class="flip"><small>Sesudah</small><b>${n + 1}</b></div></div>` },
+    ] };
+  },
+  prak(el) {
+    const S = { n: 7 }; let open = [false, false];
+    el.innerHTML = `<div class="stage"><p class="note" style="margin:0">👆 Klik angka di garis bilangan untuk memindahkan katak. Klik kartu "?" untuk membukanya.</p><div data-nl style="width:100%;display:flex;justify-content:center"></div><div class="row" data-cards></div><div class="row"><button class="btn ghost" data-mv="-1">◀ Mundur</button><button class="btn" data-open>Buka semua</button><button class="btn ghost" data-mv="1">Maju ▶</button><button class="btn ghost" data-rand>🎲 Acak</button></div></div>`;
+    const draw = () => {
+      const n = S.n, hl = { [n]: "y" }; if (open[0] && n > 0) hl[n - 1] = "b"; if (open[1] && n < 20) hl[n + 1] = "g";
+      $("[data-nl]", el).innerHTML = nline(0, 20, { frog: n, hl, clickable: true });
+      $$("[data-nl] .clk", el).forEach((g) => (g.onclick = () => { S.n = +g.dataset.v; open = [false, false]; sfx("pop"); draw(); }));
+      const card = (i, lab, v) => `<div class="flip ${open[i] ? "" : "hid"}" data-c="${i}"><small>${lab}</small><b>${v == null ? "–" : open[i] ? v : "?"}</b></div>`;
+      $("[data-cards]", el).innerHTML = card(0, `Sebelum ${n}`, n > 0 ? n - 1 : null) + `<div class="flip" style="border-color:var(--yel)"><small>Angka</small><b>${n}</b></div>` + card(1, `Sesudah ${n}`, n < 20 ? n + 1 : null);
+      $$("[data-c]", el).forEach((c) => (c.onclick = () => { open[+c.dataset.c] = true; sfx("ok"); draw(); }));
+    };
+    $$("[data-mv]", el).forEach((b) => (b.onclick = () => { S.n = Math.max(0, Math.min(20, S.n + +b.dataset.mv)); open = [false, false]; sfx("pop"); draw(); }));
+    $("[data-open]", el).onclick = () => { open = [true, true]; draw(); };
+    $("[data-rand]", el).onclick = () => { S.n = rnd(1, 19); open = [false, false]; draw(); };
+    draw();
+  },
+});
+
+topic({
+  id: "parity", label: "Bilangan Genap & Ganjil", short: "Genap & Ganjil", emoji: "🧦", color: "#8b5cf6",
+  intro: "Coba pasangkan benda dua-dua, seperti kaus kaki. Kalau <b>semua dapat pasangan</b>, bilangannya <b>genap</b>. Kalau <b>ada satu yang sendirian</b>, bilangannya <b>ganjil</b>.",
+  tips: ["🟦 Genap: 0, 2, 4, 6, 8, 10, … habis dibagi 2.", "🟧 Ganjil: 1, 3, 5, 7, 9, 11, … selalu sisa 1.", "👀 Lihat angka paling belakang: 0, 2, 4, 6, 8 berarti genap."],
+  example() {
+    const n = rnd(5, 14), p = Math.floor(n / 2), odd = n % 2;
+    const pairs = (show) => `<div class="row">${show ? rep("🧦🧦", p).map((x) => `<span class="pair">${x}</span>`).join("") + (odd ? `<span class="pair solo">🧦</span>` : "") : `<div class="items">${"<span class='emo'>🧦</span>".repeat(n)}</div>`}</div>`;
+    return { title: `${n} itu genap atau ganjil?`, steps: [
+      { say: `Ada <b>${n}</b> kaus kaki.`, html: pairs(false) },
+      { say: `Ayo pasangkan dua-dua. Dapat <b>${p} pasang</b>.`, html: pairs(true) },
+      { say: odd ? `Ada <b>1 kaus kaki sendirian</b> tanpa pasangan.` : `Semua kaus kaki <b>dapat pasangan</b>, tidak ada yang sendirian.`, html: pairs(true) },
+      { say: `Jadi <b>${n}</b> adalah bilangan <b>${odd ? "ganjil" : "genap"}</b>.`, html: eq([String(n), "=", [odd ? "GANJIL" : "GENAP", "r"]]) },
+    ] };
+  },
+  prak(el) {
+    const S = { n: 7, e: "🧦" }; let col = false;
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur jumlah</h4>${ctl("n", "Jumlah benda", 0, 20, 7)}${seg("e", [["🧦", "🧦"], ["👟", "👟"], ["🧤", "🧤"], ["🍒", "🍒"], ["🐧", "🐧"]], "🧦")}<b>Pilih angka:</b><div class="grid20" data-grid>${range(0, 20).map((v) => `<button data-v="${v}" class="${v % 2 ? "od" : "ev"}">${v}</button>`).join("")}</div><button class="btn ghost" data-col>🎨 Warnai genap/ganjil</button></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = () => {
+      const p = Math.floor(S.n / 2), odd = S.n % 2;
+      out.innerHTML = `<div class="row">${rep(0, p).map((_, i) => `<span class="pair" style="animation-delay:${i * .05}s">${S.e}${S.e}</span>`).join("")}${odd ? `<span class="pair solo">${S.e}</span>` : ""}${S.n === 0 ? '<span class="note">Tidak ada benda. 0 termasuk genap.</span>' : ""}</div>` +
+        `<div class="eq md">${S.n} = ${p} pasang ${odd ? '+ sisa 1' : ''} → <span class="r">${odd ? "GANJIL" : "GENAP"}</span></div>`;
+      $$("[data-grid] button", el).forEach((b) => b.classList.toggle("on", +b.dataset.v === S.n));
+      const c = $(".ctl", el); $("input", c).value = S.n; $("output", c).textContent = S.n;
+    };
+    $$("[data-grid] button", el).forEach((b) => (b.onclick = () => { S.n = +b.dataset.v; sfx("pop"); draw(); }));
+    $("[data-col]", el).onclick = () => { col = !col; $("[data-grid]", el).classList.toggle("col", col); };
+    bind(el, S, draw); draw();
+  },
+});
+
+topic({
+  id: "wordProblem", label: "Soal Cerita", short: "Soal Cerita", emoji: "📖", color: "#f43f5e",
+  intro: "Soal cerita adalah soal hitungan dalam bentuk kisah sehari-hari. Caranya: <b>baca pelan-pelan</b>, cari <b>kata kunci</b>, lalu ubah jadi <b>kalimat matematika</b>.",
+  tips: ["🟢 Kata <b>lagi, diberi, mendapat, datang, menang</b> → biasanya <b>tambah</b>.", "🔴 Kata <b>memakan, memberikan, pecah, hilang, sisa</b> → biasanya <b>kurang</b>.", "✍️ Tulis: angka pertama, tanda, angka kedua, lalu hitung."],
+  example() {
+    const add = Math.random() < .5, st = pick(STORIES), n = pick(KIDS); let a, b; if (add) { a = rnd(2, 6); b = rnd(1, 9 - a); } else { a = rnd(5, 10); b = rnd(1, a - 1); }
+    const c = add ? a + b : a - b, txt = fillStory(add ? st.add : st.sub, { n, a, b });
+    const story = (kw) => `<div class="story ${kw ? "kws" : ""}">${markStory(txt, add)}</div>`;
+    const pics = add ? `<div class="row"><div class="items">${`<span class="emo">${st.e}</span>`.repeat(a)}</div><b class="eq md">+</b><div class="items">${`<span class="emo">${st.e}</span>`.repeat(b)}</div></div>` : `<div class="items">${range(1, a).map((i) => `<span class="emo" style="${i > c ? "opacity:.25;filter:grayscale(1)" : ""}">${st.e}</span>`).join("")}</div>`;
+    return { title: `Cerita ${st.s} ${st.e}`, steps: [
+      { say: "Baca ceritanya pelan-pelan dulu.", html: story(false) },
+      { say: `Cari kata kuncinya. Kata yang diwarnai artinya <b>${add ? "bertambah → tambah (+)" : "berkurang → kurang (−)"}</b>.`, html: story(true) },
+      { say: `Ubah jadi kalimat matematika: <b>${a} ${add ? "+" : "−"} ${b} = ?</b>`, html: story(true) + eq([String(a), add ? "+" : "−", String(b), "=", ["?", "q"]], "md") },
+      { say: `Hitung dengan gambar: hasilnya <b>${c}</b> ${st.s}.`, html: pics + eq([String(a), add ? "+" : "−", String(b), "=", [c, "r"]], "md") },
+    ] };
+  },
+  prak(el) {
+    const S = { st: 0, n: "Budi", op: "+", a: 4, b: 3 }; let lvl = 0;
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Buat cerita</h4>${seg("st", STORIES.map((s, i) => [i, s.e]), 0)}${seg("n", KIDS.map((k) => [k, k]), "Budi")}${seg("op", [["+", "➕ Tambah"], ["-", "➖ Kurang"]], "+")}${ctl("a", "Angka pertama", 1, 10, 4)}${ctl("b", "Angka kedua", 1, 6, 3)}<button class="btn ghost" data-rand>🎲 Cerita acak</button></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = (k) => {
+      if (k) lvl = 0;
+      const add = S.op === "+"; setRange(el, "b", 1, add ? Math.max(1, 10 - S.a) : S.a, S);
+      const st = STORIES[S.st], c = add ? S.a + S.b : S.a - S.b, txt = fillStory(add ? st.add : st.sub, { n: S.n, a: S.a, b: S.b });
+      const pics = add ? `<div class="row"><div class="items">${`<span class="emo">${st.e}</span>`.repeat(S.a)}</div><b class="eq md">+</b><div class="items">${`<span class="emo">${st.e}</span>`.repeat(S.b)}</div></div>` : `<div class="items">${range(1, S.a).map((i) => `<span class="emo" style="${i > c ? "opacity:.25;filter:grayscale(1)" : ""}">${st.e}</span>`).join("")}</div>`;
+      out.innerHTML = `<div class="story ${lvl >= 1 ? "kws" : ""}">${markStory(txt, add)}</div>` +
+        `<div class="row"><button class="btn ${lvl >= 1 ? "ghost" : ""}" data-l="1">1️⃣ Kata kunci</button><button class="btn ${lvl >= 2 ? "ghost" : ""}" data-l="2">2️⃣ Kalimat matematika</button><button class="btn ${lvl >= 3 ? "ghost" : ""}" data-l="3">3️⃣ Jawaban</button><button class="btn ghost" data-speak>🔊 Bacakan</button></div>` +
+        (lvl >= 2 ? eq([String(S.a), add ? "+" : "−", String(S.b), "=", lvl >= 3 ? [c, "r"] : ["?", "q"]], "md") : "") + (lvl >= 3 ? pics : "");
+      $$("[data-l]", out).forEach((b) => (b.onclick = () => { lvl = Math.max(lvl, +b.dataset.l); sfx(lvl === 3 ? "ok" : "pop"); draw(); }));
+      $("[data-speak]", out).onclick = () => speak(plainStory(txt));
+    };
+    $("[data-rand]", el).onclick = () => {
+      S.st = rnd(0, STORIES.length - 1); S.n = pick(KIDS); S.op = pick(["+", "-"]); S.a = rnd(2, 9);
+      $$(".seg", el).forEach((g) => $$("button", g).forEach((b) => b.classList.toggle("on", b.dataset.v === String(S[g.dataset.k]))));
+      const c = $('.ctl[data-k="a"]', el); $("input", c).value = S.a; $("output", c).textContent = S.a; S.b = rnd(1, 9); draw(1);
+    };
+    bind(el, S, draw); draw();
+  },
+});
+
+topic({
+  id: "shape", label: "Bentuk Benda", short: "Bentuk", emoji: "🔺", color: "#14b8a6",
+  intro: "Benda di sekitar kita punya bentuk. Ada yang <b>bulat</b> seperti lingkaran dan oval, ada yang punya <b>sisi lurus</b> dan <b>sudut</b> seperti segitiga, persegi, dan persegi panjang.",
+  tips: ["📐 <b>Sisi</b> = garis lurus di pinggir bentuk.", "📍 <b>Sudut</b> = titik pojok tempat dua sisi bertemu.", "⚪ Lingkaran dan oval tidak punya sisi lurus dan tidak punya sudut."],
+  example() {
+    const sh = pick(SHAPES.filter((s) => s.sides > 0)), color = pick(SHAPE_COLORS), all = range(0, sh.sides - 1);
+    return { title: sh.label, steps: [
+      { say: `Ini bentuk <b>${sh.label}</b>.`, html: shapeSVG(sh.id, color) },
+      { say: `Hitung sisinya satu per satu: ada <b>${sh.sides} sisi</b>.`, html: shapeSVG(sh.id, color, { sides: all }) },
+      { say: `Sekarang hitung pojoknya: ada <b>${sh.corners} sudut</b>.`, html: shapeSVG(sh.id, color, { corners: all, showCorners: true }) },
+      { say: `Benda yang berbentuk ${sh.label.toLowerCase()}: <b>${sh.objects.map((o) => o[0]).join(", ")}</b>.`, html: `<div class="chips">${sh.objects.map((o) => `<span class="chip" style="font-size:22px">${o[1]} ${o[0]}</span>`).join("")}</div>` },
+    ] };
+  },
+  prak(el) {
+    const S = { sh: "segitiga", mode: "sisi" }; let sides = [], corners = [];
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Pilih bentuk</h4>${seg("sh", SHAPES.map((s) => [s.id, s.label]), "segitiga")}${seg("mode", [["sisi", "📐 Hitung sisi"], ["sudut", "📍 Hitung sudut"]], "sisi")}<button class="btn ghost" data-reset>↺ Ulangi hitungan</button><p class="note">👆 Klik setiap sisi atau pojok bentuk untuk menghitungnya.</p></div></div>`;
+    const out = $("[data-out]", el), color = "#5eead4";
+    const draw = (k) => {
+      if (k) { sides = []; corners = []; }
+      const sh = SHAPES.find((s) => s.id === S.sh);
+      const counter = sh.sides === 0 ? `<div class="note">${sh.label} tidak punya sisi lurus dan tidak punya sudut. Pinggirnya melengkung.</div>` :
+        `<div class="row"><div class="flip"><small>Sisi</small><b>${sides.length}${sides.length === sh.sides ? " ✅" : ""}</b></div><div class="flip"><small>Sudut</small><b>${corners.length}${corners.length === sh.corners ? " ✅" : ""}</b></div></div>`;
+      out.innerHTML = shapeSVG(sh.id, color, { sides, corners, showCorners: S.mode === "sudut" }) + counter + `<div class="chips">${sh.objects.map((o) => `<span class="chip">${o[1]} ${o[0]}</span>`).join("")}</div>`;
+      $$(".side", out).forEach((l) => (l.onclick = () => { if (S.mode !== "sisi") return; const i = +l.dataset.side; if (!sides.includes(i)) { sides.push(i); sfx(sides.length === sh.sides ? "ok" : "pop"); draw(); } }));
+      $$(".corner", out).forEach((c) => (c.onclick = () => { const i = +c.dataset.corner; if (!corners.includes(i)) { corners.push(i); sfx(corners.length === sh.corners ? "ok" : "pop"); draw(); } }));
+    };
+    $("[data-reset]", el).onclick = () => draw(1);
+    bind(el, S, (k) => draw(k === "sh" ? 1 : 0)); draw();
+  },
+});
+
+topic({
+  id: "visual", label: "Berhitung Gambar", short: "Hitung Gambar", emoji: "🍎", color: "#ef4444",
+  intro: "Kita bisa menjumlah dengan <b>menghitung gambar</b>. Hitung kelompok pertama, lalu <b>lanjutkan hitungan</b> ke kelompok kedua. Angka terakhir yang kita sebut adalah jawabannya.",
+  tips: ["👉 Tunjuk setiap gambar satu kali saja.", "➡️ Hitung terus tanpa mengulang dari 1.", "🔢 Angka terakhir = jumlah semuanya."],
+  example() {
+    const [e, l] = pick(FRUITS), a = rnd(2, 5), b = rnd(2, 5), c = a + b;
+    const grp = (from, n, num) => `<div class="items">${range(1, n).map((i) => `<span class="it ${num ? "done" : ""}">${e}${num ? `<span class="badge">${from + i}</span>` : ""}</span>`).join("")}</div>`;
+    return { title: `${a} ${l} + ${b} ${l}`, steps: [
+      { say: `Ada dua kelompok ${l}.`, html: `<div class="row">${grp(0, a, 0)}<b class="eq md">+</b>${grp(0, b, 0)}</div>` },
+      { say: `Hitung kelompok pertama: 1 sampai <b>${a}</b>.`, html: `<div class="row">${grp(0, a, 1)}<b class="eq md">+</b>${grp(0, b, 0)}</div>` },
+      { say: `Lanjutkan ke kelompok kedua: ${a + 1}, … sampai <b>${c}</b>.`, html: `<div class="row">${grp(0, a, 1)}<b class="eq md">+</b>${grp(a, b, 1)}</div>` },
+      { say: `Jadi <b>${a} + ${b} = ${c}</b> ${l}.`, html: eq([String(a), "+", String(b), "=", [c, "r"]]) },
+    ] };
+  },
+  prak(el) {
+    const S = { e: "🍎", a: 3, b: 4 }; let cnt = [];
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur gambar</h4>${seg("e", FRUITS.map((f) => [f[0], f[0]]), "🍎")}${ctl("a", "Kelompok pertama", 1, 10, 3)}${ctl("b", "Kelompok kedua", 1, 10, 4)}<button class="btn ghost" data-reset>↺ Hitung ulang</button><button class="btn ghost" data-auto>▶ Hitung otomatis</button><p class="note">👆 Klik gambar satu per satu untuk menghitung.</p></div></div>`;
+    const out = $("[data-out]", el); let timer;
+    const draw = (k) => {
+      if (k) { cnt = []; clearInterval(timer); }
+      const total = S.a + S.b, done = cnt.length === total;
+      const grp = (g, n) => `<div class="items">${range(0, n - 1).map((i) => { const id = g + i, k2 = cnt.indexOf(id); return `<button class="it ${k2 >= 0 ? "done" : ""}" data-id="${id}">${S.e}${k2 >= 0 ? `<span class="badge">${k2 + 1}</span>` : ""}</button>`; }).join("")}</div>`;
+      out.innerHTML = `<div class="row">${grp(0, S.a)}<b class="eq md">+</b>${grp(100, S.b)}</div>` + eq([String(S.a), "+", String(S.b), "=", done ? [total, "r"] : [cnt.length ? cnt.length + "…" : "?", "q"]]);
+      $$(".it", out).forEach((b) => (b.onclick = () => { const id = +b.dataset.id; if (!cnt.includes(id)) { cnt.push(id); sfx(cnt.length === total ? "ok" : "pop"); if (cnt.length === total) confetti(); draw(); } }));
+    };
+    $("[data-reset]", el).onclick = () => draw(1);
+    $("[data-auto]", el).onclick = () => { draw(1); const ids = [...range(0, S.a - 1), ...range(100, 100 + S.b - 1)]; timer = setInterval(() => { if (!ids.length) return clearInterval(timer); cnt.push(ids.shift()); sfx(ids.length ? "pop" : "ok"); draw(); }, 450); };
+    bind(el, S, () => draw(1)); draw();
+  },
+});
+
+topic({
+  id: "numberRow", label: "Baris Bilangan", short: "Baris Bilangan", emoji: "🐦", color: "#06b6d4",
+  intro: "Ada beberapa kelompok hewan. Hitung tiap kelompok, lalu tulis hasilnya <b>berurutan dari kiri ke kanan</b>. Itulah <b>baris bilangan</b>.",
+  tips: ["⬅️ Selalu mulai dari kelompok paling kiri.", "🐾 Hitung satu kelompok sampai selesai sebelum pindah.", "✍️ Tulis angkanya dengan tanda pisah: 2 - 5 - 3."],
+  example() {
+    const objs = shuffle(ANIMALS).slice(0, 3), cs = []; while (cs.length < 3) { const x = rnd(1, 7); if (!cs.includes(x)) cs.push(x); }
+    const view = (k) => `<div class="row" style="align-items:stretch">${objs.map((o, i) => `<div class="group" style="${i < k ? "border-color:var(--grn)" : ""}"><div class="items" style="max-width:160px">${`<span class="emo">${o[0]}</span>`.repeat(cs[i])}</div><span class="cnt">${i < k ? cs[i] : "?"}</span></div>`).join("")}</div>`;
+    return { title: "Hewan apa saja?", steps: [
+      { say: "Ada tiga kelompok hewan. Mulai dari kiri.", html: view(0) },
+      { say: `Kelompok pertama: ada <b>${cs[0]} ${objs[0][1]}</b>.`, html: view(1) },
+      { say: `Lalu <b>${cs[1]} ${objs[1][1]}</b> dan <b>${cs[2]} ${objs[2][1]}</b>.`, html: view(3) },
+      { say: `Jadi baris bilangannya <b>${cs.join(" - ")}</b>.`, html: view(3) + eq([[cs.join(" - "), "r"]]) },
+    ] };
+  },
+  prak(el) {
+    let objs, cs, ticked;
+    const reroll = () => { objs = shuffle(ANIMALS).slice(0, 3); cs = []; while (cs.length < 3) { const x = rnd(1, 9); if (!cs.includes(x)) cs.push(x); } ticked = [[], [], []]; };
+    el.innerHTML = `<div class="stage"><p class="note" style="margin:0">👆 Klik setiap hewan untuk menghitungnya. Angka di bawah kelompok akan terisi.</p><div data-out></div><div class="row"><button class="btn" data-new>🎲 Hewan baru</button><button class="btn ghost" data-show>Tampilkan baris</button></div></div>`;
+    const out = $("[data-out]", el); let show = false;
+    const draw = () => {
+      const allDone = ticked.every((t, i) => t.length === cs[i]);
+      out.innerHTML = `<div class="row" style="align-items:stretch">${objs.map((o, g) => `<div class="group"><div class="items" style="max-width:190px">${range(0, cs[g] - 1).map((i) => `<button class="it ${ticked[g].includes(i) ? "done" : ""}" data-g="${g}" data-i="${i}">${o[0]}${ticked[g].includes(i) ? `<span class="badge">${ticked[g].indexOf(i) + 1}</span>` : ""}</button>`).join("")}</div><span class="cnt">${ticked[g].length === cs[g] ? cs[g] : ticked[g].length || "?"}</span></div>`).join("")}</div>` +
+        eq([show || allDone ? [cs.join(" - "), "r"] : ["? - ? - ?", "q"]], "md");
+      $$(".it", out).forEach((b) => (b.onclick = () => { const g = +b.dataset.g, i = +b.dataset.i; if (!ticked[g].includes(i)) { ticked[g].push(i); const fin = ticked[g].length === cs[g]; sfx(fin ? "ok" : "pop"); draw(); } }));
+    };
+    $("[data-new]", el).onclick = () => { reroll(); show = false; draw(); };
+    $("[data-show]", el).onclick = () => { show = true; draw(); };
+    reroll(); draw();
+  },
+});
+
+topic({
+  id: "pattern", label: "Pola Bilangan", short: "Pola", emoji: "🧩", color: "#a855f7",
+  intro: "Pola bilangan adalah deret angka yang <b>loncatnya selalu sama</b>. Kalau kita tahu besar loncatannya, kita bisa menebak angka berikutnya.",
+  tips: ["🔍 Lihat dua angka pertama: berapa selisihnya?", "✅ Cek apakah selisih itu sama untuk angka-angka lain.", "➕/➖ Pola naik → tambah. Pola turun → kurang."],
+  example() {
+    const up = Math.random() < .5, step = pick([2, 3, 5]), start = up ? rnd(1, 6) : rnd(step * 4 + 1, step * 4 + 6), seq = range(0, 4).map((i) => start + (up ? step : -step) * i);
+    const sq = (k, reveal) => `<div class="seq">${seq.map((v, i) => `${i && i <= k ? `<span class="hopx">${up ? "+" : "−"}${step}</span>` : i ? '<span style="width:20px"></span>' : ""}<div class="sv"><div class="flip ${i === 4 && !reveal ? "hid" : ""}" style="min-width:80px"><b>${i === 4 && !reveal ? "?" : v}</b></div></div>`).join("")}</div>`;
+    return { title: `${seq.slice(0, 4).join(", ")}, …`, steps: [
+      { say: "Perhatikan deret angka ini. Angka terakhir disembunyikan.", html: sq(0, false) },
+      { say: `Dari ${seq[0]} ke ${seq[1]}, loncatnya <b>${up ? "+" : "−"}${step}</b>.`, html: sq(1, false) },
+      { say: `Cek yang lain: semuanya ${up ? "bertambah" : "berkurang"} <b>${step}</b>.`, html: sq(3, false) },
+      { say: `Jadi angka berikutnya <b>${seq[3]} ${up ? "+" : "−"} ${step} = ${seq[4]}</b>.`, html: sq(4, true) },
+    ] };
+  },
+  prak(el) {
+    const S = { start: 2, step: 3, dir: "up", hide: 1 }; let open = new Set();
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Buat pola</h4>${ctl("start", "Angka awal", 0, 50, 2)}<b>Loncatan</b>${seg("step", [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [10, "10"]], 3)}${seg("dir", [["up", "📈 Naik"], ["down", "📉 Turun"]], "up")}<b>Sembunyikan</b>${seg("hide", [[0, "0"], [1, "1"], [2, "2"], [3, "3"]], 1)}<p class="note">👆 Klik kartu "?" untuk membuka jawabannya.</p></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = (k) => {
+      if (k) open = new Set();
+      const up = S.dir === "up"; if (!up && S.start < S.step * 5) setRange(el, "start", S.step * 5, 60, S); else setRange(el, "start", up ? 0 : S.step * 5, up ? 50 : 60, S);
+      const seq = range(0, 5).map((i) => S.start + (up ? S.step : -S.step) * i);
+      out.innerHTML = `<div class="seq">${seq.map((v, i) => { const hid = i >= 6 - S.hide && !open.has(i); return `${i ? `<span class="hopx">${up ? "+" : "−"}${S.step}</span>` : ""}<div class="sv"><div class="flip ${hid ? "hid" : ""}" data-i="${i}" style="min-width:76px"><b>${hid ? "?" : v}</b></div></div>`; }).join("")}</div><div class="note">Aturannya: setiap langkah <b>${up ? "tambah" : "kurang"} ${S.step}</b>.</div>`;
+      $$("[data-i]", out).forEach((c) => (c.onclick = () => { open.add(+c.dataset.i); sfx("ok"); draw(); }));
+    };
+    bind(el, S, () => draw(1)); draw();
+  },
+});
+
+topic({
+  id: "measure", label: "Pengukuran Panjang & Tinggi", short: "Ukur Benda", emoji: "📏", color: "#d97706",
+  intro: "Kita bisa mengukur benda dengan <b>satuan tidak baku</b>, misalnya korek api, jengkal, atau klip. Hitung berapa banyak korek api yang dijajarkan sampai sama tinggi dengan bendanya.",
+  tips: ["🔥 Jajarkan korek api tanpa celah dan tanpa tumpang tindih.", "📏 Benda <b>lebih panjang</b> butuh korek api lebih banyak.", "🚌 Bus lebih panjang dari mobil, mobil lebih panjang dari sepeda."],
+  example() {
+    const [id, l, c] = pick(TALL), u = rnd(3, 6), set = pick(ORDER_SETS), hs = [8, 6, 3];
+    return { title: `Mengukur ${l}`, steps: [
+      { say: `Berapa tinggi <b>${l}</b> ini?`, html: measureVis(id, c, u, false) },
+      { say: `Kita jajarkan korek api dari bawah sampai atas.`, html: measureVis(id, c, u) },
+      { say: `Ada <b>${u} korek api</b>. Jadi tinggi ${l} = ${u} korek api.`, html: measureVis(id, c, u) + eq([[`${u} korek api`, "r"]], "md") },
+      { say: `Membandingkan panjang: <b>${set.map((o) => o[1]).join(" &gt; ")}</b> (dari paling panjang).`, html: lenVis(set.map((o, i) => ({ label: o[1], objectId: o[0], color: SET_COLORS[i], height: hs[i] })), true) },
+    ] };
+  },
+  prak(el) {
+    const S = { obj: 0, u: 4, a: 6, b: 4, m: 1 };
+    el.innerHTML = `<div class="prak"><div class="stage"><div class="row" style="gap:40px;align-items:flex-end"><div data-m></div><div data-l></div></div><div data-fb class="eq md"></div></div><div class="ctrls card"><h4>🎛 Ukur tinggi</h4>${seg("obj", TALL.map((t, i) => [i, t[1]]), 0)}${ctl("u", "Tinggi benda (korek api)", 1, 8, 4)}${seg("m", [[1, "🔥 Korek terlihat"], [0, "🙈 Sembunyikan"]], 1)}<h4>📏 Bandingkan pensil</h4>${ctl("a", "Pensil A", 1, 10, 6)}${ctl("b", "Pensil B", 1, 10, 4)}</div></div>`;
+    const draw = () => {
+      const [id, l, c] = TALL[S.obj];
+      $("[data-m]", el).innerHTML = measureVis(id, c, S.u, !!S.m) + `<p class="note" style="text-align:center;margin-top:8px">Tinggi ${l} = <b>${S.m ? S.u : "?"}</b> korek api</p>`;
+      $("[data-l]", el).innerHTML = lenVis([{ label: "Pensil A", objectId: "pensil", color: "#0ea5e9", height: S.a }, { label: "Pensil B", objectId: "pensil", color: "#f43f5e", height: S.b }], true);
+      $("[data-fb]", el).innerHTML = S.a === S.b ? "Pensil A <span class='r'>sama panjang</span> dengan Pensil B" : `Pensil ${S.a > S.b ? "A" : "B"} <span class="r">lebih panjang</span>`;
+    };
+    bind(el, S, draw); draw();
+  },
+});
+
+topic({
+  id: "placeValue", label: "Puluhan & Satuan", short: "Nilai Tempat", emoji: "🧱", color: "#2563eb",
+  intro: "Bilangan dua angka terdiri dari <b>puluhan</b> dan <b>satuan</b>. <b>10 satuan</b> bisa ditukar jadi <b>1 puluhan</b> (satu batang). Angka depan = puluhan, angka belakang = satuan.",
+  tips: ["🟦 1 batang = 10 kotak kecil = 1 puluhan.", "🟧 1 kotak kecil = 1 satuan.", "🧮 47 = 4 puluhan + 7 satuan = 40 + 7."],
+  example() {
+    const n = rnd(21, 89), t = Math.floor(n / 10), o = n % 10, big = `<div class="big-n"><span class="tc">${t}</span><span class="oc">${o}</span></div>`;
+    return { title: `Bilangan ${n}`, steps: [
+      { say: `Kita uraikan bilangan <b>${n}</b>.`, html: big },
+      { say: `Angka depan <b class="tc">${t}</b> = <b>${t} puluhan</b>, yaitu ${t} batang isi sepuluh.`, html: big + b10(t, 0, "hi-t") },
+      { say: `Angka belakang <b class="oc">${o}</b> = <b>${o} satuan</b>, yaitu ${o} kotak kecil.`, html: big + b10(t, o, "hi-o") },
+      { say: `Jadi <b>${n} = ${t} puluhan + ${o} satuan = ${t * 10} + ${o}</b>.`, html: b10(t, o) + eq([`${t}×10`, "+", String(o), "=", [n, "r"]], "md") },
+    ] };
+  },
+  prak(el) {
+    const S = { t: 2, o: 4 }; let msg = "";
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Susun bilangan</h4><div class="row"><button class="btn" data-a="t+">+ 1 puluhan</button><button class="btn ghost" data-a="t-">− 1 puluhan</button></div><div class="row"><button class="btn" data-a="o+" style="background:var(--org)">+ 1 satuan</button><button class="btn ghost" data-a="o-">− 1 satuan</button></div><label class="ctl" style="display:flex;gap:8px"><span class="ctl-l" style="flex:none">Ketik bilangan:</span><input type="number" min="0" max="99" value="24" data-num style="width:90px;font:800 22px var(--fh);border:2px solid var(--line);border-radius:10px;padding:4px 8px"></label><p class="note">🔁 Tambah satuan saat sudah ada 9: sepuluh satuan otomatis ditukar jadi 1 puluhan!</p></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = () => {
+      const n = S.t * 10 + S.o;
+      out.innerHTML = `<div class="big-n"><span class="tc">${S.t}</span><span class="oc">${S.o}</span></div>` + b10(S.t, S.o) +
+        `<div class="eq md"><span class="tc">${S.t} puluhan</span> + <span class="oc">${S.o} satuan</span> = <span class="r">${n}</span></div>` + (msg ? `<div class="note">${msg}</div>` : "");
+      $("[data-num]", el).value = n; msg = "";
+    };
+    $$("[data-a]", el).forEach((b) => (b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "t+" && S.t < 9) S.t++; else if (a === "t-" && S.t > 0) S.t--;
+      else if (a === "o+") { if (S.o < 9) S.o++; else if (S.t < 9) { S.o = 0; S.t++; msg = "🎉 10 satuan ditukar jadi 1 puluhan!"; sfx("ok"); } }
+      else if (a === "o-") { if (S.o > 0) S.o--; else if (S.t > 0) { S.t--; S.o = 9; msg = "🔓 1 puluhan dibuka jadi 10 satuan, lalu diambil 1."; } }
+      sfx("pop"); draw();
+    }));
+    $("[data-num]", el).onchange = (e) => { const n = Math.max(0, Math.min(99, +e.target.value || 0)); S.t = Math.floor(n / 10); S.o = n % 10; draw(); };
+    draw();
+  },
+});
+
+topic({
+  id: "numberName", label: "Angka & Nama Bilangan", short: "Nama Bilangan", emoji: "🔤", color: "#db2777",
+  intro: "Setiap angka punya <b>nama</b>. Untuk bilangan dua angka, sebut <b>puluhannya dulu</b> lalu <b>satuannya</b>. Contoh: 47 dibaca <b>empat puluh tujuh</b>.",
+  tips: ["🔟 10 = <b>sepuluh</b>, 11 = <b>sebelas</b>.", "🔢 12–19 pakai kata <b>belas</b>: 15 = lima belas.", "💯 20–99 pakai kata <b>puluh</b>: 80 = delapan puluh."],
+  example() {
+    const n = pick([rnd(12, 19), rnd(21, 99), rnd(2, 9) * 10]), t = Math.floor(n / 10), o = n % 10;
+    const parts = n < 20 ? [[`${UNIT_W[o]}`, "oc"], [" belas", "tc"]] : o ? [[`${UNIT_W[t]} puluh`, "tc"], [` ${UNIT_W[o]}`, "oc"]] : [[`${UNIT_W[t]} puluh`, "tc"]];
+    return { title: `Membaca ${n}`, steps: [
+      { say: `Bagaimana cara membaca <b>${n}</b>?`, html: `<div class="big-n"><span class="tc">${t}</span><span class="oc">${o}</span></div>` },
+      { say: n < 20 ? `Bilangan 12 sampai 19 dibaca: <b>satuannya + "belas"</b>.` : `Angka depan <b class="tc">${t}</b> dibaca <b>${UNIT_W[t]} puluh</b>.`, html: `<div class="big-n"><span class="tc">${t}</span><span class="oc">${o}</span></div>` + b10(t, o, n < 20 ? "" : "hi-t") },
+      { say: o === 0 ? `Satuannya 0, jadi tidak perlu disebut.` : n < 20 ? `Satuannya <b class="oc">${o}</b> → <b>${UNIT_W[o]} belas</b>.` : `Angka belakang <b class="oc">${o}</b> dibaca <b>${UNIT_W[o]}</b>.`, html: `<div class="big-n"><span class="tc">${t}</span><span class="oc">${o}</span></div>` + b10(t, o, "hi-o") },
+      { say: `Jadi ${n} dibaca <b>"${numName(n)}"</b>. 🔊 Klik tombol suara untuk mendengarnya.`, html: `<div class="eq md">${parts.map((p) => `<span class="${p[1]}">${p[0]}</span>`).join("")}</div><button class="btn" onclick="speak('${numName(n)}')">🔊 Dengarkan</button>` },
+    ] };
+  },
+  prak(el) {
+    const S = { n: 47, hide: 0 };
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Pilih angka</h4>${ctl("n", "Angka", 1, 99, 47)}<div class="seg" data-quick>${[10, 11, 15, 20, 37, 80, 99].map((v) => `<button data-q="${v}">${v}</button>`).join("")}</div>${seg("hide", [[0, "👀 Nama terlihat"], [1, "🙈 Tebak nama"]], 0)}<p class="note">🔊 Tombol suara membacakan angkanya dalam bahasa Indonesia.</p></div></div>`;
+    const out = $("[data-out]", el); let reveal = false;
+    const draw = (k) => {
+      if (k) reveal = false;
+      const n = S.n, t = Math.floor(n / 10), o = n % 10, show = !S.hide || reveal;
+      out.innerHTML = `<div class="big-n">${t ? `<span class="tc">${t}</span>` : ""}<span class="oc">${o}</span></div>${b10(t, o)}<div class="eq md" style="cursor:pointer" data-rev>${show ? `"${numName(n)}"` : '<span class="q">klik untuk membuka nama</span>'}</div><button class="btn" data-say>🔊 Bacakan</button>`;
+      $("[data-rev]", out).onclick = () => { reveal = true; sfx("ok"); draw(); };
+      $("[data-say]", out).onclick = () => speak(numName(n));
+    };
+    $$("[data-q]", el).forEach((b) => (b.onclick = () => { S.n = +b.dataset.q; const c = $('.ctl[data-k="n"]', el); $("input", c).value = S.n; $("output", c).textContent = S.n; draw(1); }));
+    bind(el, S, () => draw(1)); draw();
+  },
+});
+
+topic({
+  id: "comparisonTens", label: "Perbandingan Angka Puluhan", short: "Banding Puluhan", emoji: "🐊", color: "#16a34a",
+  intro: "Untuk membandingkan bilangan dua angka, <b>bandingkan puluhannya dulu</b>. Kalau puluhannya sama, baru <b>bandingkan satuannya</b>.",
+  tips: ["1️⃣ Lihat angka depan (puluhan). Yang lebih besar menang.", "2️⃣ Kalau puluhannya sama, lihat angka belakang (satuan).", "🐊 Mulut buaya tetap menghadap angka yang lebih besar."],
+  example() {
+    const same = Math.random() < .4, ta = rnd(2, 8), tb = same ? ta : pick(range(1, 9).filter((x) => x !== ta)), oa = rnd(0, 9); let ob = rnd(0, 9); if (same && ob === oa) ob = (oa + 3) % 10;
+    const a = ta * 10 + oa, b = tb * 10 + ob, s = a > b ? "&gt;" : a < b ? "&lt;" : "=";
+    const view = (cls) => `<div class="row" style="gap:40px;align-items:flex-end"><div class="group"><div class="big-n" style="font-size:64px"><span class="tc">${ta}</span><span class="oc">${oa}</span></div>${b10(ta, oa, cls)}</div><div class="group"><div class="big-n" style="font-size:64px"><span class="tc">${tb}</span><span class="oc">${ob}</span></div>${b10(tb, ob, cls)}</div></div>`;
+    return { title: `${a} ... ${b}`, steps: [
+      { say: `Kita bandingkan <b>${a}</b> dan <b>${b}</b>.`, html: view("") },
+      { say: same ? `Puluhannya sama: <b>${ta}</b> dan <b>${tb}</b>. Belum ketemu pemenangnya!` : `Bandingkan puluhan: <b>${ta}</b> dan <b>${tb}</b>. ${Math.max(ta, tb)} lebih besar!`, html: view("hi-t") },
+      ...(same ? [{ say: `Lanjut ke satuan: <b>${oa}</b> dan <b>${ob}</b>. ${Math.max(oa, ob)} lebih besar!`, html: view("hi-o") }] : []),
+      { say: `Jadi <b>${a} ${s} ${b}</b>.`, html: eq([String(a), [s, "r"], String(b)]) },
+    ] };
+  },
+  prak(el) {
+    const S = { a: 47, b: 43 }; let stage = 0;
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur bilangan</h4>${ctl("a", "Bilangan kiri", 10, 99, 47)}${ctl("b", "Bilangan kanan", 10, 99, 43)}<button class="btn ghost" data-rand>🎲 Acak</button><p class="note">Klik tombol langkah untuk membandingkan sedikit demi sedikit.</p></div></div>`;
+    const out = $("[data-out]", el);
+    const draw = (k) => {
+      if (k) stage = 0;
+      const ta = Math.floor(S.a / 10), oa = S.a % 10, tb = Math.floor(S.b / 10), ob = S.b % 10, s = S.a > S.b ? "&gt;" : S.a < S.b ? "&lt;" : "=";
+      const cls = stage === 1 ? "hi-t" : stage === 2 ? "hi-o" : "";
+      const tDone = ta !== tb, final = stage === 3 || (stage === 1 && tDone) || stage === 2;
+      let msg = "";
+      if (stage >= 1) msg += `<div class="note">Puluhan: <b class="tc">${ta}</b> vs <b class="tc">${tb}</b> → ${tDone ? `<b>${Math.max(ta, tb)} lebih besar</b>` : "sama, lanjut ke satuan"}</div>`;
+      if (stage >= 2) msg += `<div class="note">Satuan: <b class="oc">${oa}</b> vs <b class="oc">${ob}</b> → ${oa === ob ? "sama juga!" : `<b>${Math.max(oa, ob)} lebih besar</b>`}</div>`;
+      out.innerHTML = `<div class="row" style="gap:30px;align-items:center"><div class="group"><div class="big-n" style="font-size:60px"><span class="tc">${ta}</span><span class="oc">${oa}</span></div>${b10(ta, oa, cls)}</div><div class="cmp-sym ${final ? "" : "hid"}">${final ? s : "?"}</div><div class="group"><div class="big-n" style="font-size:60px"><span class="tc">${tb}</span><span class="oc">${ob}</span></div>${b10(tb, ob, cls)}</div></div>${msg}` +
+        `<div class="row">${!final ? `<button class="btn" data-step>${stage === 0 ? "1️⃣ Bandingkan puluhan" : "2️⃣ Bandingkan satuan"}</button>` : ""}<button class="btn ghost" data-skip>Langsung jawab</button></div>`;
+      const st = $("[data-step]", out); if (st) st.onclick = () => { stage = stage === 0 ? 1 : 2; sfx(stage === 1 && tDone || stage === 2 ? "ok" : "pop"); draw(); };
+      $("[data-skip]", out).onclick = () => { stage = 3; draw(); };
+    };
+    $("[data-rand]", el).onclick = () => { const t = rnd(1, 9); S.a = t * 10 + rnd(0, 9); S.b = (Math.random() < .5 ? t : rnd(1, 9)) * 10 + rnd(0, 9); $$(".ctl", el).forEach((c) => { $("input", c).value = S[c.dataset.k]; $("output", c).textContent = S[c.dataset.k]; }); draw(1); };
+    bind(el, S, () => draw(1)); draw();
+  },
+});
+
+/* ================= quiz engine ================= */
+function visualHTML(v) {
+  if (!v) return "";
+  if (v.type === "shape") return shapeSVG(v.shapeId, v.color);
+  if (v.type === "measure") return measureVis(v.objectId, v.color, v.units);
+  if (v.type === "lengths") return lenVis(v.items);
+  return "";
+}
+function runQuiz(el, makeList, onBack) {
+  let qs = makeList(), i = 0, ans = [], answered = false;
+  const show = () => {
+    const q = qs[i]; answered = false;
+    const long = q.prompt.length > 26 && !q.emoji;
+    el.innerHTML = `<div class="card"><div class="qz-top"><div class="qdots">${qs.map((_, k) => `<i class="${k === i ? "now" : ans[k] == null ? "" : ans[k] === qs[k].correctIndex ? "ok" : "bad"}"></i>`).join("")}</div><b class="ml">Soal ${i + 1} dari ${qs.length}</b>${onBack ? '<button class="btn ghost sm" data-back>⚙ Pengaturan</button>' : ""}</div>
+      <div class="qcard">${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${visualHTML(q.visual)}${q.prompt ? `<div class="qprompt ${long ? "long" : ""}">${esc(q.prompt)}</div>` : ""}${q.instruction ? `<p class="qinst">${esc(q.instruction)}</p>` : ""}
+      <div class="choices ${q.choices.length === 3 ? "c3" : ""}">${q.choices.map((c, k) => `<button class="ch" data-k="${k}"><kbd>${k + 1}</kbd>${esc(c)}</button>`).join("")}</div><div data-fb style="width:100%;display:flex;justify-content:center"></div></div></div>`;
+    $$(".ch", el).forEach((b) => (b.onclick = () => choose(+b.dataset.k)));
+    const bk = $("[data-back]", el); if (bk) bk.onclick = onBack;
+  };
+  const choose = (k) => {
+    if (answered) return; answered = true; const q = qs[i], ok = k === q.correctIndex; ans[i] = k;
+    $$(".ch", el).forEach((b, j) => { b.disabled = true; if (j === q.correctIndex) b.classList.add("ok"); else if (j === k) b.classList.add("bad"); });
+    sfx(ok ? "ok" : "bad");
+    $$(".qdots i", el)[i].className = ok ? "ok" : "bad";
+    $("[data-fb]", el).innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><span class="ico">${ok ? "🎉" : "💡"}</span><div class="txt"><b>${ok ? pick(["Hebat! Jawabanmu benar!", "Pintar sekali!", "Betul! Keren!"]) : "Belum tepat, ayo lihat penjelasannya"}</b>${esc(q.explanation)}</div><button class="btn" data-next>${i + 1 < qs.length ? "Lanjut →" : "Lihat hasil 🏁"}</button></div>`;
+    $("[data-next]", el).onclick = next; $("[data-next]", el).focus();
+  };
+  const next = () => { if (i + 1 < qs.length) { i++; show(); } else result(); };
+  const result = () => {
+    const score = ans.filter((a, k) => a === qs[k].correctIndex).length, pct = score / qs.length, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : score ? 1 : 0;
+    el.innerHTML = `<div class="card result"><div class="stars">${[0, 1, 2].map((s) => `<span class="${s < stars ? "" : "off"}">⭐</span>`).join("")}</div><div class="score">${score} / ${qs.length}</div><p class="lead" style="margin:6px 0 14px">${pct === 1 ? "Sempurna! Semua jawaban benar 🎉" : pct >= .6 ? "Bagus sekali! Terus berlatih ya 💪" : "Ayo coba lagi, kamu pasti bisa! 🌱"}</p>
+      <div class="row"><button class="btn" data-again>🔁 Coba lagi</button>${onBack ? '<button class="btn ghost" data-back>⚙ Ubah pengaturan</button>' : ""}</div>
+      <div class="review">${qs.map((q, k) => { const ok = ans[k] === q.correctIndex; return `<div class="rv ${ok ? "" : "bad"}"><span>${ok ? "✅" : "❌"}</span><div><span class="q">${k + 1}. ${esc(q.prompt || q.instruction)}</span><small>Jawabanmu: <b>${esc(q.choices[ans[k]])}</b>${ok ? "" : ` · Jawaban benar: <b>${esc(q.choices[q.correctIndex])}</b>`}</small><small>${esc(q.explanation)}</small></div></div>`; }).join("")}</div></div>`;
+    if (pct >= .8) { confetti(); sfx("win"); }
+    $("[data-again]", el).onclick = () => { qs = makeList(); i = 0; ans = []; show(); };
+    const bk = $("[data-back]", el); if (bk) bk.onclick = onBack;
+  };
+  el._key = (e) => {
+    if (!el.isConnected) return;
+    if (!answered && /^[1-4]$/.test(e.key)) { const k = +e.key - 1; if (qs[i] && k < qs[i].choices.length) choose(k); }
+    else if (answered && e.key === "Enter" && document.activeElement?.dataset?.next == null) { e.preventDefault(); const n = $("[data-next]", el); if (n) n.click(); }
+  };
+  show();
+}
+
+/* ================= app shell ================= */
+const main = $("#main"), tl = $("#tlist");
+const TABS = [["materi", "📖 Materi"], ["praktikum", "🎮 Praktikum"], ["latihan", "✏️ Latihan"]];
+let quizCount = +(localStorage.getItem("anharlab.mtk.count") || 10);
+tl.innerHTML = T.map((t, i) => `<button class="titem" data-t="${t.id}" style="--c:${t.color}"><span class="em">${t.emoji}</span><span>${t.label}</span><span class="no">${i + 1}</span></button>`).join("") +
+  `<button class="titem mix" data-t="campuran" style="--c:#eab308"><span class="em">🎯</span><span>Kuis Campuran</span></button>`;
+$$(".titem", tl).forEach((b) => (b.onclick = () => go(b.dataset.t, b.dataset.t === "campuran" ? "" : "materi")));
+
+function go(id, tab) { location.hash = `#/${id}${tab ? "/" + tab : ""}`; }
+function route() {
+  const [, id = T[0].id, tab = "materi"] = location.hash.split("/");
+  $$(".titem", tl).forEach((b) => b.classList.toggle("on", b.dataset.t === id));
+  const on = $(".titem.on", tl); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (id === "campuran") return renderMix();
+  const t = T.find((x) => x.id === id) || T[0], idx = T.indexOf(t);
+  document.documentElement.style.setProperty("--c", t.color);
+  main.style.setProperty("--c", t.color);
+  main.innerHTML = `<div class="head"><span class="big" style="--c:${t.color}">${t.emoji}</span><div><small>Materi ${idx + 1} dari ${T.length}</small><h1>${t.label}</h1></div><nav class="tabs">${TABS.map(([k, l], j) => `<button class="tab ${k === tab ? "on" : ""}" data-tab="${k}">${l} <kbd>${j + 1}</kbd></button>`).join("")}</nav></div><div class="panel" data-panel></div>
+    <div class="row" style="justify-content:space-between;margin-top:18px">${idx > 0 ? `<button class="btn ghost" data-go="${T[idx - 1].id}">← ${T[idx - 1].short}</button>` : "<span></span>"}${idx < T.length - 1 ? `<button class="btn ghost" data-go="${T[idx + 1].id}">${T[idx + 1].short} →</button>` : `<button class="btn ghost" data-go="campuran">🎯 Kuis Campuran →</button>`}</div>`;
+  $$("[data-tab]", main).forEach((b) => (b.onclick = () => go(t.id, b.dataset.tab)));
+  $$("[data-go]", main).forEach((b) => (b.onclick = () => go(b.dataset.go, b.dataset.go === "campuran" ? "" : tab)));
+  const p = $("[data-panel]", main);
+  if (tab === "praktikum") t.prak(p);
+  else if (tab === "latihan") renderPractice(p, t);
+  else renderMateri(p, t);
+  window.scrollTo({ top: 0 });
+}
+function renderMateri(p, t) {
+  p.innerHTML = `<p class="lead">${t.intro}</p><ul class="tips">${t.tips.map((x) => `<li>${x}</li>`).join("")}</ul>
+    <div class="card"><div class="ex-head"><span class="pill">Contoh</span><span class="ex-title" data-title></span><button class="btn ghost sm ml" data-new>🎲 Contoh lain</button></div>
+    <div class="stage" data-stage></div><div class="say" data-say></div>
+    <div class="ex-nav"><button class="btn ghost" data-prev>◀ Kembali</button><div class="dots" data-dots></div><button class="btn" data-next>Langkah berikutnya ▶</button></div></div>`;
+  let ex, k;
+  const load = () => { ex = t.example(); k = 0; $("[data-title]", p).textContent = ex.title.replace(/&gt;/g, ">").replace(/&lt;/g, "<"); show(); };
+  const show = () => {
+    const s = ex.steps[k]; $("[data-stage]", p).innerHTML = s.html; $("[data-say]", p).innerHTML = s.say;
+    $("[data-dots]", p).innerHTML = ex.steps.map((_, j) => `<i class="${j === k ? "on" : j < k ? "done" : ""}" data-j="${j}"></i>`).join("");
+    $$("[data-j]", p).forEach((d) => (d.onclick = () => { k = +d.dataset.j; show(); }));
+    $("[data-prev]", p).disabled = k === 0;
+    const nx = $("[data-next]", p); nx.textContent = k === ex.steps.length - 1 ? "🎲 Contoh baru" : "Langkah berikutnya ▶";
+  };
+  $("[data-new]", p).onclick = () => { sfx("pop"); load(); };
+  $("[data-prev]", p).onclick = () => { if (k > 0) { k--; show(); } };
+  $("[data-next]", p).onclick = () => { if (k < ex.steps.length - 1) { k++; sfx("pop"); show(); } else load(); };
+  p._key = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); $("[data-next]", p).click(); } };
+  load();
+}
+function renderPractice(p, t) {
+  p.innerHTML = `<div class="qset" style="margin-bottom:12px">Jumlah soal: ${seg("count", [[5, "5"], [10, "10"], [15, "15"], [20, "20"]], quizCount)}<span class="ml">Tekan <kbd>1</kbd>–<kbd>4</kbd> untuk memilih jawaban</span></div><div data-q></div>`;
+  const S = {}; bind(p, S, () => { quizCount = S.count; localStorage.setItem("anharlab.mtk.count", quizCount); start(); });
+  const q = $("[data-q]", p);
+  const start = () => runQuiz(q, () => range(1, quizCount).map(() => G[t.id]()));
+  p._key = (e) => q._key && q._key(e);
+  start();
+}
+function renderMix() {
+  document.documentElement.style.setProperty("--c", "#0ea5e9"); main.style.setProperty("--c", "#0ea5e9");
+  const saved = JSON.parse(localStorage.getItem("anharlab.mtk.mix") || "null") || { ids: ["addition", "comparison", "ordering"], mode: "per", n: 10 };
+  main.innerHTML = `<div class="head"><span class="big" style="--c:#eab308">🎯</span><div><small>Latihan gabungan</small><h1>Kuis Campuran</h1></div></div><div class="panel" data-panel></div>`;
+  const p = $("[data-panel]", main);
+  const setup = () => {
+    p._key = null;
+    p.innerHTML = `<div class="card"><p class="lead">Pilih materi yang ingin dilatih (minimal 1), lalu atur jumlah soalnya.</p>
+      <div class="row" style="justify-content:flex-start"><button class="btn ghost sm" data-all>Pilih semua</button><button class="btn ghost sm" data-none>Kosongkan</button></div>
+      <div class="mixgrid">${T.map((t) => `<label><input type="checkbox" value="${t.id}" ${saved.ids.includes(t.id) ? "checked" : ""}><span>${t.emoji}</span>${t.label}</label>`).join("")}</div>
+      <div class="ctrls" style="max-width:520px">${seg("mode", [["per", "Jumlah per materi"], ["total", "Total soal"]], saved.mode)}${ctl("n", "Jumlah soal", 1, 30, saved.n)}<p class="note" data-sum></p><button class="btn" data-start style="font-size:20px;justify-content:center">🚀 Mulai Latihan</button></div></div>`;
+    const S = { mode: saved.mode, n: saved.n };
+    const sum = () => {
+      const ids = $$("input[type=checkbox]:checked", p).map((c) => c.value), k = ids.length;
+      $("[data-start]", p).disabled = !k;
+      $("[data-sum]", p).innerHTML = !k ? "Pilih minimal 1 materi dulu ya." : S.mode === "per" ? `${k} materi × ${S.n} soal = <b>${k * S.n} soal</b>.` : `Total <b>${S.n} soal</b> dibagi rata ke ${k} materi${S.n % k ? " (sisanya ke materi paling atas)" : ""}.`;
+    };
+    bind(p, S, sum); $$("input[type=checkbox]", p).forEach((c) => (c.onchange = sum));
+    $("[data-all]", p).onclick = () => { $$("input[type=checkbox]", p).forEach((c) => (c.checked = true)); sum(); };
+    $("[data-none]", p).onclick = () => { $$("input[type=checkbox]", p).forEach((c) => (c.checked = false)); sum(); };
+    $("[data-start]", p).onclick = () => {
+      const ids = $$("input[type=checkbox]:checked", p).map((c) => c.value); Object.assign(saved, { ids, mode: S.mode, n: S.n }); localStorage.setItem("anharlab.mtk.mix", JSON.stringify(saved));
+      const make = () => {
+        const list = []; const k = ids.length, base = Math.floor(S.n / k), rest = S.n % k;
+        ids.forEach((id, j) => { const cnt = S.mode === "per" ? S.n : base + (j < rest ? 1 : 0); const t = T.find((x) => x.id === id); for (let i = 0; i < cnt; i++) list.push({ ...G[id](), tag: `${t.emoji} ${t.label}` }); });
+        return shuffle(list);
+      };
+      p.innerHTML = ""; runQuiz(p, make, setup);
+    };
+    sum();
+  };
+  setup();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input,textarea,select")) return;
+  const p = $("[data-panel]", main), [, id = T[0].id, tab = "materi"] = location.hash.split("/");
+  if (e.key === "f" || e.key === "F") return toggleFs();
+  if (id !== "campuran" && /^[123]$/.test(e.key) && !(tab === "latihan")) return go(id, TABS[+e.key - 1][0]);
+  if (p && p._key) p._key(e);
+  if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && id !== "campuran" && tab !== "praktikum") {
+    const i = T.findIndex((x) => x.id === id) + (e.key === "ArrowRight" ? 1 : -1);
+    if (T[i]) go(T[i].id, tab);
+  }
+});
+function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+$("#fsBtn").onclick = toggleFs;
+const sb = $("#sndBtn"); const paintSnd = () => { sb.classList.toggle("off", !SOUND); sb.firstChild.textContent = SOUND ? "🔊 " : "🔇 "; };
+sb.onclick = () => { SOUND = !SOUND; localStorage.setItem("anharlab.mtk.sound", SOUND ? "1" : "0"); paintSnd(); sfx("pop"); }; paintSnd();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

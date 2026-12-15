@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""
+GopherLab local server.
+
+Serves the static site and proxies code execution/formatting to the official
+Go Playground API. No third-party dependencies required.
+
+Usage:
+    python3 server.py
+    open http://localhost:8000
+
+The site still works as a static learning site without this server, but the
+"Jalankan" (run) and "Rapikan" (format) buttons need it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+GO_COMPILE_URL = "https://go.dev/_/compile"
+GO_FMT_URL = "https://go.dev/_/fmt"
+MAX_BODY = 128 * 1024
+REQUEST_TIMEOUT = 40
+
+
+def post_form(url: str, fields: dict[str, str]) -> dict:
+    data = urllib.parse.urlencode(fields).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "GopherLab/1.0 (local learning project)",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+        payload = response.read().decode("utf-8", errors="replace")
+    return json.loads(payload)
+
+
+class GopherLabHandler(SimpleHTTPRequestHandler):
+    server_version = "GopherLab/1.0"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=ROOT, **kwargs)
+
+    def log_message(self, fmt: str, *args) -> None:
+        if "/api/" in (args[0] if args else ""):
+            sys.stderr.write("[gopherlab] %s\n" % (fmt % args))
+        elif self.command != "GET":
+            sys.stderr.write("[gopherlab] %s\n" % (fmt % args))
+
+    def send_json(self, payload: dict, status: int = 200) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_json(self) -> dict | None:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self.send_json({"ok": False, "error": "Content-Length tidak valid."}, 400)
+            return None
+
+        if length <= 0:
+            self.send_json({"ok": False, "error": "Body kosong."}, 400)
+            return None
+        if length > MAX_BODY:
+            self.send_json({"ok": False, "error": "Kode terlalu besar (maksimal 128 KB)."}, 413)
+            return None
+
+        raw = self.rfile.read(length)
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self.send_json({"ok": False, "error": "JSON tidak valid."}, 400)
+            return None
+
+        if not isinstance(data, dict):
+            self.send_json({"ok": False, "error": "Format request tidak valid."}, 400)
+            return None
+        return data
+
+    def do_GET(self) -> None:
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/api/health":
+            self.send_json(
+                {
+                    "ok": True,
+                    "service": "gopherlab-runner",
+                    "compile": "go.dev playground",
+                }
+            )
+            return
+        if path == "/api/version":
+            self.send_json({"ok": True, "version": "1.0.0"})
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/api/run":
+            self.handle_run()
+        elif path == "/api/fmt":
+            self.handle_fmt()
+        else:
+            self.send_json({"ok": False, "error": "Endpoint tidak ditemukan."}, 404)
+
+    def handle_run(self) -> None:
+        payload = self.read_json()
+        if payload is None:
+            return
+
+        code = payload.get("code", "")
+        if not isinstance(code, str) or not code.strip():
+            self.send_json({"ok": False, "error": "Kode tidak boleh kosong."}, 400)
+            return
+        if len(code.encode("utf-8")) > MAX_BODY:
+            self.send_json({"ok": False, "error": "Kode terlalu besar."}, 413)
+            return
+
+        try:
+            result = post_form(
+                GO_COMPILE_URL,
+                {"version": "2", "body": code, "withVet": "true"},
+            )
+        except urllib.error.HTTPError as exc:
+            self.send_json(
+                {"ok": False, "error": f"Go Playground API menolak request (HTTP {exc.code})."},
+                502,
+            )
+            return
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            self.send_json(
+                {
+                    "ok": False,
+                    "error": "Tidak bisa menghubungi Go Playground API. Periksa koneksi internet."
+                    f" ({type(exc).__name__})",
+                },
+                502,
+            )
+            return
+
+        events = result.get("Events") or []
+        stdout_parts: list[str] = []
+        stderr_parts: list[str] = []
+        for event in events:
+            if not isinstance(event, dict):
+                continue
+            message = event.get("Message") or ""
+            kind = event.get("Kind") or "stdout"
+            if kind == "stderr":
+                stderr_parts.append(message)
+            else:
+                stdout_parts.append(message)
+
+        errors = result.get("Errors") or ""
+        vet = result.get("VetErrors") or ""
+        response = {
+            "ok": not bool(errors),
+            "stdout": "".join(stdout_parts),
+            "stderr": "".join(stderr_parts),
+            "errors": errors,
+            "vet": vet,
+            "events": events,
+        }
+        self.send_json(response)
+
+    def handle_fmt(self) -> None:
+        payload = self.read_json()
+        if payload is None:
+            return
+
+        code = payload.get("code", "")
+        if not isinstance(code, str) or not code.strip():
+            self.send_json({"ok": False, "error": "Kode tidak boleh kosong."}, 400)
+            return
+        if len(code.encode("utf-8")) > MAX_BODY:
+            self.send_json({"ok": False, "error": "Kode terlalu besar."}, 413)
+            return
+
+        try:
+            result = post_form(GO_FMT_URL, {"body": code})
+        except urllib.error.HTTPError as exc:
+            self.send_json({"ok": False, "error": f"Formatter API error (HTTP {exc.code})."}, 502)
+            return
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            self.send_json(
+                {
+                    "ok": False,
+                    "error": "Tidak bisa menghubungi formatter Go. Periksa koneksi internet."
+                    f" ({type(exc).__name__})",
+                },
+                502,
+            )
+            return
+
+        self.send_json(
+            {
+                "ok": not bool(result.get("Error")),
+                "body": result.get("Body") or "",
+                "error": result.get("Error") or "",
+            }
+        )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Jalankan GopherLab secara lokal.")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    parser.add_argument("--host", default="127.0.0.1")
+    args = parser.parse_args()
+
+    if not os.path.isfile(os.path.join(ROOT, "index.html")):
+        print("index.html tidak ditemukan. Jalankan server.py dari folder proyek.", file=sys.stderr)
+        raise SystemExit(1)
+
+    server = ThreadingHTTPServer((args.host, args.port), GopherLabHandler)
+    print()
+    print("  GopherLab siap ✦")
+    print(f"  Buka http://localhost:{args.port}")
+    print("  Runner Go: aktif (via Go Playground API)")
+    print("  Tekan Ctrl+C untuk berhenti.")
+    print()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nSampai jumpa!")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
