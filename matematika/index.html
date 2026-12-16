@@ -31,6 +31,8 @@ a{color:inherit}
 .tbtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:7px 12px;font-weight:800;display:inline-flex;gap:6px;align-items:center;text-decoration:none;transition:.15s}
 .tbtn:hover{border-color:var(--sky);transform:translateY(-1px)}
 .tbtn.off{opacity:.55}
+.spd{padding:4px 8px;font-size:14px}
+.spd select{border:0;background:none;font:inherit;font-weight:800;color:inherit;cursor:pointer;padding:2px}
 .layout{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:22px;max-width:1500px;margin:0 auto}
 .side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
 .side h3{font:800 13px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:6px 8px 10px}
@@ -192,6 +194,7 @@ main{min-width:0}
 .qcard{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .qtag{font-weight:800;font-size:13px;background:var(--sky-s);color:var(--sky-d);padding:4px 12px;border-radius:99px}
 .qprompt{font:800 clamp(38px,5vw,60px)/1.15 var(--fh);overflow-wrap:anywhere}
+.qprompt.emo-s{font-size:clamp(24px,2.8vw,36px);max-width:760px;line-height:1.35}
 .qprompt.long{font:700 clamp(20px,2vw,26px)/1.5 var(--fb);max-width:720px}
 .qinst{margin:0;font-weight:800;color:var(--muted);font-size:18px}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:720px}
@@ -228,6 +231,301 @@ main{min-width:0}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* ===== mini games ===== */
+.subtabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.subtabs button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 18px;font-weight:800;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.subtabs button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gm{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.gm-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm-name{font:800 22px var(--fh);margin-right:auto}
+.gm-stat{background:#f1f5f9;border-radius:12px;padding:6px 12px;font-weight:800;display:inline-flex;gap:6px;align-items:center}
+.gm-stat b{font:800 19px var(--fh);color:var(--c)}
+.gm-say{font-size:clamp(19px,1.8vw,24px);font-weight:700;text-align:center;min-height:1.6em;line-height:1.45;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gm-say b{color:var(--c)}
+.gm-hint{color:var(--muted);font-size:.75em}
+.gm-eq{font:800 clamp(36px,4.5vw,54px)/1.1 var(--fh);color:var(--ink)}
+.gm-say .gm-eq{display:inline}
+.gm-word{font:800 clamp(30px,4vw,48px)/1.1 var(--fh);color:var(--c)}
+.gm-do{font-weight:800}
+.gm-story{font-size:clamp(17px,1.6vw,21px)}
+.gm-mini svg{width:34px;height:34px;vertical-align:middle}
+.gm-arena{--u:36px;position:relative;height:410px;border-radius:22px;overflow:hidden;border:3px solid #e0f2fe;transition:box-shadow .3s;
+  background:radial-gradient(ellipse 70px 22px at 14% 14%,#fff 96%,transparent),radial-gradient(ellipse 50px 18px at 20% 10%,#fff 96%,transparent),radial-gradient(ellipse 96px 26px at 80% 11%,#fff 96%,transparent),linear-gradient(180deg,#bae6fd 0%,#e0f2fe 74%,#bbf7d0 74%,#86efac 100%)}
+.gm-arena.flow{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px;flex-wrap:wrap;overflow:auto}
+.gm-arena.won{box-shadow:inset 0 0 0 5px var(--grn)}
+.gm-ans{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.gm-c{position:relative;border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 20px;font:800 30px var(--fh);box-shadow:0 5px 0 var(--line);min-width:78px;transition:.12s}
+.gm-c:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px)}
+.gm-c.ok{background:var(--grn-s);border-color:var(--grn);box-shadow:0 5px 0 #6ee7b7}
+.gm-c.bad{background:var(--pink-s);border-color:#fda4af}
+.gm-c:disabled{opacity:.35}
+.gm-tiles{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.gm-tiles .gm-c{min-width:60px;font-size:26px;padding:6px 14px}
+.gm-dash{font:800 30px var(--fh)}
+.gm-msg{text-align:center;font-weight:800;font-size:19px;min-height:1.5em}
+.gm-msg.ok{color:#047857}.gm-msg.bad{color:#b45309}
+.gm-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:rgba(255,255,255,.55);backdrop-filter:blur(2px)}
+.gm-over h3{font:800 34px var(--fh);margin:0}
+.gm-over p{font-weight:700;max-width:540px;margin:0 0 8px;font-size:18px;line-height:1.5}
+.gm-big{font-size:84px;line-height:1;animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.bln{--bw:76px;position:absolute;width:var(--bw);height:calc(var(--bw)*1.2);margin:calc(var(--bw)*-.6) 0 0 calc(var(--bw)*-.5);border:0;background:none;padding:0;cursor:pointer;animation:bob 3s ease-in-out infinite alternate}
+.bln::after{content:"";position:absolute;left:50%;top:100%;margin-top:7px;width:2px;height:36px;background:rgba(15,23,42,.3)}
+.bln:hover{z-index:2}
+.bln:hover .b{filter:brightness(1.1)}
+.b{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.75) 0 7%,transparent 8%),var(--bc);font:800 calc(var(--bw,76px)*.4)/1 var(--fh);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset -7px -9px 0 rgba(0,0,0,.13)}
+.b::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--bc)}
+.popped{animation:burstOut .45s forwards!important;pointer-events:none}
+@keyframes burstOut{40%{transform:scale(1.35);opacity:.9}70%{transform:scale(1.6);opacity:0}100%{transform:scale(.6);opacity:0}}
+.poof{animation:ghostOut .45s forwards;pointer-events:none}
+@keyframes ghostOut{40%{transform:scale(1.4);opacity:.3}100%{transform:scale(.85);opacity:.16;filter:grayscale(1)}}
+.shk{animation:shake .4s!important}
+.nope{opacity:.35;filter:grayscale(1);pointer-events:none}
+.spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;animation:spark .6s ease-out forwards;z-index:5}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.poptxt{position:absolute;transform:translate(-50%,-50%);font:800 24px var(--fh);color:#fff;-webkit-text-stroke:1.5px #be123c;paint-order:stroke;pointer-events:none;animation:popUp .75s ease-out forwards;z-index:6}
+@keyframes popUp{to{transform:translate(-50%,-170%) scale(1.3);opacity:0}}
+.zone{background:rgba(255,255,255,.78);border-radius:20px;padding:12px;min-width:200px;min-height:140px;display:flex;flex-direction:column;gap:8px;align-items:center;border:3px dashed #93c5fd}
+.zone.away{border-color:#fdba74}
+.zone .zl{font-weight:800;color:var(--muted)}
+.zi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px}
+.gm-arrow{font-size:40px;animation:bob 1s ease-in-out infinite alternate}
+.tok{position:relative;border:0;background:none;padding:3px;cursor:pointer;font-size:42px;line-height:1;transition:transform .15s;--bw:46px;border-radius:12px}
+.tok .b{width:46px;height:56px}
+.tok:hover:not(:disabled){transform:scale(1.14)}
+.tok.in{animation:pin .3s backwards}
+.tok:disabled{cursor:default}
+.tok.done{background:var(--grn-s)}
+.tok .badge,.it .badge{position:absolute;top:-6px;right:-6px;background:var(--grn);color:#fff;font:800 13px/22px var(--fh);min-width:22px;height:22px;border-radius:99px;text-align:center;animation:pin .2s}
+.duel{display:flex;align-items:center;gap:30px}
+.numb{width:180px;height:180px;border-radius:50%;border:6px solid #fff;background:var(--bc);color:#fff;font:800 72px/1 var(--fh);box-shadow:0 10px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.numb:hover{transform:scale(1.05)}
+.numb small{font-size:13px;max-width:130px;line-height:1.15;margin-top:6px}
+.croc{font-size:76px;transition:transform .35s}
+.shp{position:absolute;border:0;background:none;padding:0;cursor:pointer;animation:bob 3s ease-in-out infinite alternate}
+.shp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.shp:hover{z-index:2;scale:1.08}
+.tree{position:absolute;left:3%;top:4%;width:56%;height:70%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4ade80,#16a34a);box-shadow:inset -14px -18px 0 rgba(0,0,0,.1)}
+.tree::after{content:"";position:absolute;left:46%;top:96%;width:8%;height:40%;background:#92400e;border-radius:4px}
+.fruit{position:absolute;border:0;background:none;font-size:42px;cursor:pointer;margin:-24px 0 0 -24px;padding:0;line-height:1;transition:transform .15s}
+.fruit:hover{transform:scale(1.2)}
+.basket{position:absolute;right:3%;bottom:6%;width:min(36%,320px);min-height:130px;background:repeating-linear-gradient(45deg,#fcd34d 0 10px,#fbbf24 10px 20px);border:4px solid #b45309;border-radius:12px 12px 44px 44px;padding:10px;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start;justify-content:center}
+.basket .tok{font-size:32px}
+.bk-lab{position:absolute;right:3%;bottom:calc(6% + 140px);width:min(36%,320px);text-align:center;font-weight:800;color:#78350f}
+.trail{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.slot{min-width:62px;height:62px;padding:0 8px;border-radius:14px;border:3px dashed #cbd5e1;display:grid;place-items:center;font:800 30px var(--fh);color:var(--faint);background:#fff}
+.slot.f{border-style:solid;border-color:var(--grn);color:var(--ink);background:var(--grn-s);animation:pin .3s}
+.gm-mv{background:rgba(255,255,255,.6);border-radius:16px 16px 0 0}
+button.match{border:0;padding:0;background:none;cursor:pointer}
+.lrow{display:flex;align-items:center;border:0;background:rgba(255,255,255,.75);border-radius:14px;padding:12px 16px;cursor:pointer;border-left:6px solid #334155;transition:.15s}
+.lrow:hover{background:#fff}
+.lrow.win{background:var(--grn-s)}
+.lrow svg{height:auto;display:block}
+.blk{border:0;background:none;padding:0;cursor:pointer;transition:transform .12s}
+.blk:hover{transform:scale(1.08)}
+.gm-arena .b10{min-height:200px;align-items:flex-end}
+@media (max-width:900px){.gm-arena{height:360px;--u:26px}.numb{width:120px;height:120px;font-size:48px}.bln{--bw:60px}.croc{font-size:50px}.duel{gap:14px}.tree{width:58%}.basket{width:38%}}
+/* ===== mainan penjelas ===== */
+.toy .gm-top .tbtn{padding:6px 10px;font-size:14px}
+.narr{display:flex;gap:12px;align-items:flex-start}
+.owl{font-size:46px;line-height:1;animation:bob 1.6s ease-in-out infinite alternate}
+.bubble{position:relative;flex:1;background:var(--yel-s);border:3px solid #fde68a;border-radius:18px;padding:10px 16px;font-size:clamp(17px,1.6vw,21px);font-weight:700;line-height:1.45;min-height:58px}
+.bubble::before{content:"";position:absolute;left:-13px;top:14px;border:8px solid transparent;border-right:11px solid #fde68a}
+.bubble.nw{animation:pop .3s}
+.bubble b{color:var(--c)}
+.gm-arena.flowc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;height:auto;min-height:400px}
+.eqbar{text-align:center;font:800 clamp(30px,4.2vw,52px)/1.15 var(--fh);min-height:1.15em}
+.eqbar .r{color:var(--c)}.eqbar .q{color:var(--faint)}
+.tctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.tctrl .ctl{width:240px}
+.tctrl .seg{flex:0 1 auto}
+.tctrl>.ctl-l{font-weight:800;color:var(--muted)}
+.grp-c{display:contents}
+.toy.playing .tctrl .btn:not([data-reset]){filter:saturate(.7)}
+.flip.c-b{border-color:#7dd3fc}.flip.c-y{border-color:var(--yel);background:var(--yel-s)}.flip.c-g{border-color:#6ee7b7;background:var(--grn-s)}
+.nl .lab.hid{opacity:0}
+.nl .hop.dash{stroke:var(--vio);stroke-dasharray:7 6;animation:none;stroke-dashoffset:0}
+.nl .hopl.dash{fill:var(--vio);animation:none;opacity:1;font-size:16px}
+.nlw{position:relative;width:100%;max-width:900px;margin:0 auto}
+.frog2{position:absolute;font-size:32px;line-height:1;transform:translate(-50%,-100%);pointer-events:none;z-index:3}
+/* balloons in a row */
+.brow{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;max-width:840px;min-height:120px;align-items:flex-start}
+.bal{--bw:56px;position:relative;width:var(--bw);height:calc(var(--bw)*1.2);border:0;background:none;padding:0;cursor:pointer;margin-bottom:30px;animation:bob 2.6s ease-in-out infinite alternate}
+.bal::after{content:"";position:absolute;left:50%;top:100%;margin-top:7px;width:2px;height:24px;background:rgba(15,23,42,.3)}
+.bal:hover .b{filter:brightness(1.1)}
+.bal.in{animation:balIn .6s ease-out}
+@keyframes balIn{from{transform:translateY(120px) scale(.4);opacity:0}}
+.bal.dead{animation:none;opacity:.28;filter:grayscale(1);cursor:default}
+.bal.dead::after{display:none}
+/* comparison */
+.duel2{display:flex;align-items:center;justify-content:center;gap:24px;width:100%}
+.pile{flex:1;max-width:330px;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.7);border-radius:20px;padding:12px;min-height:220px}
+.pcount{font:800 54px/1 var(--fh);color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.fish{font-size:34px}
+.fish.paired{background:var(--grn-s)}
+.fish.lonely{background:var(--pink-s);box-shadow:0 0 0 3px var(--pink);animation:shake .5s 2}
+.jawbox{width:150px;flex:none}
+.jaw{width:150px;height:150px;display:block;overflow:visible}
+.jaw.flip{transform:scaleX(-1)}
+.jaw .up,.jaw .lo{transform-box:view-box;transform-origin:114px 60px}
+.jaw.chomp .up{animation:chompU .45s ease-in-out 3 alternate}
+.jaw.chomp .lo{animation:chompL .45s ease-in-out 3 alternate}
+@keyframes chompU{to{transform:rotate(15deg)}}
+@keyframes chompL{to{transform:rotate(-15deg)}}
+/* parity */
+.stagebox{position:relative;width:100%;height:340px}
+.dancer{position:absolute;font-size:42px;line-height:1;transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.3,1.3,.6,1),top .5s cubic-bezier(.3,1.3,.6,1);z-index:2}
+.dancer.dancing{animation:wiggle .6s ease-in-out infinite alternate}
+@keyframes wiggle{from{rotate:-8deg}to{rotate:8deg}}
+.dancer.solo::after{content:"😢";position:absolute;font-size:22px;right:-18px;top:-14px}
+.pairbox{position:absolute;width:13%;height:84px;transform:translate(-50%,-50%);border:3px dashed var(--grn);background:rgba(209,250,229,.75);border-radius:22px;animation:pin .3s}
+/* word problem */
+.sent{border-radius:8px;padding:2px 4px;transition:.2s;opacity:.55}
+.sent.on{opacity:1;background:#fff;box-shadow:0 0 0 3px var(--c)}
+.scene{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:720px;min-height:150px;background:rgba(255,255,255,.7);border-radius:22px;padding:16px;border-bottom:8px solid #a16207;width:100%}
+.scene-empty{font-weight:800;color:var(--faint);font-size:20px}
+.sc{font-size:44px;cursor:default}
+.sc.new{background:var(--grn-s);box-shadow:0 0 0 3px #6ee7b7}
+.sc.fly{animation:flyIn .5s ease-out}
+@keyframes flyIn{from{transform:translateX(220px) rotate(20deg);opacity:0}}
+/* shape ant */
+.antsvg{width:min(420px,84vw)}
+.antsvg .trail{fill:none;stroke:var(--pink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.antsvg .side{cursor:default;transition:none}
+.antsvg .ant{font-size:26px;text-anchor:middle;dominant-baseline:middle}
+/* fruits */
+.plate{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:50%;padding:26px 30px;box-shadow:0 8px 0 #e2e8f0,inset 0 0 0 10px #f1f5f9;min-width:190px;min-height:150px;justify-content:center}
+.plate small{font-weight:800;color:var(--muted)}
+.pl-items{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:170px}
+.frt{font-size:36px}
+.plate.big .pl-items{max-width:260px}
+.plate.many .frt{font-size:28px}
+.monkey{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fef3c7;border:3px dashed #d97706;border-radius:24px;padding:12px 16px;min-width:170px}
+.mk-face{font-size:72px;line-height:1;display:inline-block}
+.mk-face.chew{animation:chew .45s}
+@keyframes chew{25%{transform:scale(1.18) rotate(-8deg)}50%{transform:scale(.95) rotate(6deg)}75%{transform:scale(1.1)}}
+.monkey small{font-weight:800;color:#92400e}
+.belly{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:190px;min-height:34px}
+.belly .frt{font-size:24px;cursor:default}
+.frt.jump{animation:jumpA .35s}
+.towers{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:380px;padding-top:10px;flex-wrap:nowrap}
+.tw{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;cursor:pointer;padding:4px;border-radius:12px}
+.tw:hover{background:#f5f3ff}
+.tw .tl{font:800 26px/1.2 var(--fh);margin-top:4px;min-width:44px;text-align:center;background:#fff;border:3px solid var(--line);border-radius:12px}
+.tw .bk{display:block;width:46px;height:14px;border-radius:4px;background:var(--c);box-shadow:inset 0 -3px rgba(0,0,0,.2)}
+.tw .bk.nb{background:#facc15;box-shadow:inset 0 -3px #ca8a04}
+.tw .bk.gb{background:transparent;border:2px dashed #f43f5e;box-shadow:none;opacity:.7}
+.tw .bk.lit{outline:3px solid #22c55e;outline-offset:1px}
+.tw .bk.drop{animation:dropIn .35s}
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:34px;min-height:350px}
+.duo-arc{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--yel-s);border:3px dashed var(--org);border-radius:18px;padding:10px 18px;min-width:120px}
+.duo-arc b{font:800 30px/1.1 var(--fh);color:var(--org)}
+.duo-arc small{font-weight:800;color:var(--muted)}
+.tw .bk.pr{outline:2px solid #22c55e;outline-offset:1px}
+.tw .bk.num{display:flex;align-items:center;justify-content:center;font:800 11px/1 var(--fh);color:#7c2d12}
+.tw .bk.num::after{content:attr(data-n)}
+.tw .bk.gb.num{color:#e11d48}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;min-height:46px;max-width:900px}
+.chip{font:800 22px var(--fh);background:#fff;border:3px solid var(--line);border-radius:12px;padding:2px 10px;animation:pin .25s}
+.chip.st{border-color:var(--c);background:#f5f3ff}
+.chip-a{font:800 12px var(--fh);color:var(--org)}
+.colwrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;width:100%}
+.board{background:#1f3b2d;border-radius:18px;padding:14px 22px 18px;box-shadow:inset 0 0 0 7px #92400e,0 6px 0 #78350f}
+.bd{display:grid;row-gap:0}
+.bd>span{display:flex;align-items:flex-end;justify-content:center;gap:4px;font:800 42px/1.15 var(--fh);color:#f8fafc;min-height:50px;border-radius:8px}
+.bd>span.col-hl{background:rgba(250,204,21,.16)}
+.bd .bd-h{font-size:15px;color:#94a3b8;min-height:22px;align-items:center}
+.bd .bd-h.on{color:#facc15}
+.bd .nt{font-size:19px;min-height:28px;color:#fda4af}
+.bd .nt s{opacity:.55;text-decoration-thickness:2px}
+.bd .nt .cy{color:#facc15;font-size:22px}
+.bd .x{text-decoration:line-through;text-decoration-color:#f43f5e;text-decoration-thickness:4px;color:#cbd5e1}
+.bd .sg{color:#facc15}
+.bd .ln{grid-column:1/-1;min-height:0;height:4px;background:#f8fafc;margin:6px 0}
+.bd .rs{color:#86efac}
+.bd .rs.lz{opacity:.28}
+.pbox-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;justify-content:center}
+.pbox{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px;width:182px;min-height:230px;transition:.2s}
+.pbox.hl{border-color:#facc15;box-shadow:0 0 0 4px var(--yel-s)}
+.pb-h{font-weight:800;color:var(--muted);text-transform:uppercase;font-size:13px}
+.pb-in{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-end;justify-content:center;flex:1;width:100%}
+.pb-n{font:800 26px var(--fh)}
+.pb{--pc:var(--c);display:block;border-radius:3px;background:var(--pc);box-shadow:inset 0 -2px rgba(0,0,0,.2);transition:opacity .25s}
+.pb.ad{--pc:#22c55e}
+.pb.cy{--pc:#facc15}
+.pb.u{width:13px;height:13px}
+.pb.r{width:13px;height:70px;background:repeating-linear-gradient(to bottom,var(--pc) 0 6px,rgba(255,255,255,.6) 6px 7px)}
+.pb.f{width:38px;height:38px;background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/3.8px 3.8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/3.8px 3.8px,var(--pc)}
+.pb.gone{opacity:.22;outline:2px dashed #f43f5e;outline-offset:1px}
+.pb.lit{outline:3px solid var(--org);outline-offset:1px}
+.pb.new{animation:pin .3s}
+.numin{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--muted);background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.numin input{width:78px;font:800 22px var(--fh);border:2px solid var(--line);border-radius:10px;padding:2px 6px;text-align:center;color:var(--ink,#0f172a)}
+.tstep{align-self:center;font:800 18px var(--fh);color:var(--org);background:var(--yel-s);border-radius:99px;padding:2px 8px}
+.crossed{cursor:default!important}
+.crossed .em{opacity:.3;filter:grayscale(1)}
+.crossed::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--pink);font:900 1em/1 var(--fh);pointer-events:none}
+.badge.rd{background:var(--pink)!important}
+.badge.gy{background:#64748b!important}
+.bowl{display:flex;flex-direction:column;align-items:center;gap:6px;background:repeating-linear-gradient(45deg,#fde68a 0 10px,#fcd34d 10px 20px);border:4px solid #b45309;border-radius:16px 16px 60px 60px;padding:10px 20px 24px;min-width:min(520px,90%);min-height:120px}
+.bowl .zl{font-weight:800;color:#78350f}
+.bowl-items{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+/* number row */
+.grp{transition:.25s}
+.grp.spot{border-style:solid;border-color:var(--c);transform:scale(1.04);box-shadow:var(--shadow)}
+.an{font-size:36px}
+.an.jump{animation:jumpA .35s}
+@keyframes jumpA{50%{transform:translateY(-12px) scale(1.15)}}
+/* measure */
+.tallbox{position:relative;padding-right:90px}
+.topline{position:absolute;left:0;right:0;border-top:3px dashed var(--pink);pointer-events:none}
+.topline span{position:absolute;right:0;top:-24px;font-weight:800;font-size:13px;color:var(--pink)}
+.match em{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:800 14px var(--fh);font-style:normal;color:var(--muted)}
+.match.over::before{background:#fca5a5}
+.lenbox{position:relative;display:flex;flex-direction:column;gap:16px;width:100%;max-width:640px;padding-left:130px}
+.lenbox .lv-row b{width:110px;margin-left:-120px}
+.startline{position:absolute;left:130px;top:-14px;bottom:-14px;border-left:4px solid var(--ink)}
+.startline span{position:absolute;bottom:-22px;left:-30px;font-weight:800;font-size:12px;white-space:nowrap}
+.lane{flex:1;padding:8px 0;border-radius:6px}
+.pen{transition:margin-left .9s cubic-bezier(.3,1.2,.6,1)}
+/* place value */
+.pvmat{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:760px}
+.pvcol{background:#fff;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 4px 0 var(--line)}
+.pvcol h5{margin:0;font:800 16px var(--fh);letter-spacing:.1em}
+.pvbody{flex:1;min-height:230px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-end;justify-content:center}
+.pvbody.units5{display:grid;grid-template-columns:repeat(5,26px);gap:5px;align-content:end}
+.pvd{font:800 64px/1 var(--fh)}
+.rodb.in{animation:pin .45s}
+.unit.glow{outline:3px solid var(--yel);outline-offset:2px;animation:bump .5s infinite}
+/* number name */
+.machine{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;justify-content:center}
+.mslot{background:#fff;border-radius:20px;padding:12px 18px;min-width:220px;text-align:center;border:3px solid var(--line);transition:.25s}
+.mslot.spot{border-color:var(--c);transform:scale(1.05);box-shadow:var(--shadow)}
+.mslot h5{margin:0 0 4px;font:800 15px var(--fh);letter-spacing:.1em}
+.mdig{font:800 60px/1 var(--fh)}
+.mdig.drop{animation:dropIn .6s cubic-bezier(.3,1.4,.6,1)}
+@keyframes dropIn{from{transform:translateY(-80px);opacity:0}}
+.mword{font:800 26px var(--fh);min-height:1.3em;margin-top:6px}
+.mplus{font:800 44px var(--fh);align-self:center;color:var(--faint)}
+.karaoke{font:800 clamp(28px,3.6vw,44px)/1.2 var(--fh);color:var(--faint);min-height:1.2em;text-align:center}
+.karaoke span{transition:.2s;display:inline-block;margin:0 .14em}
+.karaoke span.on,.karaoke:not(:has(.on)) span{color:var(--c)}
+.karaoke span.on{transform:scale(1.08)}
+/* tens race */
+.race{display:flex;flex-direction:column;gap:14px;width:100%;max-width:900px}
+.lane2{display:flex;align-items:flex-end;gap:16px;background:rgba(255,255,255,.75);border-radius:18px;padding:10px 16px;min-height:120px}
+.lane-n{font-size:52px;min-width:90px}
+.lane-n .hi{background:var(--yel);border-radius:10px;padding:0 4px}
+.u-row{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;max-width:300px}
+.unitw .unit{display:block}.pvbody .unit{display:block}
+.rodw,.unitw{position:relative;display:inline-block;border-radius:8px;padding:2px;transition:.2s}
+.rodw.paired,.unitw.paired{background:var(--grn-s)}
+.rodw.lonely,.unitw.lonely{background:var(--pink-s);box-shadow:0 0 0 3px var(--pink)}
+.rodw .badge,.unitw .badge{position:absolute;top:-8px;right:-8px;background:var(--grn);color:#fff;font:800 12px/20px var(--fh);min-width:20px;height:20px;border-radius:99px;text-align:center}
+.jawrow{display:flex;align-items:center;gap:10px;font:800 54px var(--fh)}
+.jawrow .jaw{width:90px;height:90px}
+@media (max-width:900px){.jaw,.jawbox{width:90px;height:90px}.pile{min-height:160px}.fish{font-size:24px}.stagebox{height:300px}.dancer{font-size:32px}.lenbox{padding-left:90px}.lenbox .lv-row b{width:80px;margin-left:-86px}.startline{left:90px}.pvd{font-size:44px}}
 @media (max-width:1100px){.prak{grid-template-columns:1fr}}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;padding:12px}
@@ -241,6 +539,61 @@ main{min-width:0}
   .frame span.a::after,.frame span.b::after,.frame span.x::after{width:20px;height:20px}
   :root{--u:22px}
 }
+/* ================= alat mengajar ================= */
+.teach-dock{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:75;display:flex;flex-direction:column;gap:6px;padding:7px;border:2px solid var(--line);border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(15,23,42,.12);opacity:.65;transition:opacity .2s}
+.teach-dock:hover,.teach-dock:focus-within,.teach-dock.act{opacity:1}
+.dock-btn{position:relative;width:44px;height:44px;display:grid;place-items:center;border:2px solid transparent;border-radius:12px;background:transparent;cursor:pointer;font-size:21px;line-height:1;transition:.15s}
+.dock-btn:hover{background:#f1f5f9;transform:scale(1.07)}
+.dock-btn.on{background:var(--yel-s);border-color:#f59e0b}
+.dock-btn kbd{position:absolute;right:3px;bottom:2px;font:800 8px/1 var(--fh);color:var(--muted)}
+.dock-btn::after{content:attr(data-tip);position:absolute;right:54px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 10px;border-radius:8px;background:#0f172a;color:#fff;font:700 12px/1.2 var(--fb);opacity:0;pointer-events:none;transition:opacity .15s}
+.dock-btn:hover::after{opacity:1}
+.draw-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none}
+.draw-canvas.on{pointer-events:auto;cursor:crosshair;touch-action:none}
+.pen-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.96);box-shadow:0 12px 34px rgba(15,23,42,.18);max-width:calc(100vw - 24px)}
+.pen-bar[hidden]{display:none}
+.pen-bar .sep{width:2px;height:26px;background:var(--line);margin:0 2px}
+.pen-bar .lbl{font:800 13px var(--fh);color:var(--muted);margin-right:2px}
+.sw{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px #0f172a;transform:scale(1.12)}
+.pb-btn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;font:800 14px var(--fb);cursor:pointer;white-space:nowrap}
+.pb-btn:hover{border-color:var(--sky)}
+.pb-btn.on{background:var(--yel-s);border-color:#f59e0b}
+.pb-btn:disabled{opacity:.4;cursor:default}
+.laser-dot{position:fixed;z-index:95;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ff2d55 35%,rgba(255,45,85,0) 70%);pointer-events:none;box-shadow:0 0 24px 9px rgba(255,45,85,.55);display:none}
+body.laser-on,body.laser-on *{cursor:none!important}
+.ping{position:fixed;z-index:95;width:12px;height:12px;margin:-6px 0 0 -6px;border:3px solid #ff2d55;border-radius:50%;pointer-events:none;animation:ping .6s ease-out forwards}
+@keyframes ping{to{transform:scale(6);opacity:0}}
+.wb{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#f8fafc}
+.wb[hidden]{display:none}
+.wb-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 74px 10px 16px;border-bottom:2px solid var(--line);background:#fff}
+.wb-title{font:800 22px var(--fh)}
+.wb-bg button{padding:5px 12px;flex:none}
+.wb-pages{display:flex;gap:6px;align-items:center;font-weight:800;color:var(--muted)}
+.wb-top #wbClose{margin-left:auto}
+.wb-sheet{position:relative;flex:1;margin:12px 74px 10px 16px;border-radius:18px;border:3px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.wb-sheet.grid{background-image:linear-gradient(#e2e8f0 1px,transparent 1px),linear-gradient(90deg,#e2e8f0 1px,transparent 1px);background-size:36px 36px}
+.wb-sheet.lines{background-image:linear-gradient(transparent 43px,#bfdbfe 43px,#bfdbfe 45px);background-size:100% 45px}
+.wb-sheet.chalk{background:#1f3b2d;border-color:#92400e;box-shadow:inset 0 0 0 6px #92400e}
+.wb-sheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+body.wb-open{overflow:hidden}
+.pen-bar.in-wb{position:static;transform:none;align-self:center;margin:0 74px 12px 16px;box-shadow:0 6px 18px rgba(15,23,42,.1)}
+@media (min-width:761px){.layout{padding-right:78px}}
+.timer-pill{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:85;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border-radius:999px;border:3px solid var(--sky);background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.18);font:800 26px/1 var(--fh)}
+.timer-pill[hidden]{display:none}
+.timer-pill.low{border-color:var(--pink);color:var(--pink);animation:bump 1s infinite}
+.timer-pill button{border:0;background:#f1f5f9;border-radius:99px;width:34px;height:34px;font-size:14px;cursor:pointer}
+.tpop{position:fixed;right:76px;top:50%;transform:translateY(-50%);z-index:85;width:290px;display:flex;flex-direction:column;gap:10px;padding:16px;border:2px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 40px rgba(15,23,42,.18)}
+.tpop[hidden]{display:none}
+.tpop h4{margin:0;font:800 19px var(--fh)}
+.tpop label{font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center}
+.tpop input[type=number]{width:70px;font:800 16px var(--fb);border:2px solid var(--line);border-radius:10px;padding:4px 8px}
+.tpop textarea{height:120px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:600 15px var(--fb)}
+.pick-result{font:800 30px var(--fh);text-align:center;padding:10px;border-radius:14px;background:#f1f5f9;min-height:56px;overflow-wrap:anywhere}
+.pick-result.win{background:var(--yel-s);color:#b45309;animation:bump .5s}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:96;padding:10px 18px;border-radius:14px;background:#0f172a;color:#fff;font:800 16px var(--fb);box-shadow:0 10px 30px rgba(15,23,42,.3)}
+.toast[hidden]{display:none}
+@media (max-width:760px){.teach-dock{right:auto;left:50%;top:auto;bottom:8px;transform:translateX(-50%);flex-direction:row}.dock-btn::after{display:none}.pen-bar{bottom:72px}.tpop{right:50%;transform:translateX(50%);top:auto;bottom:72px}.wb-sheet{margin:8px 8px 8px}.pen-bar.in-wb{margin:0 8px 76px}.wb-top{padding-right:16px}}
 </style>
 </head>
 <body>
@@ -257,6 +610,44 @@ main{min-width:0}
   <main id="main"></main>
 </div>
 
+<!-- ================= alat mengajar ================= -->
+<nav class="teach-dock" id="teachDock" aria-label="Alat mengajar">
+  <button class="dock-btn" data-tool="draw" data-tip="Coret layar (D)" aria-label="Coret layar">✏️<kbd>D</kbd></button>
+  <button class="dock-btn" data-tool="laser" data-tip="Laser pointer (L)" aria-label="Laser">🔴<kbd>L</kbd></button>
+  <button class="dock-btn" data-tool="board" data-tip="Papan tulis (W)" aria-label="Papan tulis">🧑‍🏫<kbd>W</kbd></button>
+  <button class="dock-btn" data-tool="timer" data-tip="Timer latihan (T)" aria-label="Timer">⏱️<kbd>T</kbd></button>
+  <button class="dock-btn" data-tool="pick" data-tip="Pilih peserta acak (P)" aria-label="Pilih peserta">🎲<kbd>P</kbd></button>
+</nav>
+<canvas class="draw-canvas" id="drawCanvas"></canvas>
+<div class="pen-bar" id="drawBar" hidden></div>
+<div class="laser-dot" id="laserDot"></div>
+
+<div class="wb" id="wb" hidden>
+  <div class="wb-top">
+    <b class="wb-title">🧑‍🏫 Papan Tulis</b>
+    <div class="seg wb-bg" id="wbBg"><button data-bg="plain">⬜ Polos</button><button data-bg="grid" class="on">▦ Kotak</button><button data-bg="lines">☰ Garis</button><button data-bg="chalk">🟩 Kapur</button></div>
+    <div class="wb-pages"><button class="pb-btn" id="wbPrev" title="Halaman sebelumnya">◀</button><span id="wbPage">1 / 1</span><button class="pb-btn" id="wbNext" title="Halaman berikutnya">▶</button><button class="pb-btn" id="wbAdd" title="Halaman baru">＋ Halaman</button></div>
+    <button class="btn sm" id="wbClose">✕ Tutup (Esc)</button>
+  </div>
+  <div class="wb-sheet grid" id="wbSheet"><canvas id="wbCanvas"></canvas></div>
+  <div class="pen-bar in-wb" id="wbBar"></div>
+</div>
+
+<div class="timer-pill" id="timerPill" hidden><span id="timerText">05:00</span><button id="timerPause" aria-label="Jeda">❚❚</button><button id="timerStop" aria-label="Hentikan">✕</button></div>
+<div class="tpop" id="timerPop" hidden>
+  <h4>⏱️ Timer latihan</h4>
+  <div class="row" style="justify-content:flex-start"><button class="pb-btn" data-min="1">1 mnt</button><button class="pb-btn" data-min="3">3 mnt</button><button class="pb-btn" data-min="5">5 mnt</button><button class="pb-btn" data-min="10">10 mnt</button></div>
+  <label>Kustom (menit) <input id="timerCustom" type="number" min="1" max="120" value="2"></label>
+  <button class="btn sm" id="timerGo">▶ Mulai</button>
+</div>
+<div class="tpop" id="pickPop" hidden>
+  <h4>🎲 Pilih peserta</h4>
+  <textarea id="pickNames" placeholder="Satu nama per baris"></textarea>
+  <label><input type="checkbox" id="pickRemove"> Hapus yang terpilih dari daftar</label>
+  <div class="pick-result" id="pickResult">—</div>
+  <button class="btn sm" id="pickGo">🎲 Acak!</button>
+</div>
+<div class="toast" id="toast" hidden></div>
 <script>
 "use strict";
 /* ================= utils ================= */
@@ -301,13 +692,24 @@ function tone(f, t, d, type = "sine", v = 0.2) {
   g.gain.setValueAtTime(v, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + t + d);
   o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + d);
 }
-function sfx(kind) {
+function sfx(kind, n = 0) {
   if (!SOUND) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch { return; }
   if (kind === "ok") { tone(523.25, 0, .12); tone(659.25, .1, .12); tone(783.99, .2, .22); }
   else if (kind === "bad") { tone(220, 0, .25, "sawtooth", .15); tone(196, .15, .3, "sawtooth", .15); }
   else if (kind === "pop") tone(660 + Math.random() * 300, 0, .08, "triangle", .12);
   else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .25));
+  else if (kind === "hop") { tone(330, 0, .07, "square", .05); tone(560, .06, .1, "square", .045); }
+  else if (kind === "note") tone(392 * Math.pow(2, (n % 12) / 12), 0, .16, "triangle", .14);
+  else if (kind === "chomp") { tone(140, 0, .09, "square", .1); tone(110, .14, .09, "square", .1); }
+  else if (kind === "boom") {
+    const len = Math.floor(actx.sampleRate * .14), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
+    const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    src.buffer = buf; f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 900; f.Q.value = .8; g.gain.value = .9;
+    src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
+    tone(1400 + Math.random() * 400, 0, .06, "triangle", .08);
+  }
 }
 function speak(t) {
   if (!("speechSynthesis" in window)) return;
@@ -330,7 +732,7 @@ function nline(min, max, o = {}) {
     s += `<g class="${o.clickable ? "clk" : ""}" data-v="${v}">`;
     if (o.clickable) s += `<circle class="hit" cx="${X(v)}" cy="${y + 20}" r="15" fill="transparent"/>`;
     if (hl[v]) s += `<circle class="hl-${hl[v]}" cx="${X(v)}" cy="${y + 22}" r="14"/>`;
-    s += `<line class="tick" x1="${X(v)}" y1="${y - 7}" x2="${X(v)}" y2="${y + 7}"/><text class="lab" x="${X(v)}" y="${y + 27}">${v}</text></g>`;
+    s += `<line class="tick" x1="${X(v)}" y1="${y - 7}" x2="${X(v)}" y2="${y + 7}"/><text class="lab ${o.every && v % o.every && !hl[v] ? "hid" : ""}" x="${X(v)}" y="${y + 27}">${v}</text></g>`;
   }
   hops.forEach((h, i) => {
     const x1 = X(h.from), x2 = X(h.to), mx = (x1 + x2) / 2, hh = Math.min(46, 16 + Math.abs(x2 - x1) * 0.35);
@@ -473,10 +875,18 @@ G.shape = () => {
   return { prompt: `${cap(obj)} berbentuk apa?`, choices: ch, correctIndex: ch.indexOf(sh.label), explanation: `${cap(obj)} berbentuk ${sh.label.toLowerCase()}.` };
 };
 const FRUITS = [["🍎", "apel"], ["🍌", "pisang"], ["🍊", "jeruk"], ["🍬", "permen"], ["⭐", "bintang"]];
-G.visual = () => {
-  const [e, l] = pick(FRUITS), a = rnd(1, 5), b = rnd(1, 5), c = a + b;
-  const pool = [-2, -1, 1, 2, 3, -3].map((o) => c + o).filter((x) => x >= 0 && x <= 10);
-  return { prompt: `${e.repeat(a)} + ${e.repeat(b)} = ?`, emoji: true, instruction: "Berapakah hasil perhitungan soal di atas?", ...buildChoices(c, pool), explanation: `Ada ${a} ${l} ditambah ${b} ${l} sama dengan ${c} ${l}.` };
+/* pengaturan Berhitung Gambar: op (latihan: + | - | mix), pop (praktikum: + | -), max (nilai maksimal) */
+const VIS = Object.assign({ op: "+", pop: "+", max: 10 }, (() => { try { return JSON.parse(localStorage.getItem("anharlab.mtk.visual") || "{}"); } catch { return {}; } })());
+const saveVIS = () => localStorage.setItem("anharlab.mtk.visual", JSON.stringify(VIS));
+const MAXES = [[5, "Maks 5"], [10, "Maks 10"], [15, "Maks 15"], [20, "Maks 20"]];
+G.visual = (o = {}) => {
+  const max = o.max || 10, op = o.op === "mix" ? pick(["+", "-"]) : o.op || "+", [e, l] = pick(FRUITS);
+  let a, b, c;
+  if (op === "+") { const h = Math.max(1, Math.floor(max / 2)); a = rnd(1, h); b = rnd(1, Math.min(h, max - a)); c = a + b; }
+  else { a = rnd(2, max); b = rnd(1, a - 1); c = a - b; }
+  const pool = [-2, -1, 1, 2, 3, -3].map((x) => c + x).filter((x) => x >= 0 && x <= max);
+  return { prompt: `${e.repeat(a)} ${op === "+" ? "+" : "−"} ${e.repeat(b)} = ?`, emoji: true, instruction: "Berapakah hasil perhitungan soal di atas?", ...buildChoices(c, pool),
+    explanation: op === "+" ? `Ada ${a} ${l} ditambah ${b} ${l} sama dengan ${c} ${l}.` : `Ada ${a} ${l}, diambil ${b} ${l}, sisanya ${c} ${l}.` };
 };
 const ANIMALS = [["🐦", "burung"], ["🐱", "kucing"], ["🐔", "ayam"], ["🐶", "anjing"], ["🐟", "ikan"], ["🐝", "lebah"]];
 G.numberRow = () => {
@@ -758,12 +1168,34 @@ topic({
   },
 });
 
+/* helper bersama untuk Berhitung Gambar (alat peraga + mainan) */
+const visDefaults = (S) => { if (S.op === "+") { S.a = Math.min(3, S.max - 1); S.b = Math.min(4, S.max - S.a); } else { S.a = Math.min(7, S.max); S.b = Math.min(3, S.a - 1); } };
+function visState() { const S = { op: VIS.pop === "-" ? "-" : "+", max: VIS.max, e: "🍎" }; visDefaults(S); return S; }
+function visChange(S, k) { if (k === "op") { VIS.pop = S.op; saveVIS(); visDefaults(S); } if (k === "max") { VIS.max = S.max; saveVIS(); } }
+function visLims(root, S, labels) {
+  if (S.op === "+") { setRange(root, "a", 1, S.max - 1, S); setRange(root, "b", 1, S.max - S.a, S); }
+  else { setRange(root, "a", 1, S.max, S); setRange(root, "b", 1, S.a, S); }
+  $('.ctl[data-k="a"] .ctl-l', root).textContent = labels[S.op][0]; $('.ctl[data-k="b"] .ctl-l', root).textContent = labels[S.op][1];
+}
+let visExN = 0;
+
 topic({
   id: "visual", label: "Berhitung Gambar", short: "Hitung Gambar", emoji: "🍎", color: "#ef4444",
-  intro: "Kita bisa menjumlah dengan <b>menghitung gambar</b>. Hitung kelompok pertama, lalu <b>lanjutkan hitungan</b> ke kelompok kedua. Angka terakhir yang kita sebut adalah jawabannya.",
-  tips: ["👉 Tunjuk setiap gambar satu kali saja.", "➡️ Hitung terus tanpa mengulang dari 1.", "🔢 Angka terakhir = jumlah semuanya."],
+  intro: "Kita bisa <b>menjumlah</b> dan <b>mengurangi</b> dengan menghitung gambar. Penjumlahan: hitung kelompok pertama, lalu <b>lanjutkan hitungan</b> ke kelompok kedua. Pengurangan: <b>coret</b> gambar yang diambil, lalu <b>hitung yang tersisa</b>.",
+  tips: ["👉 Tunjuk setiap gambar satu kali saja.", "➕ Menjumlah: hitung terus tanpa mengulang dari 1.", "➖ Mengurangi: coret ✕ yang diambil, hitung yang tidak dicoret.", "🔢 Angka terakhir yang disebut = jawabannya."],
   example() {
-    const [e, l] = pick(FRUITS), a = rnd(2, 5), b = rnd(2, 5), c = a + b;
+    const [e, l] = pick(FRUITS), max = VIS.max;
+    if (visExN++ % 2) {
+      const a = rnd(3, Math.max(3, max)), b = rnd(1, a - 1), c = a - b;
+      const view = (x, cnt) => `<div class="items">${range(1, a).map((i) => { const gone = x && i > c, n = cnt && !gone ? i : 0; return `<span class="it ${gone ? "crossed" : ""} ${n ? "done" : ""}"><span class="em">${e}</span>${n ? `<span class="badge">${n}</span>` : ""}</span>`; }).join("")}</div>`;
+      return { title: `${a} ${l} − ${b} ${l}`, steps: [
+        { say: `Mula-mula ada <b>${a}</b> ${l}.`, html: view(0, 0) },
+        { say: `Sebanyak <b>${b}</b> ${l} diambil. Coret ✕ ${b} ${l} itu.`, html: view(1, 0) + eq([String(a), "−", String(b), "=", ["?", "q"]], "md") },
+        { say: `Hitung yang <b>tidak dicoret</b>: 1 sampai <b>${c}</b>.`, html: view(1, 1) },
+        { say: `Jadi <b>${a} − ${b} = ${c}</b> ${l}.`, html: view(1, 1) + eq([String(a), "−", String(b), "=", [c, "r"]]) },
+      ] };
+    }
+    const h = Math.max(2, Math.floor(max / 2)), a = rnd(2, h), b = rnd(2, Math.max(2, Math.min(h, max - a))), c = a + b;
     const grp = (from, n, num) => `<div class="items">${range(1, n).map((i) => `<span class="it ${num ? "done" : ""}">${e}${num ? `<span class="badge">${from + i}</span>` : ""}</span>`).join("")}</div>`;
     return { title: `${a} ${l} + ${b} ${l}`, steps: [
       { say: `Ada dua kelompok ${l}.`, html: `<div class="row">${grp(0, a, 0)}<b class="eq md">+</b>${grp(0, b, 0)}</div>` },
@@ -772,20 +1204,41 @@ topic({
       { say: `Jadi <b>${a} + ${b} = ${c}</b> ${l}.`, html: eq([String(a), "+", String(b), "=", [c, "r"]]) },
     ] };
   },
+  qopts: () => seg("op", [["+", "➕ Tambah"], ["-", "➖ Kurang"], ["mix", "🔀 Campur"]], VIS.op) + seg("max", MAXES, VIS.max),
   prak(el) {
-    const S = { e: "🍎", a: 3, b: 4 }; let cnt = [];
-    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur gambar</h4>${seg("e", FRUITS.map((f) => [f[0], f[0]]), "🍎")}${ctl("a", "Kelompok pertama", 1, 10, 3)}${ctl("b", "Kelompok kedua", 1, 10, 4)}<button class="btn ghost" data-reset>↺ Hitung ulang</button><button class="btn ghost" data-auto>▶ Hitung otomatis</button><p class="note">👆 Klik gambar satu per satu untuk menghitung.</p></div></div>`;
-    const out = $("[data-out]", el); let timer;
+    const S = visState(); let cnt = [], gone = [], timer;
+    const LB = { "+": ["Kelompok pertama", "Kelompok kedua"], "-": ["Mula-mula ada", "Diambil (dicoret)"] };
+    el.innerHTML = `<div class="prak"><div class="stage" data-out></div><div class="ctrls card"><h4>🎛 Atur gambar</h4>${seg("op", [["+", "➕ Tambah"], ["-", "➖ Kurang"]], S.op)}${seg("max", MAXES, S.max)}${seg("e", FRUITS.map((f) => [f[0], f[0]]), "🍎")}${ctl("a", "", 1, 20, S.a)}${ctl("b", "", 1, 20, S.b)}<button class="btn ghost" data-reset>↺ Hitung ulang</button><button class="btn ghost" data-auto>▶ Hitung otomatis</button>${spdSelect()}<p class="note" data-note></p></div></div>`;
+    const out = $("[data-out]", el);
     const draw = (k) => {
-      if (k) { cnt = []; clearInterval(timer); }
-      const total = S.a + S.b, done = cnt.length === total;
-      const grp = (g, n) => `<div class="items">${range(0, n - 1).map((i) => { const id = g + i, k2 = cnt.indexOf(id); return `<button class="it ${k2 >= 0 ? "done" : ""}" data-id="${id}">${S.e}${k2 >= 0 ? `<span class="badge">${k2 + 1}</span>` : ""}</button>`; }).join("")}</div>`;
-      out.innerHTML = `<div class="row">${grp(0, S.a)}<b class="eq md">+</b>${grp(100, S.b)}</div>` + eq([String(S.a), "+", String(S.b), "=", done ? [total, "r"] : [cnt.length ? cnt.length + "…" : "?", "q"]]);
-      $$(".it", out).forEach((b) => (b.onclick = () => { const id = +b.dataset.id; if (!cnt.includes(id)) { cnt.push(id); sfx(cnt.length === total ? "ok" : "pop"); if (cnt.length === total) confetti(); draw(); } }));
+      if (k) { cnt = []; gone = []; clearInterval(timer); visChange(S, k); visLims(el, S, LB); }
+      $("[data-note]", el).innerHTML = S.op === "+" ? "👆 Klik gambar satu per satu untuk menghitung." : `👆 Klik <b>${S.b}</b> gambar untuk mencoret ✕ yang diambil, lalu klik sisanya untuk menghitung.`;
+      if (S.op === "+") {
+        const total = S.a + S.b, done = cnt.length === total;
+        const grp = (g, n) => `<div class="items">${range(0, n - 1).map((i) => { const id = g + i, k2 = cnt.indexOf(id); return `<button class="it ${k2 >= 0 ? "done" : ""}" data-id="${id}">${S.e}${k2 >= 0 ? `<span class="badge">${k2 + 1}</span>` : ""}</button>`; }).join("")}</div>`;
+        out.innerHTML = `<div class="row">${grp(0, S.a)}<b class="eq md">+</b>${grp(100, S.b)}</div>` + eq([String(S.a), "+", String(S.b), "=", done ? [total, "r"] : [cnt.length ? cnt.length + "…" : "?", "q"]]);
+        $$(".it", out).forEach((b) => (b.onclick = () => { const id = +b.dataset.id; if (!cnt.includes(id)) { cnt.push(id); sfx(cnt.length === total ? "ok" : "pop"); if (cnt.length === total) confetti(); draw(); } }));
+        return;
+      }
+      const c = S.a - S.b, crossing = gone.length < S.b, done = !crossing && cnt.length === c;
+      out.innerHTML = `<div class="items" style="max-width:560px">${range(0, S.a - 1).map((id) => { const x = gone.indexOf(id), k2 = cnt.indexOf(id); return `<button class="it ${x >= 0 ? "crossed" : ""} ${k2 >= 0 ? "done" : ""}" data-id="${id}"><span class="em">${S.e}</span>${x >= 0 ? `<span class="badge rd">${x + 1}</span>` : ""}${k2 >= 0 ? `<span class="badge">${k2 + 1}</span>` : ""}</button>`; }).join("")}</div>` +
+        eq([String(S.a), "−", String(S.b), "=", done ? [c, "r"] : [!crossing && cnt.length ? cnt.length + "…" : "?", "q"]]) +
+        `<div class="say">${crossing ? `✕ Coret yang diambil: <b>${gone.length}</b> dari ${S.b}` : done ? (c ? `Tersisa <b>${c}</b>. Jadi ${S.a} − ${S.b} = ${c} 🎉` : `Habis! Tidak ada yang tersisa, ${S.a} − ${S.b} = 0`) : "Sekarang hitung yang <b>tidak dicoret</b>."}</div>`;
+      $$(".it", out).forEach((b) => (b.onclick = () => {
+        const id = +b.dataset.id; if (gone.includes(id) || cnt.includes(id)) return;
+        if (gone.length < S.b) { gone.push(id); sfx("pop"); if (gone.length === S.b && c === 0) { sfx("ok"); confetti(); } }
+        else { cnt.push(id); const fin = cnt.length === c; sfx(fin ? "ok" : "note", cnt.length); if (fin) confetti(); }
+        draw();
+      }));
     };
-    $("[data-reset]", el).onclick = () => draw(1);
-    $("[data-auto]", el).onclick = () => { draw(1); const ids = [...range(0, S.a - 1), ...range(100, 100 + S.b - 1)]; timer = setInterval(() => { if (!ids.length) return clearInterval(timer); cnt.push(ids.shift()); sfx(ids.length ? "pop" : "ok"); draw(); }, 450); };
-    bind(el, S, () => draw(1)); draw();
+    $("[data-reset]", el).onclick = () => draw("reset");
+    $("[data-auto]", el).onclick = () => {
+      draw("reset");
+      const steps = S.op === "+" ? [...range(0, S.a - 1), ...range(100, 100 + S.b - 1)].map((id) => () => cnt.push(id))
+        : [...range(S.a - S.b, S.a - 1).map((id) => () => gone.push(id)), ...range(0, S.a - S.b - 1).map((id) => () => cnt.push(id))];
+      timer = setInterval(() => { if (!steps.length) return clearInterval(timer); steps.shift()(); sfx(steps.length ? "pop" : "ok"); draw(); }, 450 * spd());
+    };
+    bind(el, S, draw); bindSpeed(el); visLims(el, S, LB); draw();
   },
 });
 
@@ -977,6 +1430,918 @@ topic({
   },
 });
 
+/* ================= mainan penjelas (Praktikum › Main & Jelajah) ================= */
+const BCOL = ["#f43f5e", "#0ea5e9", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
+const STOP = Symbol("stop");
+let VOICE = localStorage.getItem("anharlab.mtk.voice") === "1";
+/* kecepatan penjelasan otomatis: pengali semua jeda & animasi mainan (default: sangat lama) */
+const SPEEDS = [["xslow", "🐢🐢 Sangat lama", 2.5], ["slow", "🐢 Lama", 1.6], ["normal", "🚶 Normal", 1], ["fast", "🐇 Cepat", .6]];
+let SPEED = localStorage.getItem("anharlab.mtk.speed") || "xslow";
+const spd = () => (SPEEDS.find((x) => x[0] === SPEED) || SPEEDS[0])[2];
+const spdSelect = () => `<label class="tbtn spd" title="Kecepatan penjelasan otomatis">⏱ <select data-speed aria-label="Kecepatan penjelasan">${SPEEDS.map(([v, l]) => `<option value="${v}" ${v === SPEED ? "selected" : ""}>${l}</option>`).join("")}</select></label>`;
+function bindSpeed(root) { const sel = $("[data-speed]", root); if (sel) sel.onchange = () => { SPEED = sel.value; localStorage.setItem("anharlab.mtk.speed", SPEED); sfx("pop"); }; }
+function place(n, o = {}) {
+  const x0 = o.x0 ?? 9, x1 = o.x1 ?? 91, y0 = o.y0 ?? 24, y1 = o.y1 ?? 68;
+  const cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * (o.ratio ?? 2.2))))), rows = Math.ceil(n / cols), cw = (x1 - x0) / cols;
+  return shuffle(range(0, cols * rows - 1)).slice(0, n).map((k) => {
+    const c = k % cols, r = Math.floor(k / cols);
+    return { x: x0 + (c + .5) * cw + (Math.random() - .5) * cw * .3, y: (rows === 1 ? (y0 + y1) / 2 : y0 + r * (y1 - y0) / (rows - 1)) + (Math.random() - .5) * 6 };
+  });
+}
+function burst(el, color) {
+  if (!el || !el.isConnected) return;
+  const box = el.closest(".gm-arena") || el.parentElement, r = el.getBoundingClientRect(), R = box.getBoundingClientRect();
+  const cx = r.left + r.width / 2 - R.left, cy = r.top + r.height / 2 - R.top;
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("i"), a = (i / 12) * Math.PI * 2, d = 38 + Math.random() * 42; s.className = "spark";
+    s.style.left = cx + "px"; s.style.top = cy + "px"; s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    s.style.background = color || pick(BCOL); box.appendChild(s); setTimeout(() => s.remove(), 650);
+  }
+  const t = document.createElement("b"); t.className = "poptxt"; t.textContent = pick(["POP!", "DOR!", "PLOP!"]);
+  t.style.left = cx + "px"; t.style.top = cy + "px"; box.appendChild(t); setTimeout(() => t.remove(), 750);
+}
+async function flyTo(el, dest, wait, ms = 460, r0) {
+  const r1 = r0 || el.getBoundingClientRect(); dest.appendChild(el); const r2 = el.getBoundingClientRect();
+  el.animate([{ transform: `translate(${r1.left - r2.left}px,${r1.top - r2.top}px) scale(1.2)` }, { transform: "none" }], { duration: ms * Math.min(spd(), 1.6), easing: "cubic-bezier(.3,1.3,.6,1)" });
+  await wait(ms + 20);
+}
+function syncCtl(root, S) { $$(".ctl", root).forEach((c) => { const k = c.dataset.k; if (k in S) { $("input", c).value = S[k]; $("output", c).textContent = S[k]; } }); }
+const symH = (s) => (s === ">" ? "&gt;" : s === "<" ? "&lt;" : "=");
+function toSpeech(h) {
+  return h.replace(/<[^>]+>/g, " ").replace(/&gt;/g, " lebih besar dari ").replace(/&lt;/g, " lebih kecil dari ").replace(/&amp;/g, " dan ")
+    .replace(/ − /g, " kurang ").replace(/ \+ /g, " tambah ").replace(/ = /g, " sama dengan ").replace(/\p{Extended_Pictographic}|️/gu, "").replace(/\s+/g, " ").trim();
+}
+function jawSVG(s) {
+  if (s === "=") return `<svg class="jaw" viewBox="0 0 120 120"><rect x="8" y="30" width="104" height="18" rx="9" fill="#22c55e" stroke="#15803d" stroke-width="3"/><rect x="8" y="72" width="104" height="18" rx="9" fill="#22c55e" stroke="#15803d" stroke-width="3"/></svg>`;
+  const teeth = (up) => [.12, .3, .48, .66].map((t) => { const x = 6 + 106 * t, y = up ? 22 + 38 * t : 98 - 38 * t; return `<polygon points="${x - 4},${y + (up ? -1.5 : 1.5)} ${x + 4},${y + (up ? 1.5 : -1.5)} ${x + 1},${y + (up ? 10 : -10)}" fill="#fff" stroke="#15803d" stroke-width="1"/>`; }).join("");
+  return `<svg class="jaw ${s === "<" ? "flip" : ""}" viewBox="0 0 120 120"><g class="up">${teeth(true)}<polygon points="114,60 6,22 12,8 118,48" fill="#22c55e" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="44" r="6" fill="#fff" stroke="#15803d" stroke-width="2"/><circle cx="91" cy="44" r="3" fill="#0f172a"/></g><g class="lo">${teeth(false)}<polygon points="114,60 6,98 12,112 118,72" fill="#22c55e" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+}
+function makeNL(box, min, max, o = {}) {
+  const W = 860, pad = 26, st = (W - 2 * pad) / (max - min), y = 78, X = (v) => pad + (v - min) * st, pct = (v) => (X(v) / W) * 100;
+  box.innerHTML = `<div class="nlw">${nline(min, max, { clickable: !!o.onPick, every: o.every })}<span class="frog2">${o.who || "🐸"}</span></div>`;
+  const svg = $("svg", box), fr = $(".frog2", box); fr.style.top = ((y - 4) / 120) * 100 + "%";
+  const api = {
+    v: null,
+    set(v) { api.v = v; fr.style.left = pct(v) + "%"; },
+    arc(a, b, label, dashed) {
+      const x1 = X(a), x2 = X(b), mx = (x1 + x2) / 2, hh = Math.min(46, 16 + Math.abs(x2 - x1) * .35);
+      svg.insertAdjacentHTML("beforeend", `<path class="hop ${dashed ? "dash" : ""}" d="M${x1} ${y - 8} Q ${mx} ${y - 8 - hh * 2} ${x2} ${y - 8}"/>` + (label ? `<text class="hopl ${dashed ? "dash" : ""}" x="${mx}" y="${y - 12 - hh}">${label}</text>` : ""));
+    },
+    mark(v, c = "y") { const g = svg.querySelector(`g[data-v="${v}"]`); if (!g) return; g.querySelector(".mk")?.remove(); g.insertAdjacentHTML("afterbegin", `<circle class="mk hl-${c}" cx="${X(v)}" cy="${y + 22}" r="14"/>`); g.querySelector(".lab").classList.remove("hid"); },
+    clear() { $$(".hop,.hopl,.mk", svg).forEach((e) => e.remove()); },
+    async hop(b, wait, label, ms = 440) {
+      const a = api.v; api.arc(a, b, label);
+      fr.animate([{ left: pct(a) + "%", transform: "translate(-50%,-100%)" }, { left: (pct(a) + pct(b)) / 2 + "%", transform: "translate(-50%,-210%) rotate(-12deg)" }, { left: pct(b) + "%", transform: "translate(-50%,-100%)" }], { duration: ms * Math.min(spd(), 1.6), easing: "ease-in-out" });
+      api.set(b); sfx("hop"); await wait(ms + 80);
+    },
+  };
+  if (o.onPick) $$(".clk", svg).forEach((g) => (g.onclick = () => o.onPick(+g.dataset.v)));
+  api.set(o.start ?? min); return api;
+}
+
+function toy(el, cfg) {
+  el.innerHTML = `<div class="gm toy"><div class="gm-top"><span class="gm-name">${cfg.icon} ${cfg.name}</span>${spdSelect()}<button class="tbtn ${VOICE ? "" : "off"}" data-voice title="Burung hantu membacakan narasi">🗣️ Narasi suara</button><button class="btn ghost sm" data-reset>↺ Ulang</button></div>
+    <div class="narr"><span class="owl">🦉</span><div class="bubble" data-narr></div></div>
+    <div class="gm-arena flowc" data-ar></div><div class="eqbar" data-eq></div><div class="tctrl" data-ctrl></div></div>`;
+  let tok = 0;
+  const narr = $("[data-narr]", el), eqEl = $("[data-eq]", el), box = $(".toy", el);
+  const T = {
+    ar: $("[data-ar]", el), ctrl: $("[data-ctrl]", el),
+    say(h, quiet) { narr.innerHTML = h; narr.classList.remove("nw"); void narr.offsetWidth; narr.classList.add("nw"); if (VOICE && !quiet) speak(toSpeech(h)); },
+    eq(h) { eqEl.innerHTML = h; },
+    play(fn) {
+      const my = ++tok, wait = (ms) => new Promise((res, rej) => setTimeout(() => (my === tok && el.isConnected ? res() : rej(STOP)), ms * spd()));
+      box.classList.add("playing");
+      return Promise.resolve().then(() => fn(wait)).catch((e) => { if (e !== STOP) throw e; }).finally(() => { if (my === tok) box.classList.remove("playing"); });
+    },
+    stop() { tok++; box.classList.remove("playing"); },
+  };
+  bindSpeed(el);
+  $("[data-voice]", el).onclick = (e) => { VOICE = !VOICE; localStorage.setItem("anharlab.mtk.voice", VOICE ? "1" : "0"); e.currentTarget.classList.toggle("off", !VOICE); if (!VOICE && "speechSynthesis" in window) speechSynthesis.cancel(); };
+  $("[data-reset]", el).onclick = () => { T.stop(); sfx("pop"); toy(el, cfg); };
+  cfg.build(T);
+}
+
+const TOYS = {
+  /* 1 — balon meletus = kurang, balon baru = tambah; katak di garis bilangan ikut loncat */
+  addition: {
+    name: "Balon Hitung", icon: "🎈",
+    build(T) {
+      const S = { mode: "-", a: 9, b: 4 }; let balls, live, k, nl;
+      T.ctrl.innerHTML = seg("mode", [["-", "➖ Pengurangan"], ["+", "➕ Penjumlahan"]], "-") + ctl("a", "Mulai dengan", 2, 15, 9) + ctl("b", "Angka kedua", 1, 8, 4) +
+        '<button class="btn" data-auto>▶ Peragakan soal</button><button class="btn" data-pump style="background:var(--grn)">🎈 Tiup 1 balon</button>';
+      T.ar.innerHTML = '<div class="brow" data-row></div><div data-nl style="width:100%"></div>';
+      const row = $("[data-row]", T.ar), sg = () => (S.mode === "-" ? "−" : "+");
+      const draw = () => {
+        let n = 0;
+        row.innerHTML = balls.map((bl, i) => `<button class="bal ${bl.dead ? "dead" : ""} ${bl.fresh ? "in" : ""}" data-i="${i}" style="--bc:${bl.color};animation-delay:${-i * .37}s"><span class="b">${bl.dead ? "✕" : ++n}</span></button>`).join("");
+        balls.forEach((b) => (b.fresh = false));
+        $$(".bal", row).forEach((b) => (b.onclick = () => (S.mode === "-" ? T.play((w) => popOne(+b.dataset.i, w)) : T.say("Ini mode penjumlahan. Tekan <b>🎈 Tiup 1 balon</b> untuk menambah balon!"))));
+        T.eq(k ? `${S.a} ${sg()} ${k} = <span class="r">${live}</span>` : `<span class="r">${S.a}</span>`);
+      };
+      const reset = () => {
+        T.stop(); setRange(T.ctrl, "b", 1, S.mode === "-" ? Math.min(8, S.a - 1) : Math.min(8, 20 - S.a), S);
+        balls = range(1, S.a).map((i) => ({ color: BCOL[i % BCOL.length] })); live = S.a; k = 0;
+        nl = makeNL($("[data-nl]", T.ar), 0, 20, { start: S.a }); nl.mark(S.a, "y"); draw();
+        $("[data-pump]", T.ctrl).style.display = S.mode === "+" ? "" : "none";
+        T.say(S.mode === "-" ? `Ada <b>${S.a}</b> balon. Klik balon untuk <b>meletuskannya</b> 💥 dan lihat katak mundur, atau tekan ▶ Peragakan soal.` : `Ada <b>${S.a}</b> balon. Tekan <b>🎈 Tiup 1 balon</b> untuk menambah dan lihat katak maju, atau tekan ▶ Peragakan soal.`, true);
+      };
+      async function popOne(i, w) {
+        const bl = balls[i]; if (!bl || bl.dead) return;
+        burst($(`[data-i="${i}"]`, row), bl.color); sfx("boom"); bl.dead = true; k++; live--; draw();
+        T.say(`DOR! 💥 Balon meletus. Sudah <b>${k}</b> yang meletus, katak mundur 1 langkah. Sisa <b>${live}</b> balon.`);
+        await nl.hop(live, w, "−1"); nl.mark(live, "g");
+      }
+      async function addOne(w) {
+        if (live >= 20) return T.say("Garis bilangannya cuma sampai 20 😊");
+        balls.push({ color: pick(BCOL), fresh: true }); k++; live++; draw(); sfx("pop");
+        T.say(`Fuuh! 🎈 Balon baru datang. Sudah <b>${k}</b> balon ditambah, katak maju 1 langkah. Sekarang ada <b>${live}</b> balon.`);
+        await nl.hop(live, w, "+1"); nl.mark(live, "g");
+      }
+      $("[data-pump]", T.ctrl).onclick = () => T.play(addOne);
+      $("[data-auto]", T.ctrl).onclick = () => {
+        reset();
+        T.play(async (w) => {
+          T.say(`Soalnya <b>${S.a} ${sg()} ${S.b}</b>. Kita mulai dengan ${S.a} balon, katak berdiri di ${S.a}.`); await w(1800);
+          for (let j = 0; j < S.b; j++) {
+            if (S.mode === "-") { const idx = balls.map((b, i) => (b.dead ? -1 : i)).filter((i) => i >= 0).pop(); await popOne(idx, w); }
+            else await addOne(w);
+            await w(650);
+          }
+          T.say(`Jadi <b>${S.a} ${sg()} ${S.b} = ${live}</b>. ${S.mode === "-" ? "Mengurangi = mengambil, katak <b>mundur</b> ke kiri." : "Menjumlah = menambah, katak <b>maju</b> ke kanan."} 🎉`); sfx("ok");
+        });
+      };
+      bind(T.ctrl, S, (key) => { if (key !== "b") reset(); else T.say(`Angka kedua: <b>${S.b}</b>. Tekan ▶ Peragakan soal untuk melihat <b>${S.a} ${sg()} ${S.b}</b>.`, true); });
+      reset();
+    },
+  },
+
+  /* 2 — buaya membuka mulut ke ikan yang lebih banyak; pasangkan satu-satu untuk membuktikan */
+  comparison: {
+    name: "Buaya Lapar", icon: "🐊",
+    build(T) {
+      const S = { a: 7, b: 4 };
+      T.ctrl.innerHTML = ctl("a", "Ikan kiri", 0, 15, 7) + ctl("b", "Ikan kanan", 0, 15, 4) + '<button class="btn" data-pair>🔗 Pasangkan satu-satu</button><button class="btn ghost" data-rand>🎲 Acak</button>';
+      T.ar.innerHTML = '<div class="duel2"><div class="pile" data-p="a"></div><div class="jawbox" data-jaw></div><div class="pile" data-p="b"></div></div>';
+      const sym = () => (S.a > S.b ? ">" : S.a < S.b ? "<" : "=");
+      const explain = () => T.say(S.a === S.b ? `Kiri <b>${S.a}</b>, kanan <b>${S.b}</b>. Sama banyak! Buaya bingung mau makan yang mana, mulutnya jadi <b>=</b>.` :
+        `Kiri <b>${S.a}</b>, kanan <b>${S.b}</b>. Buaya lapar selalu membuka mulut ke ikan yang <b>lebih banyak</b>, yaitu ${S.a > S.b ? "kiri" : "kanan"}! Jadi <b>${S.a} ${symH(sym())} ${S.b}</b>.`);
+      const draw = (chomp = true) => {
+        ["a", "b"].forEach((s) => ($(`[data-p="${s}"]`, T.ar).innerHTML = `<div class="pcount">${S[s]}</div><div class="pgrid">${range(1, S[s]).map(() => `<span class="tok fish" data-s="${s}">${s === "a" ? "🐟" : "🐠"}</span>`).join("")}</div>`));
+        $("[data-jaw]", T.ar).innerHTML = jawSVG(sym()); if (chomp) { $(".jaw", T.ar).classList.add("chomp"); sfx("chomp"); }
+        T.eq(`${S.a} <span class="r">${symH(sym())}</span> ${S.b}`);
+        $$(".fish", T.ar).forEach((f) => (f.onclick = () => { T.stop(); burst(f); sfx("boom"); S[f.dataset.s]--; syncCtl(T.ctrl, S); draw(); T.say(`Seekor ikan berenang pergi! 🌊 ` + `Kiri <b>${S.a}</b>, kanan <b>${S.b}</b>. Lihat mulut buaya: <b>${S.a} ${symH(sym())} ${S.b}</b>.`); }));
+      };
+      $("[data-pair]", T.ctrl).onclick = () => T.play(async (w) => {
+        draw(false); const A = $$('[data-p="a"] .fish', T.ar), B = $$('[data-p="b"] .fish', T.ar), m = Math.min(A.length, B.length);
+        T.say("Kita pasangkan ikan kiri dan ikan kanan <b>satu per satu</b>…");
+        for (let i = 0; i < m; i++) { [A[i], B[i]].forEach((f) => { f.classList.add("paired"); f.insertAdjacentHTML("beforeend", `<span class="badge">${i + 1}</span>`); }); sfx("note", i); await w(380); }
+        const L = A.length > B.length ? A.slice(m) : B.slice(m); L.forEach((f) => f.classList.add("lonely")); await w(400);
+        T.say(L.length ? `Semua sudah berpasangan, tapi ikan <b>${A.length > B.length ? "kiri" : "kanan"}</b> masih <b>sisa ${L.length}</b> 🔴 tanpa pasangan. Yang bersisa berarti <b>lebih banyak</b>: <b>${S.a} ${symH(sym())} ${S.b}</b>.` : `Semua ikan dapat pasangan, tidak ada yang tersisa. Jadi <b>sama banyak: ${S.a} = ${S.b}</b>.`);
+        $(".jaw", T.ar).classList.add("chomp"); sfx("chomp");
+      });
+      $("[data-rand]", T.ctrl).onclick = () => { T.stop(); const r = compareNumbers(1, 12); S.a = r.a; S.b = r.b; syncCtl(T.ctrl, S); draw(); explain(); };
+      bind(T.ctrl, S, () => { T.stop(); draw(); explain(); });
+      draw(false); explain();
+    },
+  },
+
+  /* 3 — katak meloncat maju/mundur di garis bilangan */
+  ordering: {
+    name: "Katak Loncat", icon: "🐸",
+    build(T) {
+      let nl;
+      T.ar.innerHTML = '<div data-nl style="width:100%"></div><div class="row" data-cards></div>';
+      T.ctrl.innerHTML = '<button class="btn ghost" data-d="-1">⬅️ Mundur 1</button><button class="btn" data-d="1">Maju 1 ➡️</button><button class="btn ghost" data-c="-1">◀◀ Hitung mundur 5</button><button class="btn ghost" data-c="1">Hitung maju 5 ▶▶</button>';
+      const card = (l, v, c) => `<div class="flip c-${c}"><small>${l}</small><b>${v}</b></div>`;
+      const cards = () => { const n = nl.v; $("[data-cards]", T.ar).innerHTML = card(`Sebelum ${n}`, n > 0 ? n - 1 : "–", "b") + card("Katak di", n, "y") + card(`Sesudah ${n}`, n < 20 ? n + 1 : "–", "g"); T.eq(`${n > 0 ? n - 1 : ""} &nbsp; <span class="r">${n}</span> &nbsp; ${n < 20 ? n + 1 : ""}`); };
+      async function step(d, w) {
+        const a = nl.v, b = a + d; if (b < 0 || b > 20) return T.say("Sudah di ujung garis bilangan! 🚧");
+        nl.clear(); nl.mark(a, "y"); await nl.hop(b, w, d > 0 ? "+1" : "−1"); nl.mark(b, d > 0 ? "g" : "b"); cards();
+        T.say(d > 0 ? `Dari <b>${a}</b> maju 1 langkah ➡️ <b>${b}</b>. Jadi angka <b>sesudah ${a}</b> adalah <b>${b}</b> (${a} + 1 = ${b}).` : `Dari <b>${a}</b> mundur 1 langkah ⬅️ <b>${b}</b>. Jadi angka <b>sebelum ${a}</b> adalah <b>${b}</b> (${a} − 1 = ${b}).`);
+      }
+      async function count(d, w) {
+        nl.clear(); nl.mark(nl.v, "y"); T.say(`Kita hitung ${d > 0 ? "maju" : "mundur"} dari <b>${nl.v}</b>…`, true); await w(700);
+        for (let i = 0; i < 5; i++) { const b = nl.v + d; if (b < 0 || b > 20) break; await nl.hop(b, w, d > 0 ? "+1" : "−1"); nl.mark(b, "g"); cards(); T.say(`<b>${b}</b>`); await w(260); }
+        T.say(d > 0 ? "Saat menghitung <b>maju</b>, setiap loncatan angkanya <b>bertambah 1</b>." : "Saat menghitung <b>mundur</b>, setiap loncatan angkanya <b>berkurang 1</b>.");
+      }
+      nl = makeNL($("[data-nl]", T.ar), 0, 20, { start: 7, onPick: (v) => T.play(async (w) => { nl.clear(); await nl.hop(v, w, "", 520); nl.mark(v, "y"); cards(); T.say(`Wuush! Katak pindah ke <b>${v}</b>. Satu langkah sebelumnya <b>${v > 0 ? v - 1 : "–"}</b>, satu langkah sesudahnya <b>${v < 20 ? v + 1 : "–"}</b>.`); }) });
+      nl.mark(7, "y"); cards();
+      $$("[data-d]", T.ctrl).forEach((b) => (b.onclick = () => T.play((w) => step(+b.dataset.d, w))));
+      $$("[data-c]", T.ctrl).forEach((b) => (b.onclick = () => T.play((w) => count(+b.dataset.c, w))));
+      T.say("Katak 🐸 ada di angka <b>7</b>. Klik angka mana saja di garis bilangan untuk memindahkan katak, lalu tekan tombol loncat.", true);
+    },
+  },
+
+  /* 4 — benda berdansa berpasangan; yang sendirian berarti ganjil */
+  parity: {
+    name: "Pasangan Dansa", icon: "💃",
+    build(T) {
+      const S = { n: 7, e: "🧒" };
+      T.ctrl.innerHTML = ctl("n", "Jumlah", 0, 20, 7) + seg("e", [["🧒", "🧒"], ["🧦", "🧦"], ["🐧", "🐧"], ["👟", "👟"]], "🧒") + '<button class="btn" data-pair>💃 Pasangkan!</button><button class="btn ghost" data-mix>🔀 Acak posisi</button>';
+      T.ar.innerHTML = '<div class="stagebox" data-sb></div>'; const sb = $("[data-sb]", T.ar);
+      const scatter = () => { T.stop(); render(); };
+      const render = () => {
+        const p = place(S.n, { x0: 8, x1: 92, y0: 16, y1: 84, ratio: 2.4 });
+        sb.innerHTML = range(0, S.n - 1).map((i) => `<span class="dancer" style="left:${p[i].x}%;top:${p[i].y}%;animation-delay:${-i * .3}s">${S.e}</span>`).join("");
+        T.eq(`<span class="r">${S.n}</span>`);
+        T.say(`Ada <b>${S.n}</b> ${S.e}. Genap atau ganjil? Ayo pasangkan dua-dua! Tekan <b>💃 Pasangkan!</b>`, true);
+      };
+      $("[data-pair]", T.ctrl).onclick = () => T.play(async (w) => {
+        render(); await w(300); const D = $$(".dancer", sb), pairs = Math.floor(S.n / 2);
+        if (!S.n) { T.say("Tidak ada benda sama sekali. <b>0</b> termasuk bilangan <b>genap</b>."); return T.eq('0 → <span class="r">GENAP</span>'); }
+        for (let i = 0; i < pairs; i++) {
+          const cx = 14 + (i % 5) * 15, cy = pairs > 5 ? (i < 5 ? 30 : 70) : 50;
+          sb.insertAdjacentHTML("beforeend", `<span class="pairbox" style="left:${cx}%;top:${cy}%"></span>`);
+          [[D[2 * i], -3.2], [D[2 * i + 1], 3.2]].forEach(([d, dx]) => { d.style.left = cx + dx + "%"; d.style.top = cy + "%"; d.classList.add("dancing"); });
+          sfx("note", i); T.say(`Pasangan ke-<b>${i + 1}</b> 💞`, true); T.eq(`${i + 1} pasang`); await w(600);
+        }
+        if (S.n % 2) {
+          const d = D[S.n - 1]; d.style.left = "91%"; d.style.top = "50%"; d.classList.add("solo"); await w(600);
+          T.say(`Ada <b>${pairs} pasang</b>, dan <b>1 ${S.e} sendirian</b> 😢 tanpa pasangan. Kalau ada <b>sisa satu</b>, bilangannya <b>GANJIL</b>.`);
+          T.eq(`${S.n} = ${pairs} pasang + 1 sisa → <span class="r">GANJIL</span>`);
+        } else {
+          T.say(`Semua dapat pasangan! <b>${pairs} pasang</b>, tidak ada yang sendirian. Bilangannya <b>GENAP</b> 🎉`);
+          T.eq(`${S.n} = ${pairs} pasang → <span class="r">GENAP</span>`); sfx("ok");
+        }
+      });
+      $("[data-mix]", T.ctrl).onclick = scatter;
+      bind(T.ctrl, S, scatter); scatter();
+    },
+  },
+
+  /* 5 — cerita dimainkan di panggung, kalimat demi kalimat */
+  wordProblem: {
+    name: "Panggung Cerita", icon: "🎭",
+    build(T) {
+      const S = { st: 1, op: "-", a: 6, b: 2 }; let stage = 0, kid = pick(KIDS);
+      T.ctrl.innerHTML = seg("st", STORIES.map((s, i) => [i, s.e]), 1) + seg("op", [["+", "➕ Bertambah"], ["-", "➖ Berkurang"]], "-") + ctl("a", "Angka pertama", 1, 10, 6) + ctl("b", "Angka kedua", 1, 9, 2) +
+        '<button class="btn ghost" data-prev>⏮ Langkah sebelumnya</button><button class="btn" data-next>⏭ Langkah berikutnya</button><button class="btn ghost" data-all>▶ Mainkan semua</button><button class="btn ghost" data-rand>🎲 Cerita acak</button>';
+      T.ar.innerHTML = '<div class="story gm-story" data-story></div><div class="scene" data-scene></div>';
+      const add = () => S.op === "+", st = () => STORIES[S.st], tpl = () => (add() ? st().add : st().sub);
+      const parts = () => fillStory(tpl(), { n: kid, a: S.a, b: S.b }).split(/(?<=[.?])\s+/);
+      const kw = () => (tpl().match(/\[\[(.+?)\]\]/) || [, ""])[1], c = () => (add() ? S.a + S.b : S.a - S.b), sg = () => (add() ? "+" : "−");
+      const story = (hl) => { $("[data-story]", T.ar).className = "story gm-story" + (hl >= 2 ? " kws" : ""); $("[data-story]", T.ar).innerHTML = parts().map((p, i) => `<span class="sent ${i === hl - 1 ? "on" : ""}">${markStory(p, add())}</span>`).join(" "); };
+      const item = (cls = "", badge) => `<span class="tok sc ${cls}">${st().e}${badge ? `<span class="badge">${badge}</span>` : ""}</span>`;
+      const scene = () => $("[data-scene]", T.ar);
+      function staticTo(k) {
+        story(k);
+        if (k === 0) { scene().innerHTML = '<span class="scene-empty">🎬 Panggung masih kosong</span>'; T.eq(""); return; }
+        if (k === 1) { scene().innerHTML = range(1, S.a).map((i) => item("", i)).join(""); T.eq(`${S.a}`); return; }
+        if (add()) scene().innerHTML = range(1, S.a).map(() => item()).join("") + range(1, S.b).map(() => item("new")).join("");
+        else scene().innerHTML = range(1, S.a).map((i) => item(i > S.a - S.b ? "poof" : "")).join("");
+        T.eq(`${S.a} ${sg()} ${S.b}${k >= 3 ? ` = <span class="r">${c()}</span>` : ""}`);
+        if (k >= 3) { let n = 0; $$(".sc:not(.poof)", scene()).forEach((el) => el.insertAdjacentHTML("beforeend", `<span class="badge">${++n}</span>`)); }
+      }
+      const navUI = () => { $("[data-prev]", T.ctrl).disabled = stage <= 0; };
+      const sayAt = (k) => [
+        "Tekan <b>⏭ Langkah berikutnya</b> untuk memainkan cerita kalimat demi kalimat.",
+        `Kalimat 1: ${kid} punya <b>${S.a}</b> ${st().s}.`,
+        `Kalimat 2: kata kunci <b>"${kw()}"</b> artinya ${st().s} <b>${add() ? "bertambah" : "berkurang"} ${S.b}</b>. Jadi kita pakai tanda <b>${sg()}</b>.`,
+        `Ada <b>${c()}</b> ${st().s}. Jadi <b>${S.a} ${sg()} ${S.b} = ${c()}</b> 🎉`][k];
+      async function run(k, w) {
+        staticTo(k - 1); story(k);
+        if (k === 1) {
+          T.say(`Kalimat 1: ${kid} punya <b>${S.a}</b> ${st().s}. Kita taruh ${st().s} di panggung satu per satu…`); scene().innerHTML = "";
+          for (let i = 1; i <= S.a; i++) { scene().insertAdjacentHTML("beforeend", item("in", i)); sfx("note", i); await w(260); }
+          T.eq(`${S.a}`);
+        } else if (k === 2) {
+          T.say(`Kalimat 2: kata kunci <b>"${kw()}"</b> artinya ${st().s} <b>${add() ? "bertambah" : "berkurang"} ${S.b}</b>. Jadi kita pakai tanda <b>${sg()}</b>.`);
+          T.eq(`${S.a} ${sg()} ${S.b}`); await w(900);
+          if (add()) for (let i = 0; i < S.b; i++) { scene().insertAdjacentHTML("beforeend", item("new fly")); sfx("pop"); await w(330); }
+          else { const L = $$(".sc", scene()); for (let i = 0; i < S.b; i++) { const el = L[S.a - 1 - i]; burst(el); sfx("boom"); el.classList.add("poof"); await w(380); } }
+        } else {
+          T.say(`Kalimat 3 bertanya: ${parts().slice(-1)[0]} Ayo hitung yang ada di panggung sekarang…`);
+          $$(".sc .badge", scene()).forEach((b) => b.remove()); await w(800);
+          let n = 0; for (const el of $$(".sc:not(.poof)", scene())) { el.insertAdjacentHTML("beforeend", `<span class="badge">${++n}</span>`); sfx("note", n); await w(260); }
+          T.eq(`${S.a} ${sg()} ${S.b} = <span class="r">${c()}</span>`);
+          T.say(`Ada <b>${c()}</b> ${st().s}. Jadi <b>${S.a} ${sg()} ${S.b} = ${c()}</b> 🎉`); sfx("ok");
+        }
+      }
+      const reset = () => { T.stop(); setRange(T.ctrl, "b", 1, add() ? Math.max(1, 10 - S.a) : Math.max(1, S.a - 1), S); stage = 0; staticTo(0); navUI(); T.say(sayAt(0), true); };
+      $("[data-next]", T.ctrl).onclick = () => { stage = stage >= 3 ? 1 : stage + 1; const k = stage; navUI(); T.play((w) => run(k, w)); };
+      $("[data-prev]", T.ctrl).onclick = () => { T.stop(); if (stage <= 0) return; stage--; sfx("pop"); staticTo(stage); navUI(); T.say(sayAt(stage), true); };
+      $("[data-all]", T.ctrl).onclick = () => { T.play(async (w) => { for (let k = 1; k <= 3; k++) { stage = k; navUI(); await run(k, w); await w(1600); } }); };
+      $("[data-rand]", T.ctrl).onclick = () => {
+        S.st = rnd(0, STORIES.length - 1); S.op = pick(["+", "-"]); kid = pick(KIDS);
+        if (S.op === "+") { S.a = rnd(2, 6); S.b = rnd(1, 10 - S.a); } else { S.a = rnd(4, 10); S.b = rnd(1, S.a - 1); }
+        $$(".seg", T.ctrl).forEach((g) => $$("button", g).forEach((b) => b.classList.toggle("on", b.dataset.v === String(S[g.dataset.k])))); syncCtl(T.ctrl, S); reset();
+      };
+      bind(T.ctrl, S, reset); reset();
+    },
+  },
+
+  /* 6 — semut berjalan menyusuri pinggir bentuk, menghitung sisi dan sudut */
+  shape: {
+    name: "Semut Penjelajah", icon: "🐜",
+    build(T) {
+      const S = { sh: "segitiga" };
+      T.ctrl.innerHTML = seg("sh", SHAPES.map((s) => [s.id, s.label]), "segitiga") + '<button class="btn" data-go>🐜 Jalankan semut</button>';
+      T.ar.innerHTML = '<svg class="shape-svg antsvg" viewBox="-16 -16 232 208" data-svg></svg><div class="chips" data-ch></div>';
+      const svg = $("[data-svg]", T.ar), sh = () => SHAPES.find((s) => s.id === S.sh), color = "#99f6e4";
+      const draw = () => {
+        T.stop(); const s = sh(); let h = "";
+        if (s.id === "lingkaran") h = `<circle cx="100" cy="88" r="82" fill="${color}" stroke="#334155" stroke-width="5"/>`;
+        else if (s.id === "oval") h = `<ellipse cx="100" cy="88" rx="60" ry="86" fill="${color}" stroke="#334155" stroke-width="5"/>`;
+        else { const P = POLY[s.id]; h = `<polygon points="${P.map((p) => p.join(",")).join(" ")}" fill="${color}"/>` + P.map((p, i) => { const q = P[(i + 1) % P.length]; return `<line class="side" data-i="${i}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`; }).join(""); }
+        svg.innerHTML = h + '<path class="trail" d=""/><g data-lab></g><text class="ant" x="100" y="-4">🐜</text>';
+        $("[data-ch]", T.ar).innerHTML = ""; T.eq("");
+        T.say(`Ini <b>${s.label}</b>. Semut 🐜 akan berjalan menyusuri pinggirnya. Tekan <b>Jalankan semut</b> dan hitung bersama!`, true);
+      };
+      const ant = (x, y, deg) => { const a = $(".ant", svg); a.setAttribute("x", x); a.setAttribute("y", y); a.setAttribute("transform", `rotate(${deg} ${x} ${y})`); };
+      $("[data-go]", T.ctrl).onclick = () => { draw(); T.play(async (w) => {
+        const s = sh(), lab = $("[data-lab]", svg), trail = $(".trail", svg); let d = "";
+        if (!s.sides) {
+          const rx = s.id === "oval" ? 60 : 82, ry = s.id === "oval" ? 86 : 82;
+          T.say("Semut mulai berjalan… perhatikan, jalannya <b>melengkung terus</b>!");
+          for (let i = 0; i <= 90; i++) { const t = -Math.PI / 2 + (i / 90) * Math.PI * 2, x = 100 + rx * Math.cos(t), y = 88 + ry * Math.sin(t); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `; trail.setAttribute("d", d); ant(x, y, (t * 180) / Math.PI + 180); await w(22); }
+          T.say(`Semut berputar kembali ke awal tanpa pernah <b>belok tajam</b>. ${s.label} <b>tidak punya sisi lurus</b> dan <b>tidak punya sudut</b>.`); T.eq("0 sisi · 0 sudut");
+        } else {
+          const P = POLY[s.id]; let sides = 0, corners = 0;
+          for (let i = 0; i < P.length; i++) {
+            const p = P[i], q = P[(i + 1) % P.length], deg = (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI + 180;
+            for (let j = 0; j <= 28; j++) { const x = p[0] + ((q[0] - p[0]) * j) / 28, y = p[1] + ((q[1] - p[1]) * j) / 28; ant(x, y, deg); await w(18); }
+            $(`.side[data-i="${i}"]`, svg).classList.add("hi"); sides++;
+            const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = mx - 100, dy = my - 90, L = Math.hypot(dx, dy) || 1;
+            lab.insertAdjacentHTML("beforeend", `<circle cx="${mx + (dx / L) * 22}" cy="${my + (dy / L) * 22}" r="14" fill="#fff" stroke="#f43f5e" stroke-width="3"/><text class="num" x="${mx + (dx / L) * 22}" y="${my + (dy / L) * 22}">${sides}</text>`);
+            T.say(`Sisi ke-<b>${sides}</b>: garis lurus 📏`, true); T.eq(`${sides} sisi · ${corners} sudut`); await w(380);
+            corners++; lab.insertAdjacentHTML("beforeend", `<circle class="corner hi" cx="${q[0]}" cy="${q[1]}" r="16"/><text class="num" x="${q[0]}" y="${q[1] + 1}">${corners}</text>`);
+            sfx("note", corners + 2); T.say(`Belok! Itu <b>sudut ke-${corners}</b> 📍`, true); T.eq(`${sides} sisi · ${corners} sudut`); await w(520);
+          }
+          T.say(`Semut kembali ke awal. ${s.label} punya <b>${s.sides} sisi</b> lurus dan <b>${s.corners} sudut</b>.`);
+        }
+        $("[data-ch]", T.ar).innerHTML = `<span class="chip">Benda berbentuk ${s.label.toLowerCase()}:</span>` + s.objects.map((o) => `<span class="chip">${o[1]} ${o[0]}</span>`).join(""); sfx("ok");
+      }); };
+      bind(T.ctrl, S, draw); draw();
+    },
+  },
+
+  /* 7 — tambah: buah dari dua piring dipindah ke keranjang sambil dihitung terus;
+         kurang: monyet memakan buah, yang dimakan dicoret, sisanya dihitung */
+  visual: {
+    name: "Gabung & Makan Buah", icon: "🧺",
+    build(T) {
+      const S = visState(); let counted = 0, eaten = 0, left = 0;
+      const LB = { "+": ["Piring kiri", "Piring kanan"], "-": ["Buah di piring", "Dimakan monyet"] };
+      T.ctrl.innerHTML = seg("op", [["+", "➕ Gabung (tambah)"], ["-", "➖ Dimakan (kurang)"]], S.op) + seg("max", MAXES, S.max) + seg("e", FRUITS.map((f) => [f[0], f[0]]), "🍎") +
+        ctl("a", "", 1, 20, S.a) + ctl("b", "", 1, 20, S.b) + '<button class="btn" data-go></button>';
+      const lbl = () => FRUITS.find((f) => f[0] === S.e)[1], add = () => S.op === "+";
+      const fr = (n) => range(1, n).map(() => `<span class="tok frt">${S.e}</span>`).join(""), many = (n) => (n > 10 ? "many" : "");
+      const draw = (k) => {
+        T.stop(); counted = eaten = left = 0;
+        if (k) visChange(S, k);
+        visLims(T.ctrl, S, LB);
+        $("[data-go]", T.ctrl).textContent = add() ? "▶ Gabungkan & hitung" : "▶ Peragakan: monyet makan";
+        if (add()) {
+          T.ar.innerHTML = `<div class="row" style="gap:40px;align-items:flex-start"><div class="plate ${many(S.a)}"><div class="pl-items" data-pa>${fr(S.a)}</div><small>${S.a} ${lbl()}</small></div><b class="eq md">+</b><div class="plate ${many(S.b)}"><div class="pl-items" data-pb>${fr(S.b)}</div><small>${S.b} ${lbl()}</small></div></div><div class="bowl"><span class="zl">🧺 Keranjang</span><div class="bowl-items" data-bowl></div></div>`;
+          $$(".frt", T.ar).forEach((f) => (f.onclick = () => { if (!f.closest("[data-bowl]")) T.play((w) => move(f, w)); }));
+          T.eq(`${S.a} + ${S.b} = <span class="q">?</span>`);
+          T.say(`Klik buahnya satu per satu untuk memindahkan ke keranjang sambil menghitung, atau tekan <b>▶ Gabungkan & hitung</b>.`, true);
+        } else {
+          T.ar.innerHTML = `<div class="row" style="gap:36px;align-items:center"><div class="plate big ${many(S.a)}"><div class="pl-items" data-pa>${fr(S.a)}</div><small>${S.a} ${lbl()}</small></div><div class="monkey"><span class="mk-face" data-face>🐒</span><small data-lm>Monyet lapar…</small><div class="belly" data-belly></div></div></div>`;
+          $$(".frt", T.ar).forEach((f) => (f.onclick = () => {
+            if (!f.closest("[data-pa]") || f.classList.contains("crossed")) return;
+            if (eaten >= S.b) return T.say(`🐒 Monyet sudah kenyang, ia hanya makan <b>${S.b}</b> ${lbl()}. Tekan ↺ Ulang untuk mulai lagi.`);
+            T.play(async (w) => { await eat(f, w); if (eaten === S.b) await countLeft(w); });
+          }));
+          T.eq(`${S.a} − ${S.b} = <span class="q">?</span>`);
+          T.say(`Ada <b>${S.a}</b> ${lbl()} di piring. Klik <b>${S.b}</b> buah untuk diberikan ke monyet 🐒, atau tekan <b>▶ Peragakan</b>.`, true);
+        }
+      };
+      async function move(f, w) {
+        counted++; const n = counted; f.insertAdjacentHTML("beforeend", `<span class="badge">${n}</span>`); sfx("note", n);
+        T.say(`<b>${n}</b>`); await flyTo(f, $("[data-bowl]", T.ar), w);
+        if (n === S.a + S.b) { T.eq(`${S.a} + ${S.b} = <span class="r">${n}</span>`); T.say(`Semua buah sudah di keranjang. Hitungan terakhir <b>${n}</b>, jadi <b>${S.a} + ${S.b} = ${n}</b> ${lbl()} 🎉`); sfx("ok"); }
+      }
+      async function eat(f, w) {
+        const n = ++eaten, ph = document.createElement("span"), face = $("[data-face]", T.ar);
+        ph.className = "tok frt crossed"; ph.innerHTML = `<span class="em">${S.e}</span>`;
+        f.insertAdjacentHTML("beforeend", `<span class="badge rd">${n}</span>`);
+        const r = f.getBoundingClientRect(); f.replaceWith(ph);
+        sfx("chomp"); T.say(`🐒 Nyam! Dimakan <b>${n}</b>`);
+        await flyTo(f, $("[data-belly]", T.ar), w, 520, r);
+        face.classList.remove("chew"); void face.offsetWidth; face.classList.add("chew");
+        $("[data-lm]", T.ar).textContent = `Sudah makan ${n}`;
+        T.eq(`${S.a} − <span class="${n === S.b ? "" : "q"}">${n}</span>${n === S.b ? ` = <span class="q">?</span>` : " …"}`);
+        await w(250);
+      }
+      async function countLeft(w) {
+        const c = S.a - S.b; await w(500);
+        T.say(`Buah yang dimakan sudah dicoret ✕. Sekarang hitung yang <b>tersisa</b> di piring…`); await w(1800);
+        for (const f of $$("[data-pa] .frt:not(.crossed)", T.ar)) { left++; f.insertAdjacentHTML("beforeend", `<span class="badge">${left}</span>`); f.classList.add("done", "jump"); sfx("note", left); T.say(`Sisa: <b>${left}</b>`); await w(650); }
+        T.eq(`${S.a} − ${S.b} = <span class="r">${c}</span>`);
+        T.say(c ? `Tersisa <b>${c}</b> ${lbl()}. Jadi <b>${S.a} − ${S.b} = ${c}</b> 🎉` : `Habis! Tidak ada ${lbl()} yang tersisa. Jadi <b>${S.a} − ${S.b} = 0</b> 🎉`); sfx("ok");
+      }
+      $("[data-go]", T.ctrl).onclick = () => { draw(); T.play(async (w) => {
+        if (add()) {
+          T.say("Hitung buah di <b>piring kiri</b> dulu…", true); await w(1200);
+          for (const f of $$("[data-pa] .frt", T.ar)) { await move(f, w); await w(150); }
+          T.say(`Sudah ${S.a}. Lanjutkan ke <b>piring kanan</b>, <b>jangan mulai dari 1 lagi</b>! ${S.a + 1}, …`); await w(1800);
+          for (const f of $$("[data-pb] .frt", T.ar)) { await move(f, w); await w(150); }
+          return;
+        }
+        T.say(`Di piring ada berapa ${lbl()}? Kita hitung dulu…`, true); await w(1000);
+        const all = $$("[data-pa] .frt", T.ar);
+        for (const [i, f] of all.entries()) { f.insertAdjacentHTML("beforeend", `<span class="badge gy">${i + 1}</span>`); sfx("note", i + 1); await w(280); }
+        T.say(`Ada <b>${S.a}</b> ${lbl()}. Monyet lapar 🐒 datang dan makan <b>${S.b}</b>!`); await w(2000);
+        $$("[data-pa] .badge", T.ar).forEach((x) => x.remove());
+        for (const f of all.slice(S.a - S.b)) { await eat(f, w); await w(300); }
+        await countLeft(w);
+      }); };
+      bind(T.ctrl, S, draw); draw();
+    },
+  },
+
+  /* 8 — tiap kelompok hewan dihitung, angkanya ditulis berurutan dari kiri */
+  numberRow: {
+    name: "Barisan Hewan", icon: "🐦",
+    build(T) {
+      let objs, cs, done;
+      T.ctrl.innerHTML = '<button class="btn" data-go>▶ Hitung otomatis</button><button class="btn ghost" data-new>🎲 Hewan baru</button>';
+      T.ar.innerHTML = '<div class="row" data-groups style="align-items:stretch"></div><div class="trail" data-slots></div>';
+      const draw = () => {
+        T.stop(); done = [0, 0, 0];
+        $("[data-groups]", T.ar).innerHTML = objs.map((o, g) => `<div class="zone grp" data-g="${g}"><span class="zl">Kelompok ${g + 1}</span><div class="zi" style="max-width:200px">${range(1, cs[g]).map(() => `<span class="tok an">${o[0]}</span>`).join("")}</div></div>`).join("");
+        $("[data-slots]", T.ar).innerHTML = cs.map((_, i) => `<span class="slot" data-s="${i}">?</span>${i < 2 ? '<b class="gm-dash">-</b>' : ""}`).join("");
+        $$(".grp", T.ar).forEach((z) => $$(".an", z).forEach((a) => (a.onclick = () => { if (!a.querySelector(".badge")) count(+z.dataset.g, a); })));
+        T.eq(""); T.say("Klik setiap hewan untuk menghitungnya, mulai dari <b>kelompok paling kiri</b>. Atau tekan ▶ Hitung otomatis.", true);
+      };
+      const count = (g, a) => {
+        const n = ++done[g]; a.insertAdjacentHTML("beforeend", `<span class="badge">${n}</span>`); a.classList.add("done", "jump"); sfx("note", n); T.say(`${objs[g][1]}: <b>${n}</b>`);
+        if (n === cs[g]) { const sl = $(`[data-s="${g}"]`, T.ar); sl.textContent = cs[g]; sl.classList.add("f"); T.say(`Kelompok ${g + 1} ada <b>${cs[g]} ${objs[g][1]}</b>. Tulis <b>${cs[g]}</b> di kotak ke-${g + 1}.`);
+          if (done.every((d, i) => d === cs[i])) { T.eq(`<span class="r">${cs.join(" - ")}</span>`); T.say(`Baris bilangannya <b>${cs.join(" - ")}</b>, urut dari kiri ke kanan seperti kelompoknya 🎉`); sfx("ok"); } }
+      };
+      const reroll = () => { objs = shuffle(ANIMALS).slice(0, 3); cs = []; while (cs.length < 3) { const x = rnd(1, 7); if (!cs.includes(x)) cs.push(x); } draw(); };
+      $("[data-new]", T.ctrl).onclick = reroll;
+      $("[data-go]", T.ctrl).onclick = () => { draw(); T.play(async (w) => {
+        for (let g = 0; g < 3; g++) {
+          const z = $(`[data-g="${g}"]`, T.ar); z.classList.add("spot"); T.say(`Kelompok ${g + 1}: ${objs[g][0]} ${objs[g][1]}. Ayo hitung!`, true); await w(900);
+          for (const a of $$(".an", z)) { count(g, a); await w(420); }
+          await w(1300); z.classList.remove("spot");
+        }
+      }); };
+      reroll();
+    },
+  },
+
+  /* 9 — menara balok: setiap menara = salinan menara sebelumnya + (atau −) balok yang jumlahnya selalu sama */
+  pattern: {
+    name: "Menara Balok Pola", icon: "🧱",
+    build(T) {
+      const S = { dir: "up", step: 2, start: 2 }, N = 5, CAP = 20; let n = 1;
+      const R = (h, k) => rep(h, k).join("");
+      T.ctrl.innerHTML = seg("dir", [["up", "📈 Pola naik (+)"], ["down", "📉 Pola turun (−)"]], "up") + seg("step", [[1, "+1"], [2, "+2"], [3, "+3"], [4, "+4"], [5, "+5"]], 2) + ctl("start", "Menara pertama", 0, 12, 2) +
+        '<button class="btn" data-next>➕ Menara berikutnya</button><button class="btn" data-guess style="background:var(--org)">🔮 Ramal dulu</button><button class="btn ghost" data-all>▶ Bangun semua</button>';
+      T.ar.innerHTML = '<div class="towers" data-tw></div><div class="seq" data-strip></div>';
+      const tw = $("[data-tw]", T.ar), strip = $("[data-strip]", T.ar);
+      const up = () => S.dir === "up", sg = () => (up() ? "+" : "−"), seq = () => range(0, N - 1).map((i) => S.start + (up() ? S.step : -S.step) * i);
+      const lims = () => {
+        if (up()) setRange(T.ctrl, "start", 0, CAP - (N - 1) * S.step, S); else setRange(T.ctrl, "start", (N - 1) * S.step, CAP, S);
+        $$('[data-k="step"] button', T.ctrl).forEach((b) => (b.textContent = sg() + b.dataset.v));
+        $("[data-next]", T.ctrl).textContent = up() ? "➕ Menara berikutnya" : "➖ Menara berikutnya";
+      };
+      /* satu menara: balok lama (ungu), balok baru (kuning), balok yang diambil (garis putus-putus merah) */
+      const towerHTML = (i, v, hid) => {
+        const prev = i ? seq()[i - 1] : v;
+        let bk = "";
+        if (!i) bk = R('<i class="bk"></i>', v);
+        else if (up()) bk = R('<i class="bk"></i>', prev) + R('<i class="bk nb"></i>', S.step);
+        else bk = R('<i class="bk"></i>', v) + R('<i class="bk gb"></i>', S.step);
+        return `<div class="tw" data-t="${i}"><b class="tl">${hid ? "?" : v}</b>${bk}</div>`;
+      };
+      const stepTag = () => `<span class="tstep">${sg()}${S.step}</span>`;
+      const paintStrip = () => { const s = seq(); strip.innerHTML = s.map((v, i) => `${i ? `<span class="hopx">${i < n ? sg() + S.step : ""}</span>` : ""}<div class="sv"><div class="flip ${i < n ? "" : "hid"}" style="min-width:64px;padding:6px 10px"><b style="font-size:30px">${i < n ? v : "?"}</b></div></div>`).join(""); };
+      const paint = () => {
+        tw.innerHTML = range(0, n - 1).map((i) => (i ? stepTag() : "") + towerHTML(i, seq()[i])).join("");
+        $$(".tw", tw).forEach((t) => (t.onclick = () => T.play((w) => countTower(+t.dataset.t, w))));
+        paintStrip();
+        $("[data-next]", T.ctrl).disabled = $("[data-guess]", T.ctrl).disabled = n >= N;
+      };
+      const reset = (k) => {
+        T.stop(); if (k === "dir" || k === "step" || !k) lims(); n = 1; paint();
+        T.eq(`<span class="r">${S.start}</span>`);
+        T.say(`Ini <b>menara pertama</b>: ${S.start} balok. Menara berikutnya dibuat dengan cara <b>menyalin menara ini</b>, lalu ${up() ? `<b>menambah ${S.step} balok</b> baru 🟨` : `<b>mengambil ${S.step} balok</b> ✂️`}. Tekan ${up() ? "➕" : "➖"} Menara berikutnya.`, true);
+      };
+      async function countTower(i, w) {
+        const t = $(`[data-t="${i}"]`, tw); if (!t) return; const bks = $$(".bk:not(.gb)", t);
+        $$(".bk", tw).forEach((b) => b.classList.remove("lit"));
+        for (const [j, b] of bks.entries()) { b.classList.add("lit"); sfx("note", j + 1); T.say(`<b>${j + 1}</b>`, true); await w(170); }
+        T.say(`Menara ke-${i + 1} punya <b>${bks.length}</b> balok.`); await w(1200);
+        $$(".bk", tw).forEach((b) => b.classList.remove("lit"));
+      }
+      async function build(w) {
+        if (n >= N) return;
+        const s = seq(), i = n, prev = s[i - 1], v = s[i];
+        tw.insertAdjacentHTML("beforeend", stepTag() + `<div class="tw" data-t="${i}"><b class="tl">?</b>${R('<i class="bk"></i>', prev)}</div>`);
+        const t = tw.lastElementChild, lab = $(".tl", t);
+        t.animate([{ transform: "translateX(-70px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: "ease-out" });
+        sfx("pop"); T.say(`Salin menara sebelumnya: <b>${prev}</b> balok.`); T.eq(`${prev} ${sg()} <span class="q">?</span>`); await w(1500);
+        for (let j = 1; j <= S.step; j++) {
+          if (up()) { t.insertAdjacentHTML("beforeend", '<i class="bk nb drop"></i>'); sfx("note", prev + j); }
+          else { const all = $$(".bk:not(.gb)", t), top = all[all.length - 1]; burst(top, "#f43f5e"); top.className = "bk gb"; t.appendChild(top); sfx("pop"); }
+          T.say(`${up() ? "Tambah" : "Ambil"} <b>${j}</b> balok`, true); T.eq(`${prev} ${sg()} <span class="q">${j}</span>`); await w(650);
+        }
+        lab.textContent = v; n++; paintStrip();
+        $$(".tw", tw).forEach((x) => (x.onclick = () => T.play((ww) => countTower(+x.dataset.t, ww))));
+        T.eq(`${prev} ${sg()} ${S.step} = <span class="r">${v}</span>`);
+        T.say(n === 2 ? `Menara kedua punya <b>${v}</b> balok, karena ${prev} ${sg()} ${S.step} = ${v}.` : `Lihat! Lagi-lagi <b>${sg()}${S.step}</b>. Polanya: <b>${s.slice(0, n).join(", ")}</b>.`); sfx("ok");
+        $("[data-next]", T.ctrl).disabled = $("[data-guess]", T.ctrl).disabled = n >= N;
+        if (n === N) { await w(2200); T.say(`Pola selesai: <b>${s.join(", ")}</b>. Setiap menara selalu ${up() ? "bertambah" : "berkurang"} <b>${S.step}</b> balok. Itulah <b>pola bilangan</b> 🎉`); confetti(); }
+      }
+      $("[data-next]", T.ctrl).onclick = () => T.play(build);
+      $("[data-guess]", T.ctrl).onclick = () => T.play(async (w) => {
+        const s = seq(), prev = s[n - 1], v = s[n];
+        if (n < 2) { T.say(`Kita baru punya satu menara. Aturannya: setiap menara ${up() ? "bertambah" : "berkurang"} <b>${S.step}</b> balok. Jadi menara berikutnya: ${prev} ${sg()} ${S.step} = <b>${v}</b>. Ayo buktikan!`); }
+        else {
+          T.say(`Perhatikan polanya: <b>${s.slice(0, n).join(", ")}</b>. Selalu <b>${sg()}${S.step}</b>, kan?`); await w(2600);
+          T.eq(`${prev} ${sg()} ${S.step} = <span class="q">?</span>`); T.say(`Maka menara berikutnya: <b>${prev} ${sg()} ${S.step}</b> = …`); await w(2000);
+          T.eq(`${prev} ${sg()} ${S.step} = <span class="r">${v}</span>`); T.say(`Ramalannya <b>${v}</b>! Ayo kita bangun untuk membuktikan…`);
+        }
+        await w(2400); await build(w);
+      });
+      $("[data-all]", T.ctrl).onclick = () => { reset("go"); T.play(async (w) => { await w(1500); while (n < N) { await build(w); await w(1400); } }); };
+      bind(T.ctrl, S, reset); reset();
+    },
+  },
+
+  /* 10 — korek api disusun sampai sama tinggi; pensil dijajarkan dari garis awal */
+  measure: {
+    name: "Ukur dengan Korek", icon: "📏",
+    build(T) {
+      const S = { mode: "tinggi", obj: 0, u: 5 }; let m = 0, P;
+      T.ctrl.innerHTML = seg("mode", [["tinggi", "📏 Ukur tinggi"], ["panjang", "↔️ Bandingkan panjang"]], "tinggi") +
+        `<span class="grp-c" data-c1>${seg("obj", TALL.map((t, i) => [i, t[1]]), 0)}${ctl("u", "Tinggi benda", 2, 8, 5)}<button class="btn" data-add>➕ Pasang 1 korek</button><button class="btn ghost" data-auto>▶ Ukur otomatis</button></span>` +
+        '<span class="grp-c" data-c2><button class="btn" data-align>📏 Jajarkan dari garis awal</button><button class="btn ghost" data-shuf>🎲 Pensil lain</button></span>';
+      const drawT = () => {
+        const [id, l, col] = TALL[S.obj];
+        T.ar.innerHTML = `<div class="mv gm-mv tallbox">${iconSVG(id, col, `height:calc(var(--u) * ${S.u})`)}<div class="matches">${range(1, m).map((i) => `<button class="match ${i > S.u ? "over" : ""} ${i === m ? "in" : ""}"><em>${i}</em></button>`).join("")}</div><div class="topline" style="bottom:calc(var(--u) * ${S.u} + 10px)"><span>atas ${l}</span></div></div>`;
+        $$(".match", T.ar).forEach((b) => (b.onclick = () => { T.stop(); burst(b); sfx("boom"); m--; drawT(); T.say(`Korek diambil. Sekarang <b>${m}</b> korek.`); }));
+        T.eq(m ? `${m} korek api` : "");
+      };
+      async function addOne(w) {
+        const [, l] = TALL[S.obj]; if (m >= 10) return; m++; drawT(); sfx("note", m);
+        if (m < S.u) T.say(`Korek ke-<b>${m}</b>. Belum sampai garis atas ${l}, tambah lagi!`);
+        else if (m === S.u) { T.say(`Pas! ✨ Korek ke-<b>${m}</b> tepat sampai atas ${l}. Jadi tinggi ${l} = <b>${S.u} korek api</b>.`); T.eq(`Tinggi ${l} = <span class="r">${S.u} korek api</span>`); sfx("ok"); }
+        else T.say(`Wah, <b>kelebihan</b>! Korek ke-${m} melewati garis atas. Klik koreknya untuk mengambil.`);
+        await w(100);
+      }
+      const newPens = () => { const la = rnd(3, 9); let lb; do { lb = rnd(3, 9); } while (lb === la); const short = la < lb ? "A" : "B", d = Math.abs(la - lb); P = { la, lb, oa: short === "A" ? d + 1 : 0, ob: short === "B" ? d + 1 : 0, aligned: false }; };
+      const drawP = () => {
+        T.ar.innerHTML = `<div class="lenbox"><div class="startline"><span>garis awal</span></div>${[["A", P.la, "#0ea5e9", P.oa], ["B", P.lb, "#f43f5e", P.ob]].map(([n, h, c, o]) => `<div class="lv-row"><b>Pensil ${n}</b><div class="ruler lane"><div class="pen" data-o="${o}" style="margin-left:calc(var(--u) * ${P.aligned ? 0 : o})">${iconSVG("pensil", c, `width:calc(var(--u) * ${h})`)}</div></div></div>`).join("")}</div>`;
+        T.eq(""); T.say("Pensil mana yang lebih panjang? Hati-hati, ujung kirinya <b>belum sejajar</b>, jadi mata kita bisa tertipu 👀. Tekan <b>📏 Jajarkan dari garis awal</b>.", true);
+      };
+      const mode = () => {
+        T.stop(); $("[data-c1]", T.ctrl).style.display = S.mode === "tinggi" ? "contents" : "none"; $("[data-c2]", T.ctrl).style.display = S.mode === "tinggi" ? "none" : "contents";
+        if (S.mode === "tinggi") { m = 0; drawT(); T.say(`Berapa tinggi ${TALL[S.obj][1]} ini? Kita ukur dengan <b>korek api</b>. Tekan <b>➕ Pasang 1 korek</b> sampai menyentuh garis atas.`, true); }
+        else { newPens(); drawP(); }
+      };
+      $("[data-add]", T.ctrl).onclick = () => T.play(addOne);
+      $("[data-auto]", T.ctrl).onclick = () => { m = 0; drawT(); T.play(async (w) => { T.say("Kita susun korek dari bawah, satu per satu, tanpa celah…", true); await w(900); while (m < S.u) { await addOne(w); await w(550); } }); };
+      $("[data-shuf]", T.ctrl).onclick = () => { T.stop(); newPens(); drawP(); };
+      $("[data-align]", T.ctrl).onclick = () => T.play(async (w) => {
+        P.aligned = true; $$(".pen", T.ar).forEach((p) => (p.style.marginLeft = "0px")); sfx("pop"); T.say("Geser ujung kiri kedua pensil ke <b>garis awal</b>…", true); await w(1000);
+        const L = P.la > P.lb ? "A" : "B", d = Math.abs(P.la - P.lb);
+        T.say(`Sekarang kelihatan jelas! <b>Pensil ${L}</b> lebih panjang <b>${d} kotak</b>. Untuk membandingkan panjang, ujungnya harus <b>sejajar</b> dulu.`);
+        T.eq(`Pensil <span class="r">${L}</span> lebih panjang`); sfx("ok");
+      });
+      bind(T.ctrl, S, (k) => { if (k === "mode") mode(); else { m = 0; T.stop(); drawT(); T.say(`Berapa tinggi ${TALL[S.obj][1]} ini? Tekan <b>➕ Pasang 1 korek</b>.`, true); } });
+      mode();
+    },
+  },
+
+  /* 11 — 10 kotak satuan bergabung jadi 1 batang puluhan (dan sebaliknya) */
+  placeValue: {
+    name: "Pabrik Puluhan", icon: "🏭",
+    build(T) {
+      const S = { t: 1, o: 7 };
+      T.ctrl.innerHTML = '<button class="btn" data-o1 style="background:var(--org)">+1 kotak satuan</button><button class="btn ghost" data-om>−1 kotak</button><button class="btn" data-t1 style="background:#1d4ed8">+1 batang puluhan</button><button class="btn ghost" data-tm>−1 batang</button><button class="btn ghost" data-o5>+5 kotak sekaligus</button><button class="btn" data-merge style="display:none;background:var(--grn)">🔗 Gabung 10 satuan</button>';
+      T.ar.innerHTML = '<div class="pvmat"><div class="pvcol"><h5 class="tc">PULUHAN</h5><div class="pvbody" data-t></div><div class="pvd tc" data-td></div></div><div class="pvcol"><h5 class="oc">SATUAN</h5><div class="pvbody units5" data-o></div><div class="pvd oc" data-od></div></div></div>';
+      const val = () => S.t * 10 + S.o;
+      const draw = (newRod) => {
+        $("[data-t]", T.ar).innerHTML = range(1, S.t).map((i) => `<button class="blk rodb ${newRod && i === S.t ? "in" : ""}" title="Klik untuk membuka jadi 10 satuan">${rod()}</button>`).join("");
+        $("[data-o]", T.ar).innerHTML = range(1, S.o).map(() => '<span class="unit"></span>').join("");
+        $("[data-td]", T.ar).textContent = S.t; $("[data-od]", T.ar).textContent = S.o;
+        $("[data-merge]", T.ctrl).style.display = S.o >= 10 ? "" : "none";
+        T.eq(`<span class="tc">${S.t} puluhan</span> + <span class="oc">${S.o} satuan</span> = <span class="r">${val()}</span>`);
+        $$(".rodb", T.ar).forEach((b) => (b.onclick = () => T.play((w) => breakRod(b, w))));
+      };
+      async function regroup(w) {
+        const U = $$("[data-o] .unit", T.ar).slice(0, 10); U.forEach((u) => u.classList.add("glow"));
+        T.say("Wah, sudah ada <b>10 kotak satuan</b>! 10 satuan bisa <b>digabung</b> jadi <b>1 batang puluhan</b>…"); await w(1500);
+        U.forEach((u, i) => u.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${-140 - i * 4}px,-20px) scale(.4)`, opacity: 0 }], { duration: 600, delay: i * 40, fill: "forwards" })); sfx("chomp"); await w(1000);
+        S.o -= 10; S.t++; draw(true); const nr = $$(".rodb", T.ar).pop(); if (nr) burst(nr, "#60a5fa"); sfx("ok");
+        T.say(`Jadi! 🎉 <b>10 satuan = 1 puluhan</b>. Sekarang <b>${S.t} puluhan ${S.o} satuan</b> = <b>${val()}</b>.`);
+      }
+      async function breakRod(b, w) {
+        burst(b, "#60a5fa"); sfx("boom"); S.t--; S.o += 10; draw();
+        T.say(`Krak! 1 batang puluhan dibuka jadi <b>10 kotak satuan</b>. Sekarang ${S.t} puluhan ${S.o} satuan, nilainya <b>tetap ${val()}</b>. Bentuknya saja yang berubah.`); await w(100);
+      }
+      async function addUnits(k, w) {
+        for (let j = 0; j < k; j++) { if (val() >= 99) { T.say("Sudah <b>99</b>, bilangan dua angka yang paling besar!"); return; } S.o++; draw(); sfx("note", S.o); T.say(`Tambah 1 kotak → <b>${S.o} satuan</b>.`, true); await w(260); if (S.o >= 10) { await regroup(w); await w(400); } }
+        T.say(`<b>${S.t} puluhan</b> dan <b>${S.o} satuan</b>: dibaca sebagai bilangan <b>${val()}</b>.`, true);
+      }
+      $("[data-o1]", T.ctrl).onclick = () => T.play((w) => addUnits(1, w));
+      $("[data-o5]", T.ctrl).onclick = () => T.play((w) => addUnits(5, w));
+      $("[data-merge]", T.ctrl).onclick = () => T.play(regroup);
+      $("[data-t1]", T.ctrl).onclick = () => { if (S.t >= 9) return T.say("Sudah 9 batang, ruang puluhan penuh!"); T.stop(); S.t++; draw(true); sfx("pop"); T.say(`1 batang = 10 kotak. Tambah 1 puluhan berarti bilangannya <b>bertambah 10</b> → <b>${val()}</b>.`); };
+      $("[data-tm]", T.ctrl).onclick = () => { if (!S.t) return; T.stop(); S.t--; draw(); sfx("pop"); T.say(`Ambil 1 batang = kurang 10 → <b>${val()}</b>.`); };
+      $("[data-om]", T.ctrl).onclick = () => T.play(async (w) => { if (!val()) return; if (!S.o) { T.say("Satuannya kosong! Kita buka 1 batang puluhan dulu…"); await w(1200); await breakRod($$(".rodb", T.ar).pop(), w); await w(1400); } S.o--; draw(); sfx("pop"); T.say(`Ambil 1 kotak → <b>${S.t} puluhan ${S.o} satuan</b> = <b>${val()}</b>.`); });
+      draw(); T.say("Ini <b>17</b>: 1 batang puluhan dan 7 kotak satuan. Tambahkan kotak satuan sampai jadi 10 dan lihat yang terjadi! Klik sebuah batang untuk membukanya.", true);
+    },
+  },
+
+  /* 12 — mesin memisahkan puluhan dan satuan lalu membaca namanya */
+  numberName: {
+    name: "Mesin Baca Angka", icon: "🤖",
+    build(T) {
+      const S = { n: 47 };
+      T.ctrl.innerHTML = ctl("n", "Angka", 1, 99, 47) + `<div class="seg" data-quick>${[7, 10, 11, 15, 20, 47, 80, 99].map((v) => `<button data-q="${v}">${v}</button>`).join("")}</div><button class="btn" data-go>▶ Baca pelan-pelan</button><button class="btn ghost" data-say>🔊 Dengarkan</button>`;
+      T.ar.innerHTML = '<div class="big-n" data-num></div><div class="machine"><div class="mslot"><h5 class="tc">PULUHAN</h5><div class="mdig tc" data-dt></div><div class="mword" data-wt></div></div><div class="mplus">+</div><div class="mslot"><h5 class="oc">SATUAN</h5><div class="mdig oc" data-do></div><div class="mword" data-wo></div></div></div><div class="karaoke" data-k></div>';
+      const info = (n) => {
+        const t = Math.floor(n / 10), o = n % 10;
+        if (n < 10) return { t, o, tw: "—", ow: UNIT_W[o], order: ["o"], rule: "Angka satu digit langsung dibaca namanya." };
+        if (n === 10) return { t, o, tw: "sepuluh", ow: "(0 tidak dibaca)", order: ["t"], rule: "10 punya nama khusus: <b>sepuluh</b>." };
+        if (n === 11) return { t, o, tw: "sebelas", ow: "(sudah termasuk)", order: ["t"], rule: "11 punya nama khusus: <b>sebelas</b>." };
+        if (n < 20) return { t, o, tw: "belas", ow: UNIT_W[o], order: ["o", "t"], rule: "12 sampai 19 itu <b>belasan</b>: sebut satuannya <b>dulu</b>, lalu kata <b>belas</b>." };
+        return { t, o, tw: `${UNIT_W[t]} puluh`, ow: o ? UNIT_W[o] : "(0 tidak dibaca)", order: o ? ["t", "o"] : ["t"], rule: "Sebut <b>puluhannya dulu</b>, lalu <b>satuannya</b>." };
+      };
+      const draw = (full = true) => {
+        T.stop(); const I = info(S.n);
+        $("[data-num]", T.ar).innerHTML = `${I.t ? `<span class="tc">${I.t}</span>` : ""}<span class="oc">${I.o}</span>`;
+        $("[data-dt]", T.ar).textContent = I.t || "–"; $("[data-do]", T.ar).textContent = I.o;
+        $("[data-wt]", T.ar).innerHTML = full ? I.tw : ""; $("[data-wo]", T.ar).innerHTML = full ? I.ow : "";
+        $("[data-k]", T.ar).innerHTML = full ? numName(S.n).split(" ").map((x) => `<span>${x}</span>`).join(" ") : "";
+        T.eq(full ? `${S.n} = "<span class="r">${numName(S.n)}</span>"` : "");
+        if (full) T.say(`${I.rule} Jadi <b>${S.n}</b> dibaca <b>"${numName(S.n)}"</b>. Tekan ▶ Baca pelan-pelan untuk melihat caranya.`, true);
+      };
+      $("[data-go]", T.ctrl).onclick = () => { draw(false); T.play(async (w) => {
+        const I = info(S.n), slots = { t: [$("[data-wt]", T.ar), I.tw, "puluhan"], o: [$("[data-wo]", T.ar), I.ow, "satuan"] };
+        $$(".mdig", T.ar).forEach((d) => d.classList.add("drop")); T.say(`Mesin memisahkan <b>${S.n}</b> menjadi angka puluhan <b>${I.t}</b> dan angka satuan <b>${I.o}</b>.`); await w(2200);
+        T.say(I.rule); await w(2400);
+        for (const k of I.order) { const [el, word, nm] = slots[k]; el.closest(".mslot").classList.add("spot"); el.innerHTML = ""; for (const ch of word) { el.textContent += ch; await w(45); } sfx("note", 3); T.say(`Bagian ${nm}: <b>${word}</b>`); await w(1500); el.closest(".mslot").classList.remove("spot"); }
+        for (const k of ["t", "o"]) if (!I.order.includes(k)) slots[k][0].innerHTML = slots[k][1];
+        const words = numName(S.n).split(" "); $("[data-k]", T.ar).innerHTML = words.map((x) => `<span>${x}</span>`).join(" ");
+        if (VOICE) speak(numName(S.n));
+        for (const s of $$("[data-k] span", T.ar)) { s.classList.add("on"); sfx("note", 5); await w(500); }
+        T.eq(`${S.n} = "<span class="r">${numName(S.n)}</span>"`); T.say(`Digabung: <b>${S.n}</b> dibaca <b>"${numName(S.n)}"</b> 🎉`, true); sfx("ok");
+      }); };
+      $("[data-say]", T.ctrl).onclick = () => speak(numName(S.n));
+      $$("[data-q]", T.ctrl).forEach((b) => (b.onclick = () => { S.n = +b.dataset.q; syncCtl(T.ctrl, S); sfx("pop"); draw(); }));
+      bind(T.ctrl, S, () => draw()); draw();
+    },
+  },
+
+  /* 13 — balok puluhan dipasangkan dulu, baru satuan; buaya menghadap yang lebih besar */
+  comparisonTens: {
+    name: "Lomba Balok", icon: "🏁",
+    build(T) {
+      const S = { a: 47, b: 43 };
+      T.ctrl.innerHTML = ctl("a", "Bilangan atas", 10, 99, 47) + ctl("b", "Bilangan bawah", 10, 99, 43) + '<button class="btn" data-go>▶ Bandingkan langkah demi langkah</button><button class="btn ghost" data-rand>🎲 Acak</button>';
+      T.ar.innerHTML = '<div class="race"><div class="lane2" data-l="a"></div><div class="lane2" data-l="b"></div></div><div class="jawrow" data-jaw></div>';
+      const sym = () => (S.a > S.b ? ">" : S.a < S.b ? "<" : "="), tt = (n) => Math.floor(n / 10), oo = (n) => n % 10;
+      const draw = () => {
+        T.stop();
+        ["a", "b"].forEach((s) => { const n = S[s]; $(`[data-l="${s}"]`, T.ar).innerHTML = `<div class="big-n lane-n"><span class="tc">${tt(n)}</span><span class="oc">${oo(n)}</span></div><div class="rods">${range(1, tt(n)).map(() => `<span class="rodw">${rod()}</span>`).join("")}</div><div class="units u-row">${range(1, oo(n)).map(() => '<span class="unitw"><span class="unit"></span></span>').join("")}</div>`; });
+        $("[data-jaw]", T.ar).innerHTML = ""; T.eq(`${S.a} <span class="q">?</span> ${S.b}`);
+        T.say("Mana yang lebih besar? Tekan <b>▶ Bandingkan langkah demi langkah</b>.", true);
+      };
+      async function pairUp(sel, w) {
+        const A = $$(`[data-l="a"] ${sel}`, T.ar), B = $$(`[data-l="b"] ${sel}`, T.ar), m = Math.min(A.length, B.length);
+        for (let i = 0; i < m; i++) { [A[i], B[i]].forEach((x) => { x.classList.add("paired"); x.insertAdjacentHTML("beforeend", `<span class="badge">${i + 1}</span>`); }); sfx("note", i); await w(300); }
+        (A.length > B.length ? A.slice(m) : B.slice(m)).forEach((x) => x.classList.add("lonely")); await w(500);
+      }
+      const finish = () => { $("[data-jaw]", T.ar).innerHTML = `<span>${S.a}</span>${jawSVG(sym())}<span>${S.b}</span>`; $(".jaw", T.ar).classList.add("chomp"); sfx("chomp"); T.eq(`${S.a} <span class="r">${symH(sym())}</span> ${S.b}`); };
+      $("[data-go]", T.ctrl).onclick = () => { draw(); T.play(async (w) => {
+        const ta = tt(S.a), tb = tt(S.b), oa = oo(S.a), ob = oo(S.b);
+        $$(".lane-n .tc", T.ar).forEach((x) => x.classList.add("hi")); T.say(`Langkah 1: bandingkan <b>puluhan</b> dulu. Atas punya <b>${ta}</b> batang, bawah punya <b>${tb}</b> batang. Kita pasangkan…`); await w(1800);
+        await pairUp(".rodw", w);
+        if (ta !== tb) { T.say(`Batang ${ta > tb ? "atas" : "bawah"} bersisa, jadi puluhannya lebih besar (${Math.max(ta, tb)} &gt; ${Math.min(ta, tb)}). Langsung ketahuan: <b>${S.a} ${symH(sym())} ${S.b}</b>. Satuannya tidak perlu dilihat!`); return finish(); }
+        T.say(`Puluhannya sama-sama <b>${ta}</b>. Seri! Langkah 2: bandingkan <b>satuan</b>.`); await w(2000);
+        $$(".lane-n .oc", T.ar).forEach((x) => x.classList.add("hi")); await pairUp(".unitw", w);
+        T.say(oa === ob ? `Satuannya juga sama, <b>${oa}</b>. Jadi kedua bilangan <b>sama besar: ${S.a} = ${S.b}</b>.` : `Satuan ${oa > ob ? "atas" : "bawah"} bersisa (${Math.max(oa, ob)} &gt; ${Math.min(oa, ob)}). Jadi <b>${S.a} ${symH(sym())} ${S.b}</b>.`);
+        finish();
+      }); };
+      $("[data-rand]", T.ctrl).onclick = () => { const t = rnd(1, 9); S.a = t * 10 + rnd(0, 9); S.b = (Math.random() < .5 ? t : rnd(1, 9)) * 10 + rnd(0, 9); syncCtl(T.ctrl, S); draw(); };
+      bind(T.ctrl, S, draw); draw();
+    },
+  },
+};
+/* Pola Bilangan — mainan tambahan: menyelidiki pola (loncatan) di antara dua angka, lalu memakainya untuk melanjutkan pola */
+const DUO_TOY = {
+  name: "Detektif Dua Angka", icon: "🔍",
+  build(T) {
+    const S = { a: 3, b: 7 }, R = (h, k) => rep(h, k).join(""); let st = 0;
+    T.ctrl.innerHTML = ctl("a", "Angka pertama", 0, 20, 3) + ctl("b", "Angka kedua", 0, 20, 7) +
+      '<button class="btn ghost" data-prev>⏮ Langkah sebelumnya</button><button class="btn" data-step>⏭ Langkah berikutnya</button><button class="btn ghost" data-all>▶ Jelaskan semua</button><button class="btn ghost" data-rnd>🎲 Dua angka acak</button>';
+    T.ar.innerHTML = '<div class="duo"><div data-ta></div><div class="duo-arc" data-arc></div><div data-tb></div></div><div class="chips" data-chips></div><div class="seq" data-strip></div>';
+    const $a = (s) => $(s, T.ar);
+    const d = () => S.b - S.a, ad = () => Math.abs(d()), sg = () => (d() >= 0 ? "+" : "−");
+    const dirTxt = () => (d() > 0 ? "naik ⬆" : d() < 0 ? "turun ⬇" : "tetap ⏸");
+    /* berapa angka lanjutan yang masih muat (0..40) */
+    const ext = () => { const out = []; let v = S.b; for (let i = 0; i < 3; i++) { v += d(); if (v < 0 || v > 40) break; out.push(v); } return out; };
+    const last = () => 4 + ext().length;
+    const tower = (n, lab) => `<div class="tw" style="cursor:default"><b class="tl">${lab}</b>${R('<i class="bk"></i>', n)}</div>`;
+    const blocks = (side) => $$(`[data-t${side}] .bk`, T.ar);
+    const stepTag = (i, k) => `<span class="hopx">${k >= 4 && i <= 1 + Math.max(0, k - 4) ? sg() + ad() : ""}</span>`;
+    const strip = (k) => {
+      const vals = [S.a, S.b, ...ext()];
+      $a("[data-strip]").innerHTML = vals.map((v, i) => { const show = i < 2 || i - 1 <= k - 4; return `${i ? stepTag(i, k) : ""}<div class="sv"><div class="flip ${show ? "" : "hid"} ${i < 2 ? "c-y" : ""}" style="min-width:64px;padding:6px 10px"><b style="font-size:30px">${show ? v : "?"}</b></div></div>`; }).join("");
+    };
+    const markExtra = (j) => {
+      const up = d() > 0, list = blocks(up ? "b" : "a"), bk = list[(up ? S.a : S.b) + j - 1];
+      if (bk) { bk.classList.add(up ? "nb" : "gb", "num"); bk.dataset.n = j; }
+    };
+    const chip = (v, j) => `${j ? `<span class="chip-a">${sg()}1</span>` : ""}<span class="chip ${j ? "" : "st"}">${v}</span>`;
+    /* gambar keadaan lengkap untuk langkah k (tanpa animasi) */
+    const render = (k) => {
+      $a("[data-ta]").outerHTML = `<div data-ta>${tower(S.a, S.a)}</div>`; $a("[data-tb]").outerHTML = `<div data-tb>${tower(S.b, S.b)}</div>`;
+      $a("[data-arc]").innerHTML = k >= 4 ? `<b>${sg()}${ad()}</b><small>aturannya</small>` : k >= 1 ? `<b>${dirTxt()}</b><small>${S.a} ➜ ${S.b}</small>` : "<b>?</b><small>apa polanya?</small>";
+      if (k >= 2) { const m = Math.min(S.a, S.b); blocks("a").slice(0, m).forEach((b) => b.classList.add("pr")); blocks("b").slice(0, m).forEach((b) => b.classList.add("pr")); }
+      if (k >= 3) { for (let j = 1; j <= ad(); j++) markExtra(j); $a("[data-chips]").innerHTML = range(0, ad()).map((j) => chip(S.a + (d() >= 0 ? j : -j), j)).join(""); }
+      else $a("[data-chips]").innerHTML = "";
+      strip(k);
+      const e = ext(), n = k - 4;
+      T.eq(k < 4 ? `${S.a} <span class="q">?</span> = ${S.b}` : n <= 0 ? `${S.a} ${sg()} ${ad()} = <span class="r">${S.b}</span>` : `${n === 1 ? S.b : e[n - 2]} ${sg()} ${ad()} = <span class="r">${e[n - 1]}</span>`);
+      $("[data-step]", T.ctrl).disabled = k >= last(); $("[data-prev]", T.ctrl).disabled = k <= 0;
+    };
+    const SAY = (k) => {
+      const e = ext(), n = k - 4, A = S.a, B = S.b, D = ad();
+      if (k === 0) return `Ada dua angka: <b>${A}</b> lalu <b>${B}</b>. Apa pola di antara keduanya? Ayo kita selidiki 🔍`;
+      if (k === 1) return d() > 0 ? `${B} lebih besar dari ${A}, jadi polanya <b>naik</b>: kita <b>menambah</b>.` : d() < 0 ? `${B} lebih kecil dari ${A}, jadi polanya <b>turun</b>: kita <b>mengurangi</b>.` : `Kedua angka <b>sama</b>, jadi polanya <b>tetap</b>.`;
+      if (k === 2) return `Pasangkan balok kedua menara dari bawah. Ada <b>${Math.min(A, B)}</b> balok yang sama tingginya.`;
+      if (k === 3) return d() > 0 ? `Menara ${B} punya balok <b>lebih</b> (kuning). Hitung: ada <b>${D}</b>. Sama seperti hitung lanjut dari ${A} sampai ${B}.` : d() < 0 ? `Dari ${A} ke ${B} ada balok yang <b>diambil</b> (garis merah). Hitung: ada <b>${D}</b>. Sama seperti hitung mundur dari ${A} sampai ${B}.` : `Tidak ada balok yang lebih atau kurang: selisihnya <b>0</b>.`;
+      if (k === 4) return `Jadi aturan polanya <b>${sg()}${D}</b>, karena <b>${A} ${sg()} ${D} = ${B}</b>.`;
+      if (n < e.length) return `Pakai aturan yang sama: <b>${n === 1 ? B : e[n - 2]} ${sg()} ${D} = ${e[n - 1]}</b>.`;
+      return `Polanya: <b>${[A, B, ...e].join(", ")}</b>, selalu <b>${sg()}${D}</b> 🎉`;
+    };
+    /* animasi dari langkah k-1 ke langkah k */
+    async function enter(k, w) {
+      render(k - 1);
+      if (k === 1) { $a("[data-arc]").innerHTML = `<b>${dirTxt()}</b><small>${S.a} ➜ ${S.b}</small>`; $a("[data-arc]").animate([{ transform: "scale(.6)" }, { transform: "none" }], { duration: 300 }); sfx("pop"); T.say(SAY(1)); }
+      else if (k === 2) {
+        T.say(SAY(2)); const A = blocks("a"), B = blocks("b"), m = Math.min(S.a, S.b);
+        for (let i = 0; i < m; i++) { A[i].classList.add("pr"); B[i].classList.add("pr"); if (i % 2 === 0) sfx("note", i + 1); await w(m > 10 ? 70 : 140); }
+      } else if (k === 3) {
+        T.say(SAY(3)); const c = $a("[data-chips]"); c.innerHTML = chip(S.a, 0); await w(1200);
+        for (let j = 1; j <= ad(); j++) { markExtra(j); c.insertAdjacentHTML("beforeend", chip(S.a + (d() >= 0 ? j : -j), j)); sfx(d() > 0 ? "note" : "pop", j); await w(600); }
+      } else { render(k); $$(".flip:not(.hid)", $a("[data-strip]")).pop()?.animate([{ transform: "rotateY(90deg)" }, { transform: "none" }], { duration: 350 }); sfx(k === last() ? "win" : "ok"); T.say(SAY(k)); if (k === last()) confetti(); return; }
+      render(k);
+    }
+    const reset = () => { T.stop(); st = 0; render(0); T.say(SAY(0) + " Tekan <b>⏭ Langkah berikutnya</b>.", true); };
+    $("[data-step]", T.ctrl).onclick = () => { if (st >= last()) return; st++; const k = st; T.play((w) => enter(k, w)); };
+    $("[data-prev]", T.ctrl).onclick = () => { T.stop(); if (st <= 0) return; st--; sfx("pop"); render(st); T.say(st ? SAY(st) : SAY(0) + " Tekan <b>⏭ Langkah berikutnya</b>.", true); };
+    $("[data-all]", T.ctrl).onclick = () => { reset(); T.play(async (w) => { T.say(SAY(0)); await w(2200); while (st < last()) { st++; await enter(st, w); await w(st >= 4 ? 2000 : 2600); } }); };
+    $("[data-rnd]", T.ctrl).onclick = () => {
+      const D = rnd(1, 5), up = Math.random() < .6; S.a = up ? rnd(0, 20 - D) : rnd(D, 20); S.b = up ? S.a + D : S.a - D;
+      syncCtl(T.ctrl, S); sfx("pop"); reset();
+    };
+    bind(T.ctrl, S, reset); reset();
+  },
+};
+/* Penjumlahan & Pengurangan — level lanjut: bersusun dengan meminjam / menyimpan (sampai ratusan) */
+const PLACE = ["satuan", "puluhan", "ratusan"], PLACE_C = ["S", "P", "R"], KIND = ["u", "r", "f"];
+const digs = (v, n) => range(0, n - 1).map((i) => Math.floor(v / 10 ** i) % 10);
+const COL_TOY = {
+  name: "Level Lanjut: Pinjam & Simpan", icon: "🧮",
+  build(T) {
+    const S = { op: "-", a: 123, b: 84 }; let st = 0, plan = [];
+    T.ctrl.innerHTML = seg("op", [["-", "➖ Pengurangan (meminjam)"], ["+", "➕ Penjumlahan (menyimpan)"]], "-") +
+      '<label class="numin">Angka atas <input type="number" min="0" max="999" data-n="a" value="123"></label><label class="numin">Angka bawah <input type="number" min="0" max="999" data-n="b" value="84"></label><button class="btn ghost" data-rnd>🎲 Soal acak</button>' +
+      '<button class="btn ghost" data-prev>⏮ Langkah sebelumnya</button><button class="btn" data-step>⏭ Langkah berikutnya</button><button class="btn ghost" data-all>▶ Jelaskan semua</button>';
+    T.ar.innerHTML = '<div class="colwrap"><div class="board" data-board></div><div class="pbox-row" data-boxes></div></div>';
+    const add = () => S.op === "+", sg = () => (add() ? "+" : "−");
+
+    /* ---- rencana langkah: setiap langkah = keadaan lengkap (untuk maju/mundur) ---- */
+    function mk() {
+      const A = S.a, B = S.b, R = add() ? A + B : A - B, lenA = String(A).length, lenB = String(B).length;
+      const n = Math.max(lenA, lenB, String(R).length), a = digs(A, n), b = digs(B, n);
+      const top = a.map((d) => [d]), res = Array(n).fill(null), carry = Array(n + 1).fill(0);
+      const blk = a.map((d, i) => ({ m: d, add: add() ? b[i] : 0, gone: 0, c: 0 })), steps = [];
+      const snap = (o) => steps.push({ n, top: top.map((x) => x.slice()), res: res.slice(), carry: carry.slice(), blk: blk.map((x) => ({ ...x })), hl: -1, ...o });
+      snap({ say: `Tulis bersusun: <b>${A}</b> di atas, <b>${B}</b> di bawah. Satuan lurus dengan satuan, puluhan lurus dengan puluhan. Kita mulai dari <b>kolom satuan</b> (paling kanan).`, eq: `${A} ${sg()} ${B} = <span class="q">?</span>` });
+      if (!add()) {
+        const cur = a.slice();
+        for (let i = 0; i < n; i++) {
+          const nm = PLACE[i];
+          if (cur[i] < b[i]) {
+            snap({ hl: i, say: `Kolom <b>${nm}</b>: ${cur[i]} − ${b[i]}. Wah, <b>${cur[i]} lebih kecil dari ${b[i]}</b>, tidak cukup! Kita <b>pinjam</b> dari kolom ${PLACE[i + 1]}.`, eq: `${cur[i]} − ${b[i]} = <span class="q">?</span>` });
+            let j = i + 1; while (cur[j] === 0) j++;
+            for (let k = j; k > i; k--) {
+              const o1 = cur[k], o2 = cur[k - 1];
+              cur[k]--; cur[k - 1] += 10; top[k].push(cur[k]); top[k - 1].push(cur[k - 1]); blk[k].m = cur[k]; blk[k - 1].m = cur[k - 1];
+              snap({ hl: i, anim: "borrow", from: k, say: `Pinjam 1 ${PLACE[k]} = <b>10 ${PLACE[k - 1]}</b>. Kolom ${PLACE[k]}: ${o1} → <b>${cur[k]}</b>. Kolom ${PLACE[k - 1]}: ${o2} + 10 = <b>${cur[k - 1]}</b>.${k - 1 > i ? ` Sekarang kolom ${PLACE[k - 1]} bisa meminjamkan.` : ""}`, eq: `${o2} + 10 = <span class="r">${cur[k - 1]}</span>` });
+            }
+          }
+          res[i] = cur[i] - b[i]; blk[i].gone = b[i];
+          const lead = i > 0 && i === n - 1 && res[i] === 0;
+          snap({ hl: i, anim: "sub", col: i, say: `Kolom <b>${nm}</b>: ${i >= lenB ? "di bawah tidak ada angka, jadi " : ""}${cur[i]} − ${b[i]} = <b>${res[i]}</b>.${lead ? " Angka 0 paling depan tidak perlu ditulis." : ` Tulis <b>${res[i]}</b> di kolom ${nm}.`}`, eq: `${cur[i]} − ${b[i]} = <span class="r">${res[i]}</span>` });
+        }
+      } else {
+        let cin = 0;
+        for (let i = 0; i < n; i++) {
+          const nm = PLACE[i], sum = a[i] + b[i] + cin, parts = [];
+          if (i < lenA) parts.push(a[i]); if (i < lenB) parts.push(b[i]); if (cin) parts.push("1 (simpanan)");
+          const ex = parts.length ? parts.join(" + ") : "0", exq = ex.replace(" (simpanan)", "");
+          if (sum >= 10) {
+            snap({ hl: i, say: `Kolom <b>${nm}</b>: ${ex} = <b>${sum}</b>. Lebih dari 9, jadi tidak muat di satu kolom!`, eq: `${exq} = <span class="q">${sum}</span>` });
+            blk[i] = { m: sum - 10, add: 0, gone: 0, c: 0 }; blk[i + 1].c = 1; carry[i + 1] = 1; res[i] = sum - 10; cin = 1;
+            snap({ hl: i, anim: "carry", col: i, say: `Kumpulkan <b>10 ${nm}</b> jadi <b>1 ${PLACE[i + 1]}</b>, lalu <b>simpan 1</b> di atas kolom ${PLACE[i + 1]}. Sisa <b>${sum - 10}</b>, tulis di kolom ${nm}.`, eq: `${sum} = 10 + <span class="r">${sum - 10}</span>` });
+          } else {
+            res[i] = sum; cin = 0;
+            snap({ hl: i, say: `Kolom <b>${nm}</b>: ${ex} = <b>${sum}</b>. Tulis <b>${sum}</b> di kolom ${nm}.`, eq: `${exq} = <span class="r">${sum}</span>` });
+          }
+        }
+      }
+      snap({ done: true, say: `Selesai! Jadi <b>${A} ${sg()} ${B} = ${R}</b> 🎉`, eq: `${A} ${sg()} ${B} = <span class="r">${R}</span>` });
+      return steps;
+    }
+
+    /* ---- gambar papan tulis + kotak balok untuk satu keadaan ---- */
+    function board(s) {
+      const n = s.n, cols = range(0, n - 1).reverse(), lenA = String(S.a).length, lenB = String(S.b).length, b = digs(S.b, n);
+      const cell = (i, h, cls = "") => `<span class="${cls} ${s.hl === i ? "col-hl" : ""}">${h}</span>`;
+      const note = (i) => add() ? (s.carry[i] ? '<b class="cy">1</b>' : "") : s.top[i].slice(1).map((v, k, arr) => (k < arr.length - 1 ? `<s>${v}</s>` : `<b>${v}</b>`)).join(" ");
+      const lz = (i) => i > 0 && s.res.slice(i).every((v) => v === 0);
+      return `<div class="bd" style="grid-template-columns:44px repeat(${n},62px)">` +
+        "<span></span>" + cols.map((i) => cell(i, PLACE_C[i], `bd-h ${s.hl === i ? "on" : ""}`)).join("") +
+        "<span></span>" + cols.map((i) => cell(i, note(i), "nt")).join("") +
+        "<span></span>" + cols.map((i) => cell(i, i < lenA ? s.top[i][0] : "", s.top[i].length > 1 ? "x" : "")).join("") +
+        `<span class="sg">${sg()}</span>` + cols.map((i) => cell(i, i < lenB ? b[i] : "")).join("") +
+        '<span class="ln"></span>' +
+        "<span></span>" + cols.map((i) => cell(i, s.res[i] == null ? "" : s.res[i], `rs ${s.res[i] != null && lz(i) ? "lz" : ""}`)).join("") + "</div>";
+    }
+    function boxes(s) {
+      return range(0, s.n - 1).reverse().map((i) => {
+        const x = s.blk[i], el = (cls) => `<i class="pb ${KIND[i]} ${cls}"></i>`;
+        const main = range(1, x.m).map((j) => el(j > x.m - x.gone ? "gone" : "")).join("");
+        return `<div class="pbox ${s.hl === i ? "hl" : ""}" data-col="${i}"><div class="pb-h">${PLACE[i]}</div><div class="pb-in">${x.c ? el("cy") : ""}${main}${rep(el("ad"), x.add).join("")}</div><div class="pb-n">${x.m - x.gone + x.add + x.c}</div></div>`;
+      }).join("");
+    }
+    const render = (s) => {
+      $("[data-board]", T.ar).innerHTML = board(s); $("[data-boxes]", T.ar).innerHTML = boxes(s); T.eq(s.eq);
+      $("[data-step]", T.ctrl).disabled = st >= plan.length - 1; $("[data-prev]", T.ctrl).disabled = st <= 0;
+    };
+    const inBox = (i) => $(`[data-col="${i}"] .pb-in`, T.ar);
+
+    /* ---- animasi dari langkah k-1 ke langkah k ---- */
+    async function enter(k, w) {
+      const s = plan[k]; render(plan[k - 1]); T.say(s.say);
+      if (s.anim === "borrow") {
+        const from = s.from, list = $$(".pb:not(.gone)", inBox(from)), el = list[list.length - 1];
+        if (el) {
+          el.classList.add("lit"); sfx("pop"); await w(1100);
+          await flyTo(el, inBox(from - 1), w, 650);
+          el.outerHTML = rep(`<i class="pb ${KIND[from - 1]} new"></i>`, 10).join(""); sfx("boom"); await w(1000);
+        }
+      } else if (s.anim === "sub") {
+        const i = s.col, list = $$(".pb:not(.gone)", inBox(i)).filter((e) => !e.classList.contains("ad"));
+        await w(700);
+        for (let j = 0; j < s.blk[i].gone; j++) { const e = list[list.length - 1 - j]; if (!e) break; e.classList.add("gone"); sfx("pop"); await w(380); }
+        await w(300);
+      } else if (s.anim === "carry") {
+        const i = s.col, ten = $$(".pb", inBox(i)).slice(0, 10);
+        ten.forEach((e) => e.classList.add("lit")); sfx("note", 5); await w(1200);
+        ten.forEach((e) => e.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.3)" }], { duration: 400, fill: "forwards" }));
+        inBox(i).insertAdjacentHTML("afterbegin", `<i class="pb ${KIND[i + 1]} cy new"></i>`); sfx("pop"); await w(700);
+        await flyTo(inBox(i).firstElementChild, inBox(i + 1), w, 650); await w(400);
+      } else await w(200);
+      render(s); sfx(s.done ? "win" : "ok"); if (s.done) confetti();
+    }
+    const reset = () => { T.stop(); plan = mk(); st = 0; render(plan[0]); T.say(plan[0].say + " Tekan <b>⏭ Langkah berikutnya</b>.", true); };
+    const norm = () => {
+      S.a = Math.max(0, Math.min(999, Math.round(S.a) || 0)); S.b = Math.max(0, Math.min(999, Math.round(S.b) || 0));
+      if (!add() && S.a < S.b) [S.a, S.b] = [S.b, S.a];
+      if (add() && S.a + S.b > 999) S.b = 999 - S.a;
+      $$("[data-n]", T.ctrl).forEach((inp) => (inp.value = S[inp.dataset.n]));
+    };
+    $$("[data-n]", T.ctrl).forEach((inp) => (inp.onchange = () => { S[inp.dataset.n] = +inp.value; norm(); sfx("pop"); reset(); }));
+    $("[data-rnd]", T.ctrl).onclick = () => {
+      for (let t = 0; t < 500; t++) {
+        const A = rnd(add() ? 15 : 100, add() ? 899 : 999), B = add() ? rnd(5, 999 - A) : rnd(10, A - 1), n = String(A).length, a = digs(A, n), b = digs(B, n);
+        const hit = add() ? a.some((d, i) => d + b[i] >= 10) : a.some((d, i) => d < b[i]);
+        if (hit) { S.a = A; S.b = B; break; }
+      }
+      norm(); sfx("pop"); reset();
+    };
+    $("[data-step]", T.ctrl).onclick = () => { if (st >= plan.length - 1) return; st++; const k = st; T.play((w) => enter(k, w)); };
+    $("[data-prev]", T.ctrl).onclick = () => { T.stop(); if (st <= 0) return; st--; sfx("pop"); render(plan[st]); T.say(plan[st].say, true); };
+    $("[data-all]", T.ctrl).onclick = () => { reset(); T.play(async (w) => { T.say(plan[0].say); await w(3000); while (st < plan.length - 1) { st++; await enter(st, w); await w(2400); } }); };
+    bind(T.ctrl, S, () => { norm(); reset(); }); reset();
+  },
+};
+T.forEach((t) => (t.toys = [TOYS[t.id]]));
+T.find((t) => t.id === "addition").toys.push(COL_TOY);
+T.find((t) => t.id === "pattern").toys.unshift(DUO_TOY);
+function renderPrak(p, t) {
+  const pref = localStorage.getItem("anharlab.mtk.prak") || "toy", keys = t.toys.map((_, i) => (i ? "toy" + (i + 1) : "toy"));
+  const tab = (y, i) => `<button data-st="${keys[i]}">🎮 ${t.toys.length > 1 ? `${y.icon} ${y.name}` : `Main & Jelajah: ${y.name}`}</button>`;
+  p.innerHTML = `<div class="subtabs">${t.toys.map(tab).join("")}<button data-st="alat">🎛 Alat Peraga</button></div><div data-box></div>`;
+  const box = $("[data-box]", p);
+  const show = (k) => { if (k !== "alat" && !keys.includes(k)) k = "toy"; $$("[data-st]", p).forEach((b) => b.classList.toggle("on", b.dataset.st === k)); localStorage.setItem("anharlab.mtk.prak", k); box.innerHTML = ""; if (k === "alat") t.prak(box); else toy(box, t.toys[keys.indexOf(k)]); };
+  $$("[data-st]", p).forEach((b) => (b.onclick = () => { sfx("pop"); show(b.dataset.st); }));
+  show(pref);
+}
+
 /* ================= quiz engine ================= */
 function visualHTML(v) {
   if (!v) return "";
@@ -989,9 +2354,9 @@ function runQuiz(el, makeList, onBack) {
   let qs = makeList(), i = 0, ans = [], answered = false;
   const show = () => {
     const q = qs[i]; answered = false;
-    const long = q.prompt.length > 26 && !q.emoji;
+    const long = q.prompt.length > 26 && !q.emoji, emoS = q.emoji && [...q.prompt].length > 18;
     el.innerHTML = `<div class="card"><div class="qz-top"><div class="qdots">${qs.map((_, k) => `<i class="${k === i ? "now" : ans[k] == null ? "" : ans[k] === qs[k].correctIndex ? "ok" : "bad"}"></i>`).join("")}</div><b class="ml">Soal ${i + 1} dari ${qs.length}</b>${onBack ? '<button class="btn ghost sm" data-back>⚙ Pengaturan</button>' : ""}</div>
-      <div class="qcard">${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${visualHTML(q.visual)}${q.prompt ? `<div class="qprompt ${long ? "long" : ""}">${esc(q.prompt)}</div>` : ""}${q.instruction ? `<p class="qinst">${esc(q.instruction)}</p>` : ""}
+      <div class="qcard">${q.tag ? `<span class="qtag">${q.tag}</span>` : ""}${visualHTML(q.visual)}${q.prompt ? `<div class="qprompt ${long ? "long" : ""} ${emoS ? "emo-s" : ""}">${esc(q.prompt)}</div>` : ""}${q.instruction ? `<p class="qinst">${esc(q.instruction)}</p>` : ""}
       <div class="choices ${q.choices.length === 3 ? "c3" : ""}">${q.choices.map((c, k) => `<button class="ch" data-k="${k}"><kbd>${k + 1}</kbd>${esc(c)}</button>`).join("")}</div><div data-fb style="width:100%;display:flex;justify-content:center"></div></div></div>`;
     $$(".ch", el).forEach((b) => (b.onclick = () => choose(+b.dataset.k)));
     const bk = $("[data-back]", el); if (bk) bk.onclick = onBack;
@@ -1044,7 +2409,7 @@ function route() {
   $$("[data-tab]", main).forEach((b) => (b.onclick = () => go(t.id, b.dataset.tab)));
   $$("[data-go]", main).forEach((b) => (b.onclick = () => go(b.dataset.go, b.dataset.go === "campuran" ? "" : tab)));
   const p = $("[data-panel]", main);
-  if (tab === "praktikum") t.prak(p);
+  if (tab === "praktikum") renderPrak(p, t);
   else if (tab === "latihan") renderPractice(p, t);
   else renderMateri(p, t);
   window.scrollTo({ top: 0 });
@@ -1070,10 +2435,10 @@ function renderMateri(p, t) {
   load();
 }
 function renderPractice(p, t) {
-  p.innerHTML = `<div class="qset" style="margin-bottom:12px">Jumlah soal: ${seg("count", [[5, "5"], [10, "10"], [15, "15"], [20, "20"]], quizCount)}<span class="ml">Tekan <kbd>1</kbd>–<kbd>4</kbd> untuk memilih jawaban</span></div><div data-q></div>`;
-  const S = {}; bind(p, S, () => { quizCount = S.count; localStorage.setItem("anharlab.mtk.count", quizCount); start(); });
+  p.innerHTML = `<div class="qset" style="margin-bottom:12px">Jumlah soal: ${seg("count", [[5, "5"], [10, "10"], [15, "15"], [20, "20"]], quizCount)}${t.qopts ? t.qopts() : ""}<span class="ml">Tekan <kbd>1</kbd>–<kbd>4</kbd> untuk memilih jawaban</span></div><div data-q></div>`;
+  const S = {}; bind(p, S, (k) => { if (k === "count") { quizCount = S.count; localStorage.setItem("anharlab.mtk.count", quizCount); } else { VIS[k] = S[k]; saveVIS(); } start(); });
   const q = $("[data-q]", p);
-  const start = () => runQuiz(q, () => range(1, quizCount).map(() => G[t.id]()));
+  const start = () => runQuiz(q, () => range(1, quizCount).map(() => G[t.id](t.qopts ? VIS : undefined)));
   p._key = (e) => q._key && q._key(e);
   start();
 }
@@ -1111,7 +2476,7 @@ function renderMix() {
   setup();
 }
 document.addEventListener("keydown", (e) => {
-  if (e.target.matches("input,textarea,select")) return;
+  if ((e.target instanceof Element && e.target.matches("input,textarea,select")) || document.body.classList.contains("wb-open")) return;
   const p = $("[data-panel]", main), [, id = T[0].id, tab = "materi"] = location.hash.split("/");
   if (e.key === "f" || e.key === "F") return toggleFs();
   if (id !== "campuran" && /^[123]$/.test(e.key) && !(tab === "latihan")) return go(id, TABS[+e.key - 1][0]);
@@ -1125,6 +2490,164 @@ function toggleFs() { if (document.fullscreenElement) document.exitFullscreen();
 $("#fsBtn").onclick = toggleFs;
 const sb = $("#sndBtn"); const paintSnd = () => { sb.classList.toggle("off", !SOUND); sb.firstChild.textContent = SOUND ? "🔊 " : "🔇 "; };
 sb.onclick = () => { SOUND = !SOUND; localStorage.setItem("anharlab.mtk.sound", SOUND ? "1" : "0"); paintSnd(); sfx("pop"); }; paintSnd();
+/* ================= alat mengajar: coret layar, laser, papan tulis, timer, pilih peserta ================= */
+/* kanvas coretan: menyimpan goresan, alat (pena / stabilo / penghapus), warna, tebal, undo */
+function Sketch(cv, off = () => [0, 0]) {
+  const ctx = cv.getContext("2d"), K = { strokes: [], tool: "pen", color: "#ef4444", size: 5 };
+  let cur = null, W = 0, H = 0;
+  K.resize = () => { const r = window.devicePixelRatio || 1, b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = Math.max(1, W * r); cv.height = Math.max(1, H * r); ctx.setTransform(r, 0, 0, r, 0, 0); K.redraw(); };
+  K.redraw = () => {
+    ctx.clearRect(0, 0, W, H); const [ox, oy] = off(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const s of K.strokes) {
+      ctx.globalAlpha = s.hl ? .32 : 1; ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.beginPath();
+      s.p.forEach(([x, y], i) => (i ? ctx.lineTo(x - ox, y - oy) : ctx.moveTo(x - ox, y - oy)));
+      if (s.p.length === 1) ctx.lineTo(s.p[0][0] - ox + .1, s.p[0][1] - oy); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
+  const pt = (e) => { const b = cv.getBoundingClientRect(), [ox, oy] = off(); return [e.clientX - b.left + ox, e.clientY - b.top + oy]; };
+  const dSeg = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const hit = (s, p) => s.p.some((a, i) => dSeg(p, a, s.p[i + 1] || a) < 16 + s.w / 2);
+  const erase = (p) => { const keep = K.strokes.filter((s) => !hit(s, p)); if (keep.length !== K.strokes.length) { K.strokes.splice(0, K.strokes.length, ...keep); K.redraw(); } };
+  cv.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pt(e);
+    if (K.tool === "eraser") { cur = "erase"; erase(p); return; }
+    cur = { c: K.color, w: K.tool === "hl" ? K.size * 4 + 8 : K.size, hl: K.tool === "hl", p: [p] }; K.strokes.push(cur); K.redraw();
+  });
+  cv.addEventListener("pointermove", (e) => { if (!cur) return; const p = pt(e); if (cur === "erase") return erase(p); cur.p.push(p); K.redraw(); });
+  const end = () => { cur = null; }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  K.undo = () => { K.strokes.pop(); K.redraw(); };
+  K.clear = () => { K.strokes = []; K.redraw(); };
+  return K;
+}
+const PEN_COLORS = ["#ef4444", "#2563eb", "#16a34a", "#f59e0b", "#a855f7", "#0f172a", "#ffffff"];
+/* bilah alat pena (dipakai coret layar & papan tulis) */
+function penBar(bar, K, closeLabel, onClose, extra = "") {
+  bar.innerHTML = `<span class="lbl">Warna</span>${PEN_COLORS.map((c, i) => `<button class="sw ${i ? "" : "on"}" data-c="${c}" style="background:${c}" aria-label="warna ${c}"></button>`).join("")}<span class="sep"></span>` +
+    `<button class="pb-btn on" data-tl="pen">✏️ Pena</button><button class="pb-btn" data-tl="hl">🖍️ Stabilo</button><button class="pb-btn" data-tl="eraser">🧽 Penghapus</button><span class="sep"></span>` +
+    `<button class="pb-btn" data-sz="3">Tipis</button><button class="pb-btn on" data-sz="5">Sedang</button><button class="pb-btn" data-sz="10">Tebal</button><span class="sep"></span>` +
+    `<button class="pb-btn" data-act="undo">↶ Urungkan</button><button class="pb-btn" data-act="clear">🗑️ Hapus semua (C)</button>${extra}${closeLabel ? `<button class="btn sm" data-act="close">${closeLabel}</button>` : ""}`;
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const grp = (sel) => $$(sel, bar).forEach((x) => x.classList.toggle("on", x === b));
+    if (b.dataset.c) { K.color = b.dataset.c; grp(".sw"); if (K.tool === "eraser") { K.tool = "pen"; $$("[data-tl]", bar).forEach((x) => x.classList.toggle("on", x.dataset.tl === "pen")); } }
+    else if (b.dataset.tl) { K.tool = b.dataset.tl; grp("[data-tl]"); }
+    else if (b.dataset.sz) { K.size = +b.dataset.sz; grp("[data-sz]"); }
+    else if (b.dataset.act === "undo") K.undo();
+    else if (b.dataset.act === "clear") K.clear();
+    else if (b.dataset.act === "close") onClose();
+  });
+}
+const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3200); };
+
+(function teachTools() {
+  const dock = $("#teachDock"), mark = (tool, on) => $(`[data-tool="${tool}"]`, dock).classList.toggle("on", on);
+
+  /* ---- coret layar: goresan menempel di halaman (ikut tergulir) ---- */
+  const cv = $("#drawCanvas"), pen = Sketch(cv, () => [scrollX, scrollY]);
+  penBar($("#drawBar"), pen, "✓ Selesai", () => toggleDraw(false));
+  addEventListener("resize", pen.resize); addEventListener("scroll", () => pen.strokes.length && pen.redraw(), { passive: true }); pen.resize();
+  function toggleDraw(force) {
+    const on = typeof force === "boolean" ? force : !cv.classList.contains("on");
+    if (on) { toggleLaser(false); if (boardOpen()) return toast("Papan tulis sedang terbuka. Pakai pena di papan tulis."); }
+    cv.classList.toggle("on", on); $("#drawBar").hidden = !on; mark("draw", on);
+  }
+  addEventListener("hashchange", () => pen.clear());
+
+  /* ---- laser ---- */
+  const dot = $("#laserDot"), laserOn = () => document.body.classList.contains("laser-on");
+  function toggleLaser(force) {
+    const on = typeof force === "boolean" ? force : !laserOn();
+    if (on && cv.classList.contains("on")) toggleDraw(false);
+    document.body.classList.toggle("laser-on", on); dot.style.display = on ? "block" : "none"; mark("laser", on);
+  }
+  addEventListener("pointermove", (e) => { if (laserOn()) { dot.style.left = e.clientX + "px"; dot.style.top = e.clientY + "px"; } });
+  addEventListener("pointerdown", (e) => {
+    if (!laserOn()) return;
+    const p = document.createElement("div"); p.className = "ping"; p.style.left = e.clientX + "px"; p.style.top = e.clientY + "px";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 650);
+  }, true);
+
+  /* ---- papan tulis: layar penuh, beberapa halaman, latar polos/kotak/garis/kapur ---- */
+  const wb = $("#wb"), sheet = $("#wbSheet"), board = Sketch($("#wbCanvas"));
+  const pages = [[]]; let pg = 0, bg = localStorage.getItem("anharlab.mtk.wbbg") || "grid";
+  const boardOpen = () => !wb.hidden;
+  const paintPage = () => { board.strokes = pages[pg]; board.redraw(); $("#wbPage").textContent = `${pg + 1} / ${pages.length}`; $("#wbPrev").disabled = pg === 0; $("#wbNext").disabled = pg === pages.length - 1; };
+  const setBg = (v) => {
+    bg = v; localStorage.setItem("anharlab.mtk.wbbg", v); sheet.className = "wb-sheet " + v;
+    $$("#wbBg button").forEach((b) => b.classList.toggle("on", b.dataset.bg === v));
+    /* di papan kapur pena putih lebih jelas; di papan terang pena putih tak terlihat */
+    const want = v === "chalk" ? "#ffffff" : board.color === "#ffffff" ? "#ef4444" : board.color;
+    const sw = $(`#wbBar .sw[data-c="${want}"]`); if (sw && want !== board.color) sw.click();
+  };
+  penBar($("#wbBar"), board, null, () => toggleBoard(false));
+  /* penBar memakai K.clear(): ganti agar menghapus halaman ini saja */
+  board.clear = () => { pages[pg] = []; paintPage(); };
+  board.undo = () => { pages[pg].pop(); paintPage(); };
+  $("#wbBg").addEventListener("click", (e) => { const b = e.target.closest("[data-bg]"); if (b) { sfx("pop"); setBg(b.dataset.bg); } });
+  $("#wbPrev").onclick = () => { if (pg > 0) { pg--; paintPage(); } };
+  $("#wbNext").onclick = () => { if (pg < pages.length - 1) { pg++; paintPage(); } };
+  $("#wbAdd").onclick = () => { pages.splice(pg + 1, 0, []); pg++; sfx("pop"); paintPage(); };
+  $("#wbClose").onclick = () => toggleBoard(false);
+  function toggleBoard(force) {
+    const on = typeof force === "boolean" ? force : wb.hidden;
+    if (on) toggleDraw(false);
+    wb.hidden = !on; document.body.classList.toggle("wb-open", on); mark("board", on);
+    if (on) { board.resize(); setBg(bg); paintPage(); }
+  }
+  addEventListener("resize", () => { if (boardOpen()) board.resize(); });
+
+  /* ---- timer ---- */
+  let tLeft = 0, tInt = null, tPaused = false;
+  const pill = $("#timerPill"), ttext = $("#timerText");
+  const renderTimer = () => { ttext.textContent = String(Math.floor(tLeft / 60)).padStart(2, "0") + ":" + String(tLeft % 60).padStart(2, "0"); pill.classList.toggle("low", tLeft <= 30); };
+  function startTimer(min) {
+    clearInterval(tInt); tLeft = Math.max(1, Math.round(min * 60)); tPaused = false; pill.hidden = false; togglePop(null); $("#timerPause").textContent = "❚❚"; renderTimer();
+    tInt = setInterval(() => { if (tPaused) return; tLeft--; renderTimer(); if (tLeft <= 0) { clearInterval(tInt); sfx("win"); confetti(); toast("⏰ Waktu habis! Ayo kita bahas."); setTimeout(() => (pill.hidden = true), 4000); } }, 1000);
+  }
+  $("#timerPop").addEventListener("click", (e) => { const b = e.target.closest("[data-min]"); if (b) startTimer(+b.dataset.min); });
+  $("#timerGo").onclick = () => startTimer(+$("#timerCustom").value || 1);
+  $("#timerPause").onclick = () => { tPaused = !tPaused; $("#timerPause").textContent = tPaused ? "▶" : "❚❚"; };
+  $("#timerStop").onclick = () => { clearInterval(tInt); pill.hidden = true; };
+
+  /* ---- pilih peserta acak ---- */
+  const names = $("#pickNames"); names.value = localStorage.getItem("anharlab.mtk.names") || "";
+  names.addEventListener("input", () => localStorage.setItem("anharlab.mtk.names", names.value));
+  let spinning = false;
+  $("#pickGo").onclick = () => {
+    const list = names.value.split("\n").map((x) => x.trim()).filter(Boolean), res = $("#pickResult");
+    if (!list.length) return toast("Isi daftar nama dulu, satu nama per baris.");
+    if (spinning) return; spinning = true; res.classList.remove("win"); let n = 0;
+    const tick = () => {
+      res.textContent = pick(list); sfx("note", n % 8); n++;
+      if (n < 22) return setTimeout(tick, 40 + n * 9);
+      const w = pick(list); res.textContent = w; res.classList.add("win"); sfx("win"); confetti(); spinning = false;
+      if ($("#pickRemove").checked) { list.splice(list.indexOf(w), 1); names.value = list.join("\n"); localStorage.setItem("anharlab.mtk.names", names.value); }
+    };
+    tick();
+  };
+
+  /* ---- dok & pintasan ---- */
+  function togglePop(id) {
+    ["timerPop", "pickPop"].forEach((p) => { const el = $("#" + p); el.hidden = p === id ? !el.hidden : true; });
+    mark("timer", !$("#timerPop").hidden); mark("pick", !$("#pickPop").hidden);
+  }
+  const tools = { draw: () => toggleDraw(), laser: () => toggleLaser(), board: () => toggleBoard(), timer: () => togglePop("timerPop"), pick: () => togglePop("pickPop") };
+  dock.addEventListener("click", (e) => { const b = e.target.closest("[data-tool]"); if (b) { sfx("pop"); tools[b.dataset.tool](); } });
+  document.addEventListener("keydown", (e) => {
+    if ((e.target instanceof Element && e.target.matches("input,textarea,select")) || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase(), map = { d: "draw", l: "laser", w: "board", t: "timer", p: "pick" };
+    if (map[k]) { e.preventDefault(); tools[map[k]](); }
+    else if (k === "c" && boardOpen()) board.clear();
+    else if (k === "c" && cv.classList.contains("on")) pen.clear();
+    else if (e.key === "Escape") {
+      if (!$("#timerPop").hidden || !$("#pickPop").hidden) togglePop(null);
+      else if (boardOpen()) toggleBoard(false);
+      else { toggleDraw(false); toggleLaser(false); }
+    }
+  });
+  window.TEACH = { toggleDraw, toggleLaser, toggleBoard, pen, board, pages };
+})();
 window.addEventListener("hashchange", route);
 route();
 </script>
