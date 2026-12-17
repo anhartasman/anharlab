@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anhar Lab — Belajar Interaktif</title>
-<meta name="description" content="Anhar Lab: web pendidikan interaktif berbahasa Indonesia. Materi Golang dan Matematika Dasar dengan alat peraga, praktikum, dan latihan.">
+<meta name="description" content="Anhar Lab: web pendidikan interaktif berbahasa Indonesia. Materi Golang, Java Dasar, dan Matematika Dasar dengan alat peraga, praktikum, dan latihan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,9 @@ h2{font:800 clamp(30px,4vw,44px)/1.1 var(--fh);margin:0 0 8px}
 .mtk{--tint:#fef3c7;--tint2:#fcd34d;--deep:#b45309}
 .mtk .ic{background:linear-gradient(135deg,#f59e0b,#f43f5e)}
 .mtk::after{content:"2 + 3 = 5";position:absolute;right:6px;top:18px;font:800 22px var(--fh);color:#fde9b5;transform:rotate(8deg)}
+.java{--tint:#ffedd5;--tint2:#fdba74;--deep:#c2410c}
+.java .ic{background:linear-gradient(135deg,#f89820,#e76f00)}
+.java::after{content:"new Object()";position:absolute;right:-6px;top:18px;font:700 13px "JetBrains Mono",monospace;color:#fde2c4;transform:rotate(8deg)}
 .soon{border:2px dashed #cbd5e1;background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);min-height:260px}
 .soon:hover{transform:none;box-shadow:none}
 .soon .ic{background:#fff;border:1px solid var(--line)}
@@ -89,7 +92,7 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
 
   <header class="hero">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <span class="badge"><b>2 kelas</b> Belajar sambil mencoba, bukan cuma membaca</span>
+    <span class="badge"><b>3 kelas</b> Belajar sambil mencoba, bukan cuma membaca</span>
     <h1>Belajar jadi <span class="g">seru</span><br>di Anhar Lab</h1>
     <p class="sub">Web pendidikan interaktif berbahasa Indonesia. Setiap materi punya penjelasan langkah demi langkah, alat peraga untuk dimainkan, dan latihan dengan pembahasan.</p>
     <div class="cta">
@@ -101,6 +104,7 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
       <span class="fl">7 + 5 = 12</span>
       <span class="fl">for i := 0; i &lt; 3; i++</span>
       <span class="fl">47 &gt; 43 🐊</span>
+      <span class="fl">System.out.println("Hai");</span>
     </div>
   </header>
 
@@ -118,6 +122,19 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
           <li>🧑‍🏫 Alat mengajar: pena, laser, timer, pemilih peserta</li>
         </ul>
         <div class="links"><a class="m" href="golang/slides.html">🎬 Mode Slide</a><a class="o" href="golang/index.html">📚 Situs Materi</a></div>
+      </article>
+
+      <article class="course java">
+        <div class="top"><span class="ic">☕</span><div><h3>Java Dasar</h3><div class="lvl">Pemrograman · Tingkat dasar sampai class &amp; object</div></div></div>
+        <p>Belajar Java dari program pertama: variabel, input Scanner, percabangan, perulangan, method, array, String, ArrayList, sampai class dan object.</p>
+        <div class="stats"><span>13 materi</span><span>39 kuis</span><span>8 latihan</span></div>
+        <ul class="feat">
+          <li>▶️ Playground dengan JDK asli, bisa diberi input</li>
+          <li>🧩 Latihan susun kode, isi titik-titik, dan kuis</li>
+          <li>🎬 Mode slide: 38 slide, praktikum blok &amp; ujian kode</li>
+          <li>🏁 Proyek mini: aplikasi Buku Nilai Kelas</li>
+        </ul>
+        <div class="links"><a class="m" href="java/slides.html">🎬 Mode Slide</a><a class="o" href="java/index.html">📚 Situs Materi</a></div>
       </article>
 
       <article class="course mtk">
@@ -143,7 +160,7 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
     <h2>Cara pakai</h2>
     <p class="sec-sub">Semua kelas berjalan langsung di browser.</p>
     <div class="how">
-      <div>🖥️<b>Jalankan server</b><p>Dari folder ini ketik <code>python3 server.py</code>, lalu buka <code>localhost:8000</code>. Server ini dibutuhkan agar tombol <i>Jalankan</i> di kelas Golang bisa mengompilasi kode.</p></div>
+      <div>🖥️<b>Jalankan server</b><p>Dari folder ini ketik <code>python3 server.py</code>, lalu buka <code>localhost:8000</code>. Server ini dibutuhkan agar tombol <i>Jalankan</i> di kelas Golang dan Java bisa mengompilasi kode. Kelas Java butuh JDK 11+ terpasang di komputer.</p></div>
       <div>🧑‍🏫<b>Mengajar online</b><p>Bagikan layar, tekan <code>F</code> untuk layar penuh. Gunakan tab Materi, Praktikum, dan Latihan/Ujian secara berurutan.</p></div>
       <div>⌨️<b>Pintasan</b><p><code>←</code> <code>→</code> pindah materi, <code>1</code> <code>2</code> <code>3</code> pindah tab, <code>1</code>–<code>4</code> memilih jawaban saat latihan matematika.</p></div>
       <div>✏️<b>Alat mengajar</b><p>Dok di tepi layar: <code>D</code> coret layar, <code>L</code> laser, <code>W</code> papan tulis (khusus kelas matematika), <code>T</code> timer, <code>P</code> pilih peserta acak. <code>Esc</code> untuk menutup.</p></div>

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-GopherLab local server.
+Anhar Lab local server (GopherLab + JavaLab).
 
-Serves the static site and proxies code execution/formatting to the official
-Go Playground API. No third-party dependencies required.
+Serves the static site, proxies Go execution/formatting to the official
+Go Playground API, and runs Java code with the local JDK (javac + java,
+JDK 11+). No third-party dependencies required.
 
 Usage:
     python3 server.py
@@ -18,7 +19,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,22 +34,129 @@ GO_COMPILE_URL = "https://go.dev/_/compile"
 GO_FMT_URL = "https://go.dev/_/fmt"
 MAX_BODY = 128 * 1024
 REQUEST_TIMEOUT = 40
+JAVA_TIMEOUT = 15
+MAX_OUTPUT = 64 * 1024
 
 
-def post_form(url: str, fields: dict[str, str]) -> dict:
-    data = urllib.parse.urlencode(fields).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=data,
-        headers={
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": "GopherLab/1.0 (local learning project)",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-        payload = response.read().decode("utf-8", errors="replace")
-    return json.loads(payload)
+def find_java() -> str | None:
+    """Cari perintah java: JAVA_BIN, JAVA_HOME, lalu PATH."""
+    candidates = [os.environ.get("JAVA_BIN")]
+    if os.environ.get("JAVA_HOME"):
+        candidates.append(os.path.join(os.environ["JAVA_HOME"], "bin", "java"))
+    candidates.append(shutil.which("java"))
+    for c in candidates:
+        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+_java_info: dict | None = None
+
+
+def java_info() -> dict:
+    """Periksa sekali apakah java bisa dipakai (minimal Java 11 untuk 'java File.java')."""
+    global _java_info
+    if _java_info is not None:
+        return _java_info
+    path = find_java()
+    info = {"ok": False, "path": path, "version": ""}
+    if path:
+        try:
+            r = subprocess.run([path, "-version"], capture_output=True, text=True, timeout=15)
+            text = (r.stderr or r.stdout).strip()
+            first = text.splitlines()[0] if text else ""
+            m = re.search(r'version "(\d+)', first)
+            major = int(m.group(1)) if m else 0
+            if major == 1:  # Java 8 dan sebelumnya: "1.8.0"
+                major = 8
+            info.update(ok=r.returncode == 0 and major >= 11, version=first, major=major)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    _java_info = info
+    return info
+
+
+def java_class_name(code: str) -> str:
+    """Nama file harus sama dengan nama public class; default Main."""
+    m = re.search(r"\bpublic\s+(?:final\s+|abstract\s+)*class\s+([A-Za-z_$][\w$]*)", code)
+    if m:
+        return m.group(1)
+    m = re.search(r"\bclass\s+([A-Za-z_$][\w$]*)", code)
+    return m.group(1) if m else "Main"
+
+
+def java_main_class(code: str) -> str:
+    """Class yang berisi method main: class terakhir yang dideklarasikan sebelum main."""
+    m = re.search(r"\bstatic\s+void\s+main\s*\(", code)
+    if m:
+        names = re.findall(r"\bclass\s+([A-Za-z_$][\w$]*)", code[: m.start()])
+        if names:
+            return names[-1]
+    return java_class_name(code)
+
+
+def _decode(out) -> str:
+    if out is None:
+        return ""
+    if isinstance(out, bytes):
+        return out.decode("utf-8", "replace")
+    return out
+
+
+def run_java(code: str, stdin: str = "") -> dict:
+    info = java_info()
+    if not info["ok"]:
+        return {"ok": False, "error": "Java (JDK 11+) tidak ditemukan di komputer ini."}
+    java = info["path"]
+    javac = os.path.join(os.path.dirname(java), "javac")
+    if not os.path.isfile(javac):
+        javac = shutil.which("javac") or ""
+    name = java_class_name(code)
+    with tempfile.TemporaryDirectory(prefix="anharlab-java-") as tmp:
+        src = os.path.join(tmp, name + ".java")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(code)
+        jflags = ["-Xmx256m", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1",
+                  "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+                  "-Duser.language=en", "-Duser.country=US"]
+        if javac:
+            # 1) kompilasi; 2) jalankan class yang punya main.
+            try:
+                c = subprocess.run(
+                    [javac, "-encoding", "UTF-8", "-J-XX:TieredStopAtLevel=1", "-J-Duser.language=en",
+                     "-d", tmp, src],
+                    capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    timeout=JAVA_TIMEOUT * 2, cwd=tmp,
+                )
+            except subprocess.TimeoutExpired:
+                return {"ok": False, "stdout": "", "stderr": "", "errors": "Kompilasi terlalu lama."}
+            if c.returncode != 0:
+                errs = (c.stderr or c.stdout).replace(tmp + os.sep, "")
+                return {"ok": False, "stdout": "", "stderr": "", "errors": errs[:MAX_OUTPUT], "exit": c.returncode}
+            cmd = [java, *jflags, "-cp", tmp, java_main_class(code)]
+        else:
+            cmd = [java, *jflags, src]
+        try:
+            r = subprocess.run(
+                cmd, input=stdin, capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=JAVA_TIMEOUT, cwd=tmp,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return {
+                "ok": False, "stdout": _decode(exc.stdout)[:MAX_OUTPUT], "stderr": "",
+                "errors": f"Program dihentikan: lebih dari {JAVA_TIMEOUT} detik. "
+                          "Cek perulangan tanpa akhir atau Scanner yang menunggu input.",
+            }
+        stdout = r.stdout[:MAX_OUTPUT]
+        stderr = r.stderr[:MAX_OUTPUT].replace(tmp + os.sep, "")
+        compile_failed = r.returncode != 0 and "error: compilation failed" in stderr
+        return {
+            "ok": r.returncode == 0,
+            "stdout": stdout,
+            "stderr": "" if compile_failed else stderr,
+            "errors": stderr if compile_failed else "",
+            "exit": r.returncode,
+        }
 
 
 class GopherLabHandler(SimpleHTTPRequestHandler):
@@ -105,6 +217,10 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
                 }
             )
             return
+        if path == "/api/java/health":
+            info = java_info()
+            self.send_json({"ok": info["ok"], "service": "anharlab-java", "version": info["version"]})
+            return
         if path == "/api/version":
             self.send_json({"ok": True, "version": "1.0.0"})
             return
@@ -116,6 +232,8 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
             self.handle_run()
         elif path == "/api/fmt":
             self.handle_fmt()
+        elif path == "/api/java/run":
+            self.handle_java_run()
         else:
             self.send_json({"ok": False, "error": "Endpoint tidak ditemukan."}, 404)
 
@@ -179,6 +297,26 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
         }
         self.send_json(response)
 
+    def handle_java_run(self) -> None:
+        payload = self.read_json()
+        if payload is None:
+            return
+        code = payload.get("code", "")
+        stdin = payload.get("stdin", "") or ""
+        if not isinstance(code, str) or not code.strip():
+            self.send_json({"ok": False, "error": "Kode tidak boleh kosong."}, 400)
+            return
+        if not isinstance(stdin, str):
+            stdin = ""
+        if len(code.encode("utf-8")) > MAX_BODY:
+            self.send_json({"ok": False, "error": "Kode terlalu besar."}, 413)
+            return
+        result = run_java(code, stdin)
+        if result.get("error"):
+            self.send_json(result, 503)
+            return
+        self.send_json(result)
+
     def handle_fmt(self) -> None:
         payload = self.read_json()
         if payload is None:
@@ -220,6 +358,7 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Jalankan GopherLab secara lokal.")
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    # Runner Java mengeksekusi kode di komputer ini, jadi default hanya localhost.
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
 
@@ -232,6 +371,8 @@ def main() -> None:
     print("  GopherLab siap ✦")
     print(f"  Buka http://localhost:{args.port}")
     print("  Runner Go: aktif (via Go Playground API)")
+    jinfo = java_info()
+    print("  Runner Java: " + (f"aktif ({jinfo['version']})" if jinfo["ok"] else "tidak aktif (pasang JDK 11+)"))
     print("  Tekan Ctrl+C untuk berhenti.")
     print()
     try:

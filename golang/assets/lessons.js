@@ -181,6 +181,12 @@ func main() {
           t: "lead",
           html: "Sebelum menulis kode, kita butuh dua hal: <strong>Go toolchain</strong> dan <strong>editor</strong>. Prosesnya singkat, dan setelah ini kamu sudah bisa menjalankan program sungguhan."
         },
+        {
+          t: "note",
+          kind: "tip",
+          title: "Panduan instalasi lengkap",
+          html: "<p>Butuh langkah khusus untuk Windows, macOS, atau Linux, plus daftar alat yang wajib dan opsional? Buka <a href=\"#/setup\">Panduan Setup</a>.</p>"
+        },
         { t: "h2", text: "1. Pasang Go" },
         {
           t: "list",

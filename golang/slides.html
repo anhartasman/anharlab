@@ -4470,7 +4470,37 @@ body.pk-dragging .pk-trash{display:block}
 @keyframes cmpShine{to{background-position:-300% 0}}
 @keyframes cmpIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes cmpPulse{50%{box-shadow:0 0 0 3px var(--accent-soft)}}
-  </style>
+  
+/* --- Slide Persiapan (setup) --- */
+.su-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.su-os{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.su-os .seg-btn{font-size:12px}
+.su-os small{color:var(--faint);font-size:10.5px;margin-left:4px}
+.su-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:su}
+.su-steps li{counter-increment:su;position:relative;padding:10px 12px 10px 46px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:13px;line-height:1.5;color:var(--text-soft)}
+.su-steps li::before{content:counter(su);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:var(--accent);color:#04101c}
+.su-cmds{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.su-cmd{display:flex;align-items:center;gap:8px;background:var(--code-bg);border:1px solid var(--code-border);border-radius:8px;padding:5px 6px 5px 10px;font:500 11.5px/1.4 var(--font-mono);color:var(--code-text);text-align:left;cursor:pointer;width:100%}
+.su-cmd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.su-cmd i{font-style:normal;color:var(--faint);font-size:10px;flex:none}
+.su-cmd b{color:var(--faint);font-weight:500}
+.su-cmd.done i{color:var(--green)}
+.su-need-list{display:grid;gap:6px}
+.su-need{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;color:var(--text-soft);font:inherit;width:100%}
+.su-need .ic{font-size:18px;line-height:1.2}
+.su-need strong{display:block;color:var(--text);font-size:13px}
+.su-need small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+.su-need .lv{margin-left:auto;flex:none;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
+.su-need .lv.wajib{background:rgba(251,113,133,.14);color:var(--rose)}
+.su-need .lv.disarankan{background:var(--accent-soft);color:var(--accent)}
+.su-need.on{border-color:var(--green);background:rgba(52,211,153,.1)}
+.su-need.on strong::after{content:" ✓";color:var(--green)}
+.su-verify{margin-top:10px}
+.su-verify pre{margin:0;padding:8px 10px;font:500 11.5px/1.5 var(--font-mono);background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;color:var(--code-text);white-space:pre-wrap}
+.su-verify pre .p{color:var(--accent)} .su-verify pre .o{color:var(--muted)}
+.su-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media (max-width:900px){.su-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <!-- icon sprite -->
@@ -4636,25 +4666,25 @@ func main() {
           </header>
           <div class="agenda-layout">
             <div class="agenda-grid">
-              <button class="agenda-card" data-goto="2">
+              <button class="agenda-card" data-goto="3">
                 <div class="agenda-top"><span class="agenda-num">01</span><h3>Fondasi Wajib</h3><span class="agenda-count">14 slide</span></div>
                 <p>Mengenal Go, program pertama, variabel, operator, dan input.</p>
                 <div class="agenda-topics"><span>int</span><span>string</span><span>bool</span><span>Operator</span></div>
                 <svg class="icon agenda-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <button class="agenda-card" data-goto="16" style="--accent:var(--mint);--accent-soft:rgba(94,234,212,.1)">
+              <button class="agenda-card" data-goto="17" style="--accent:var(--mint);--accent-soft:rgba(94,234,212,.1)">
                 <div class="agenda-top"><span class="agenda-num">02</span><h3>Alur Program</h3><span class="agenda-count">10 slide</span></div>
                 <p>Membuat program memilih, mengulang pekerjaan, dan memecah masalah dengan fungsi.</p>
                 <div class="agenda-topics"><span>if / else</span><span>switch</span><span>for</span><span>defer</span></div>
                 <svg class="icon agenda-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <button class="agenda-card" data-goto="26" style="--accent:var(--amber);--accent-soft:rgba(251,191,36,.1)">
+              <button class="agenda-card" data-goto="27" style="--accent:var(--amber);--accent-soft:rgba(251,191,36,.1)">
                 <div class="agenda-top"><span class="agenda-num">03</span><h3>Struktur Data</h3><span class="agenda-count">8 slide</span></div>
                 <p>Mengelola banyak data dengan slice, map, struct, dan method.</p>
                 <div class="agenda-topics"><span>Array</span><span>Slice</span><span>Map</span><span>Struct</span></div>
                 <svg class="icon agenda-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <button class="agenda-card" data-goto="34" style="--accent:var(--violet);--accent-soft:rgba(167,139,250,.11)">
+              <button class="agenda-card" data-goto="35" style="--accent:var(--violet);--accent-soft:rgba(167,139,250,.11)">
                 <div class="agenda-top"><span class="agenda-num">04</span><h3>Level Berikutnya</h3><span class="agenda-count">9 slide</span></div>
                 <p>Pointer, error, interface, package, dan proyek CLI pertamamu.</p>
                 <div class="agenda-topics"><span>Pointer</span><span>Error</span><span>Interface</span><span>Package</span></div>
@@ -4680,8 +4710,37 @@ func main() {
         </div>
       </section>
 
+      <!-- Persiapan / setup -->
+      <section class="slide" id="setup" data-id="setup" data-title="Persiapan: Install Go" data-module="Intro" data-accent="cyan" data-number="02">
+        <div class="slide-inner">
+          <header class="slide-head">
+            <div class="kicker">Persiapan</div>
+            <h2 class="slide-title">Siapkan <span class="accent">alatnya</span> dulu.</h2>
+            <p class="slide-sub">Apa saja yang perlu diinstall untuk belajar Go di komputer sendiri, dan cara memasangnya. Pilih sistem operasimu.</p>
+          </header>
+          <div class="su-grid" id="suSlide">
+            <div>
+              <div class="su-os" role="group" aria-label="Sistem operasi"></div>
+              <ol class="su-steps"></ol>
+              <div class="su-foot">
+                <a class="btn btn-primary btn-sm" href="index.html#/setup" target="_blank" rel="noopener">Panduan lengkap di situs <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <span class="status-text">Klik perintah untuk menyalin.</span>
+              </div>
+            </div>
+            <aside>
+              <div class="su-need-list"></div>
+              <div class="su-verify"><pre><span class="p">$</span> go version
+<span class="o">go version go1.xx.x linux/amd64   ← angka versi &amp; OS bisa berbeda</span>
+<span class="p">$</span> go env GOPATH
+<span class="o">/home/kamu/go</span></pre></div>
+            </aside>
+          </div>
+          <script type="application/json" id="suData">{"lang": "Go", "title": "Panduan Setup Go", "lead": "Sebelum menulis program Go di komputermu sendiri, siapkan beberapa alat berikut. Pilih sistem operasimu, lalu ikuti langkahnya dari atas ke bawah. Totalnya sekitar 10–15 menit.", "needs": [{"icon": "🐹", "name": "Go (toolchain)", "level": "wajib", "why": "Berisi compiler dan perintah <code>go<\/code> untuk menjalankan, menguji, dan membangun program.", "url": "https://go.dev/dl/", "link": "go.dev/dl"}, {"icon": "⌨️", "name": "Terminal", "level": "wajib", "why": "Sudah ada di komputermu: <b>PowerShell<\/b> di Windows, aplikasi <b>Terminal<\/b> di macOS dan Linux. Semua perintah di panduan ini diketik di sini.", "url": "", "link": ""}, {"icon": "🧩", "name": "VS Code + ekstensi Go", "level": "disarankan", "why": "Editor gratis. Ekstensi <b>Go<\/b> (dari Go Team at Google) memberi pewarnaan, saran otomatis, dan perapian kode saat disimpan.", "url": "https://code.visualstudio.com/", "link": "code.visualstudio.com"}, {"icon": "🐍", "name": "Python 3", "level": "opsional", "why": "Hanya untuk menjalankan situs kelas ini di komputermu (perintah <code>python3 server.py<\/code>) supaya tombol <b>Jalankan<\/b> bekerja.", "url": "https://www.python.org/downloads/", "link": "python.org"}, {"icon": "🌿", "name": "Git", "level": "opsional", "why": "Menyimpan riwayat perubahan kode dan mengunduh proyek dari GitHub. Belum perlu di minggu pertama.", "url": "https://git-scm.com/downloads", "link": "git-scm.com"}], "os": {"windows": {"label": "Windows", "prompt": "PS>", "steps": [{"title": "Unduh installer", "html": "Buka <a href=\"https://go.dev/dl/\" target=\"_blank\" rel=\"noopener\">go.dev/dl<\/a> dan pilih file <b>.msi<\/b> untuk Windows. Umumnya <code>windows-amd64<\/code>; pilih <code>arm64<\/code> kalau laptopmu memakai prosesor ARM.", "short": "Unduh file <b>.msi<\/b> dari go.dev/dl", "cmds": []}, {"title": "Jalankan installer", "html": "Klik <b>Next<\/b> sampai selesai. Installer otomatis menambahkan Go ke PATH. Kalau kamu lebih suka memakai terminal, perintah <code>winget<\/code> di bawah melakukan hal yang sama.", "short": "Klik Next sampai selesai (PATH diatur otomatis)", "cmds": ["winget install --id GoLang.Go -e"]}, {"title": "Buka terminal baru lalu cek", "html": "Tutup semua jendela PowerShell (dan VS Code), lalu buka lagi supaya PATH yang baru terbaca. Ketik perintah di bawah; kalau muncul nomor versi, Go sudah siap.", "short": "Buka PowerShell <b>baru<\/b>, lalu cek versi", "cmds": ["go version"]}]}, "macos": {"label": "macOS", "prompt": "$", "steps": [{"title": "Unduh installer", "html": "Buka <a href=\"https://go.dev/dl/\" target=\"_blank\" rel=\"noopener\">go.dev/dl<\/a> dan pilih file <b>.pkg<\/b>: <code>darwin-arm64<\/code> untuk Mac M1/M2/M3/M4, <code>darwin-amd64<\/code> untuk Mac Intel. Pengguna Homebrew cukup menjalankan perintah di bawah.", "short": "Unduh <b>.pkg<\/b> dari go.dev/dl (atau Homebrew)", "cmds": ["brew install go"]}, {"title": "Jalankan installer", "html": "Buka file .pkg dan ikuti petunjuknya. Go terpasang di <code>/usr/local/go<\/code> dan PATH diatur otomatis.", "short": "Buka file .pkg, ikuti petunjuk", "cmds": []}, {"title": "Buka Terminal baru lalu cek", "html": "Tutup Terminal yang sedang terbuka, buka lagi, lalu cek versinya.", "short": "Buka Terminal <b>baru<\/b>, lalu cek versi", "cmds": ["go version"]}]}, "linux": {"label": "Linux", "prompt": "$", "steps": [{"title": "Unduh & ekstrak", "html": "Unduh file <b>.tar.gz<\/b> untuk Linux dari <a href=\"https://go.dev/dl/\" target=\"_blank\" rel=\"noopener\">go.dev/dl<\/a>, lalu jalankan perintah ini di folder unduhan. Perintah ini menghapus Go lama (kalau ada) lalu memasang yang baru di <code>/usr/local/go<\/code>.", "short": "Unduh <b>.tar.gz<\/b>, ekstrak ke /usr/local", "cmds": ["sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go*.linux-amd64.tar.gz"]}, {"title": "Tambahkan ke PATH", "html": "Supaya perintah <code>go<\/code> dikenali di mana saja, tambahkan foldernya ke PATH lalu muat ulang profil. <code>sudo apt install golang-go<\/code> juga bisa, tetapi versinya sering tertinggal.", "short": "Tambahkan /usr/local/go/bin ke PATH", "cmds": ["echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.profile", "source ~/.profile"]}, {"title": "Cek versi", "html": "Kalau muncul nomor versi, Go sudah siap dipakai.", "short": "Cek versi", "cmds": ["go version"]}]}}, "verify": [{"prompt": "$", "text": "go version"}, {"output": "go version go1.xx.x linux/amd64   ← angka versi & OS bisa berbeda"}, {"prompt": "$", "text": "go env GOPATH"}, {"output": "/home/kamu/go"}], "editor": ["Pasang <a href=\"https://code.visualstudio.com/\" target=\"_blank\" rel=\"noopener\">Visual Studio Code<\/a>.", "Buka menu <b>Extensions<\/b> (Ctrl/⌘ + Shift + X), cari <b>Go<\/b>, lalu pasang ekstensi dari <b>Go Team at Google<\/b>.", "Saat membuka file <code>.go<\/code> pertama kali, VS Code menawarkan alat tambahan (seperti <code>gopls<\/code>). Klik <b>Install All<\/b>.", "Pakai terminal bawaan VS Code lewat menu <b>Terminal → New Terminal<\/b> (Ctrl + `)."], "first": {"cmds": ["mkdir halo-go", "cd halo-go", "go mod init halo-go"], "file": "main.go", "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Halo, Gopher!\")\n}", "out": "Halo, Gopher!", "run": ["go run ."], "note": "<code>go mod init<\/code> cukup sekali per proyek. Ia membuat file <code>go.mod<\/code> yang menandai folder ini sebagai proyek Go."}, "site": {"path": "golang/", "html": "Situs kelas ini bisa dibuka langsung, tetapi tombol <b>Jalankan<\/b> butuh server kecil. Di folder kelas (yang berisi <code>server.py<\/code>), jalankan perintah di bawah lalu buka <code>http://localhost:8000/golang/<\/code>. Di Windows, ganti <code>python3<\/code> dengan <code>py<\/code>.", "need": "Runner Go mengirim kode ke Go Playground resmi, jadi butuh koneksi internet."}, "trouble": [{"q": "<code>go<\/code> is not recognized / <code>command not found: go<\/code>", "a": "Terminal lama belum membaca PATH yang baru. Tutup semua terminal dan VS Code, lalu buka lagi. Di Linux, pastikan baris <code>export PATH=...<\/code> sudah ada di <code>~/.profile<\/code>, lalu logout dan login lagi."}, {"q": "<code>go: go.mod file not found in current directory<\/code>", "a": "Kamu menjalankan <code>go run .<\/code> di folder yang belum menjadi proyek. Jalankan <code>go mod init nama-proyek<\/code> dulu, atau jalankan file langsung dengan <code>go run main.go<\/code>."}, {"q": "VS Code gagal memasang alat (gopls)", "a": "Pastikan <code>go version<\/code> berjalan di terminal VS Code. Setelah itu tekan Ctrl/⌘ + Shift + P, pilih <b>Go: Install/Update Tools<\/b>, centang semua, lalu OK."}, {"q": "Tombol Jalankan di situs kelas tidak bekerja", "a": "Buka situs lewat <code>python3 server.py<\/code> (bukan dengan klik dua kali file HTML), dan pastikan komputer terhubung ke internet."}]}</script>
+        </div>
+      </section>
+
       <!-- 02 — Why Go -->
-      <section class="slide" id="why" data-id="why" data-title="Kenapa Go?" data-module="Fondasi" data-accent="cyan" data-number="02">
+      <section class="slide" id="why" data-id="why" data-title="Kenapa Go?" data-module="Fondasi" data-accent="cyan" data-number="03">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4723,7 +4782,7 @@ Halo, Gopher!</div>
       </section>
 
       <!-- 03 — Hello World -->
-      <section class="slide" id="hello" data-id="hello" data-title="Program Pertama" data-module="Fondasi" data-accent="cyan" data-number="03">
+      <section class="slide" id="hello" data-id="hello" data-title="Program Pertama" data-module="Fondasi" data-accent="cyan" data-number="04">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4773,7 +4832,7 @@ func main() {
       </section>
 
       <!-- Deklarasi: var & := -->
-      <section class="slide" id="var-decl" data-id="var-decl" data-title="Deklarasi: var &amp; :=" data-module="Fondasi" data-accent="cyan" data-number="04">
+      <section class="slide" id="var-decl" data-id="var-decl" data-title="Deklarasi: var &amp; :=" data-module="Fondasi" data-accent="cyan" data-number="05">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4826,7 +4885,7 @@ fmt.Println(nama, kota, umur, a, b, x, y)</pre>
       </section>
 
       <!-- Zero Value & const -->
-      <section class="slide" id="zero-const" data-id="zero-const" data-title="Zero Value &amp; const" data-module="Fondasi" data-accent="cyan" data-number="05">
+      <section class="slide" id="zero-const" data-id="zero-const" data-title="Zero Value &amp; const" data-module="Fondasi" data-accent="cyan" data-number="06">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4882,7 +4941,7 @@ fmt.Println(pi, Rabu)</pre>
       </section>
 
       <!-- Tipe int -->
-      <section class="slide" id="t-int" data-id="t-int" data-title="Tipe int" data-module="Fondasi" data-accent="cyan" data-number="06">
+      <section class="slide" id="t-int" data-id="t-int" data-title="Tipe int" data-module="Fondasi" data-accent="cyan" data-number="07">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4936,7 +4995,7 @@ fmt.Println(kecil)   // 0</pre>
       </section>
 
       <!-- Tipe float64 -->
-      <section class="slide" id="t-float" data-id="t-float" data-title="Tipe float64" data-module="Fondasi" data-accent="cyan" data-number="07">
+      <section class="slide" id="t-float" data-id="t-float" data-title="Tipe float64" data-module="Fondasi" data-accent="cyan" data-number="08">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -4988,7 +5047,7 @@ fmt.Printf("%.1f\n", 10.0 / 4)</pre>
       </section>
 
       <!-- Tipe string -->
-      <section class="slide" id="t-string" data-id="t-string" data-title="Tipe string" data-module="Fondasi" data-accent="cyan" data-number="08">
+      <section class="slide" id="t-string" data-id="t-string" data-title="Tipe string" data-module="Fondasi" data-accent="cyan" data-number="09">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5042,7 +5101,7 @@ fmt.Println(string(nama[0])) // G</pre>
       </section>
 
       <!-- Tipe bool -->
-      <section class="slide" id="t-bool" data-id="t-bool" data-title="Tipe bool" data-module="Fondasi" data-accent="cyan" data-number="09">
+      <section class="slide" id="t-bool" data-id="t-bool" data-title="Tipe bool" data-module="Fondasi" data-accent="cyan" data-number="10">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5095,7 +5154,7 @@ fmt.Printf("%t\n", login)</pre>
       </section>
 
       <!-- Konversi Tipe -->
-      <section class="slide" id="t-convert" data-id="t-convert" data-title="Konversi Tipe" data-module="Fondasi" data-accent="cyan" data-number="10">
+      <section class="slide" id="t-convert" data-id="t-convert" data-title="Konversi Tipe" data-module="Fondasi" data-accent="cyan" data-number="11">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5148,7 +5207,7 @@ fmt.Println(teks, angka, err)</pre>
       </section>
 
       <!-- 11 — Variables -->
-      <section class="slide" id="variables" data-id="variables" data-title="Latihan: Pasangkan Nilai &amp; Tipe" data-module="Fondasi" data-accent="cyan" data-number="11">
+      <section class="slide" id="variables" data-id="variables" data-title="Latihan: Pasangkan Nilai &amp; Tipe" data-module="Fondasi" data-accent="cyan" data-number="12">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5220,7 +5279,7 @@ func main() {
       </section>
 
       <!-- 12 — Operators -->
-      <section class="slide" id="operators" data-id="operators" data-title="Operator Aritmatika" data-module="Fondasi" data-accent="cyan" data-number="12">
+      <section class="slide" id="operators" data-id="operators" data-title="Operator Aritmatika" data-module="Fondasi" data-accent="cyan" data-number="13">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5280,7 +5339,7 @@ a++                              // 18</pre>
       </section>
 
       <!-- Operator Perbandingan -->
-      <section class="slide" id="op-compare" data-id="op-compare" data-title="Operator Perbandingan" data-module="Fondasi" data-accent="cyan" data-number="13">
+      <section class="slide" id="op-compare" data-id="op-compare" data-title="Operator Perbandingan" data-module="Fondasi" data-accent="cyan" data-number="14">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5333,7 +5392,7 @@ fmt.Println("apel" &lt; "jeruk") // true</pre>
       </section>
 
       <!-- Operator Logika -->
-      <section class="slide" id="op-logic" data-id="op-logic" data-title="Operator Logika" data-module="Fondasi" data-accent="cyan" data-number="14">
+      <section class="slide" id="op-logic" data-id="op-logic" data-title="Operator Logika" data-module="Fondasi" data-accent="cyan" data-number="15">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5386,7 +5445,7 @@ fmt.Println(!bolehMasuk)// false</pre>
       </section>
 
       <!-- Input dari Terminal -->
-      <section class="slide" id="input-cli" data-id="input-cli" data-title="Input dari Terminal" data-module="Fondasi" data-accent="cyan" data-number="15">
+      <section class="slide" id="input-cli" data-id="input-cli" data-title="Input dari Terminal" data-module="Fondasi" data-accent="cyan" data-number="16">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">01 · Fondasi</div>
@@ -5442,7 +5501,7 @@ fmt.Println("Tahun depan:", umur+1)</pre>
       </section>
 
       <!-- 16 — Branching -->
-      <section class="slide" id="branching" data-id="branching" data-title="if / else if / else" data-module="Alur Program" data-accent="mint" data-number="16">
+      <section class="slide" id="branching" data-id="branching" data-title="if / else if / else" data-module="Alur Program" data-accent="mint" data-number="17">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5505,7 +5564,7 @@ if nilai &gt;= 90 {
       </section>
 
       <!-- if dengan Init Statement -->
-      <section class="slide" id="if-init" data-id="if-init" data-title="if dengan Init Statement" data-module="Alur Program" data-accent="mint" data-number="17">
+      <section class="slide" id="if-init" data-id="if-init" data-title="if dengan Init Statement" data-module="Alur Program" data-accent="mint" data-number="18">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5555,7 +5614,7 @@ if nilai &gt;= 90 {
       </section>
 
       <!-- switch -->
-      <section class="slide" id="switch" data-id="switch" data-title="switch" data-module="Alur Program" data-accent="mint" data-number="18">
+      <section class="slide" id="switch" data-id="switch" data-title="switch" data-module="Alur Program" data-accent="mint" data-number="19">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5616,7 +5675,7 @@ case nilai &gt;= 70:
       </section>
 
       <!-- 19 — Loops -->
-      <section class="slide" id="loops" data-id="loops" data-title="for Klasik" data-module="Alur Program" data-accent="mint" data-number="19">
+      <section class="slide" id="loops" data-id="loops" data-title="for Klasik" data-module="Alur Program" data-accent="mint" data-number="20">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5676,7 +5735,7 @@ fmt.Println("selesai:", total)</pre>
       </section>
 
       <!-- for Gaya while & Tak Hingga -->
-      <section class="slide" id="loop-while" data-id="loop-while" data-title="for Gaya while &amp; Tak Hingga" data-module="Alur Program" data-accent="mint" data-number="20">
+      <section class="slide" id="loop-while" data-id="loop-while" data-title="for Gaya while &amp; Tak Hingga" data-module="Alur Program" data-accent="mint" data-number="21">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5731,7 +5790,7 @@ for {
       </section>
 
       <!-- for range -->
-      <section class="slide" id="loop-range" data-id="loop-range" data-title="for range" data-module="Alur Program" data-accent="mint" data-number="21">
+      <section class="slide" id="loop-range" data-id="loop-range" data-title="for range" data-module="Alur Program" data-accent="mint" data-number="22">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5789,7 +5848,7 @@ for i := range 3 { // Go 1.22+
       </section>
 
       <!-- break & continue -->
-      <section class="slide" id="loop-control" data-id="loop-control" data-title="break &amp; continue" data-module="Alur Program" data-accent="mint" data-number="22">
+      <section class="slide" id="loop-control" data-id="loop-control" data-title="break &amp; continue" data-module="Alur Program" data-accent="mint" data-number="23">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5842,7 +5901,7 @@ for i := range 3 { // Go 1.22+
       </section>
 
       <!-- 23 — Functions -->
-      <section class="slide" id="functions" data-id="functions" data-title="Fungsi: Parameter &amp; Return" data-module="Alur Program" data-accent="mint" data-number="23">
+      <section class="slide" id="functions" data-id="functions" data-title="Fungsi: Parameter &amp; Return" data-module="Alur Program" data-accent="mint" data-number="24">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5910,7 +5969,7 @@ fmt.Println(tambah(8, 3), min, max)</pre>
       </section>
 
       <!-- Multiple Return -->
-      <section class="slide" id="fn-multi" data-id="fn-multi" data-title="Multiple Return" data-module="Alur Program" data-accent="mint" data-number="24">
+      <section class="slide" id="fn-multi" data-id="fn-multi" data-title="Multiple Return" data-module="Alur Program" data-accent="mint" data-number="25">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -5964,7 +6023,7 @@ fmt.Println(err)</pre>
       </section>
 
       <!-- defer -->
-      <section class="slide" id="fn-defer" data-id="fn-defer" data-title="defer" data-module="Alur Program" data-accent="mint" data-number="25">
+      <section class="slide" id="fn-defer" data-id="fn-defer" data-title="defer" data-module="Alur Program" data-accent="mint" data-number="26">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">02 · Alur Program</div>
@@ -6013,7 +6072,7 @@ fmt.Println(err)</pre>
       </section>
 
       <!-- Array -->
-      <section class="slide" id="array" data-id="array" data-title="Array" data-module="Struktur Data" data-accent="amber" data-number="26">
+      <section class="slide" id="array" data-id="array" data-title="Array" data-module="Struktur Data" data-accent="amber" data-number="27">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6067,7 +6126,7 @@ fmt.Println(len(hari))</pre>
       </section>
 
       <!-- 27 — Collections -->
-      <section class="slide" id="collections" data-id="collections" data-title="Slice &amp; append" data-module="Struktur Data" data-accent="amber" data-number="27">
+      <section class="slide" id="collections" data-id="collections" data-title="Slice &amp; append" data-module="Struktur Data" data-accent="amber" data-number="28">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6122,7 +6181,7 @@ fmt.Println(len(buah), cap(buah))</pre>
       </section>
 
       <!-- Slice: len, cap & Potongan -->
-      <section class="slide" id="slice-lencap" data-id="slice-lencap" data-title="Slice: len, cap &amp; Potongan" data-module="Struktur Data" data-accent="amber" data-number="28">
+      <section class="slide" id="slice-lencap" data-id="slice-lencap" data-title="Slice: len, cap &amp; Potongan" data-module="Struktur Data" data-accent="amber" data-number="29">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6179,7 +6238,7 @@ fmt.Println(len(p), cap(p)) // 2 4</pre>
       </section>
 
       <!-- Map -->
-      <section class="slide" id="map" data-id="map" data-title="Map" data-module="Struktur Data" data-accent="amber" data-number="29">
+      <section class="slide" id="map" data-id="map" data-title="Map" data-module="Struktur Data" data-accent="amber" data-number="30">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6236,7 +6295,7 @@ for k, v := range stok {
       </section>
 
       <!-- Map: Cek Key (comma-ok) -->
-      <section class="slide" id="map-ok" data-id="map-ok" data-title="Map: Cek Key (comma-ok)" data-module="Struktur Data" data-accent="amber" data-number="30">
+      <section class="slide" id="map-ok" data-id="map-ok" data-title="Map: Cek Key (comma-ok)" data-module="Struktur Data" data-accent="amber" data-number="31">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6290,7 +6349,7 @@ if qty, ok := stok["mangga"]; !ok {
       </section>
 
       <!-- Struct -->
-      <section class="slide" id="struct-basic" data-id="struct-basic" data-title="Struct" data-module="Struktur Data" data-accent="amber" data-number="31">
+      <section class="slide" id="struct-basic" data-id="struct-basic" data-title="Struct" data-module="Struktur Data" data-accent="amber" data-number="32">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6346,7 +6405,7 @@ fmt.Printf("%+v\n", kosong)</pre>
       </section>
 
       <!-- 32 — Structs -->
-      <section class="slide" id="structs" data-id="structs" data-title="Method pada Struct" data-module="Struktur Data" data-accent="amber" data-number="32">
+      <section class="slide" id="structs" data-id="structs" data-title="Method pada Struct" data-module="Struktur Data" data-accent="amber" data-number="33">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6411,7 +6470,7 @@ fmt.Println(m.Perkenalan())</pre>
       </section>
 
       <!-- Embedding Struct -->
-      <section class="slide" id="embedding" data-id="embedding" data-title="Embedding Struct" data-module="Struktur Data" data-accent="amber" data-number="33">
+      <section class="slide" id="embedding" data-id="embedding" data-title="Embedding Struct" data-module="Struktur Data" data-accent="amber" data-number="34">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">03 · Struktur Data</div>
@@ -6468,7 +6527,7 @@ fmt.Println(k.Salam())</pre>
       </section>
 
       <!-- 34 — Pointer & Error -->
-      <section class="slide" id="pointers" data-id="pointers" data-title="Pointer" data-module="Level Berikutnya" data-accent="violet" data-number="34">
+      <section class="slide" id="pointers" data-id="pointers" data-title="Pointer" data-module="Level Berikutnya" data-accent="violet" data-number="35">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6527,7 +6586,7 @@ fmt.Println(n) // 99</pre>
       </section>
 
       <!-- Error: if err != nil -->
-      <section class="slide" id="error-basic" data-id="error-basic" data-title="Error: if err != nil" data-module="Level Berikutnya" data-accent="violet" data-number="35">
+      <section class="slide" id="error-basic" data-id="error-basic" data-title="Error: if err != nil" data-module="Level Berikutnya" data-accent="violet" data-number="36">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6583,7 +6642,7 @@ fmt.Println(hasil)</pre>
       </section>
 
       <!-- errors.New, Is & Wrap -->
-      <section class="slide" id="error-wrap" data-id="error-wrap" data-title="errors.New, Is &amp; Wrap" data-module="Level Berikutnya" data-accent="violet" data-number="36">
+      <section class="slide" id="error-wrap" data-id="error-wrap" data-title="errors.New, Is &amp; Wrap" data-module="Level Berikutnya" data-accent="violet" data-number="37">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6635,7 +6694,7 @@ fmt.Println(errors.Is(err, ErrKosong))</pre>
       </section>
 
       <!-- panic & recover -->
-      <section class="slide" id="panic" data-id="panic" data-title="panic &amp; recover" data-module="Level Berikutnya" data-accent="violet" data-number="37">
+      <section class="slide" id="panic" data-id="panic" data-title="panic &amp; recover" data-module="Level Berikutnya" data-accent="violet" data-number="38">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6690,7 +6749,7 @@ fmt.Println("program lanjut")</pre>
       </section>
 
       <!-- 38 — Interfaces -->
-      <section class="slide" id="interfaces" data-id="interfaces" data-title="Interface" data-module="Level Berikutnya" data-accent="violet" data-number="38">
+      <section class="slide" id="interfaces" data-id="interfaces" data-title="Interface" data-module="Level Berikutnya" data-accent="violet" data-number="39">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6753,7 +6812,7 @@ cetak(Persegi{4})</pre>
       </section>
 
       <!-- Interface Kosong & Type Assertion -->
-      <section class="slide" id="iface-any" data-id="iface-any" data-title="Interface Kosong &amp; Type Assertion" data-module="Level Berikutnya" data-accent="violet" data-number="39">
+      <section class="slide" id="iface-any" data-id="iface-any" data-title="Interface Kosong &amp; Type Assertion" data-module="Level Berikutnya" data-accent="violet" data-number="40">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6811,7 +6870,7 @@ fmt.Println(jenis(3.5))</pre>
       </section>
 
       <!-- 40 — Packages -->
-      <section class="slide" id="packages" data-id="packages" data-title="Package & Modul" data-module="Level Berikutnya" data-accent="violet" data-number="40">
+      <section class="slide" id="packages" data-id="packages" data-title="Package & Modul" data-module="Level Berikutnya" data-accent="violet" data-number="41">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6881,7 +6940,7 @@ func main() {
       </section>
 
       <!-- Exported vs Unexported -->
-      <section class="slide" id="pkg-export" data-id="pkg-export" data-title="Exported vs Unexported" data-module="Level Berikutnya" data-accent="violet" data-number="41">
+      <section class="slide" id="pkg-export" data-id="pkg-export" data-title="Exported vs Unexported" data-module="Level Berikutnya" data-accent="violet" data-number="42">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -6940,7 +6999,7 @@ func validasi(n int) int { // privat
       </section>
 
       <!-- 42 — Mini Project -->
-      <section class="slide" id="project" data-id="project" data-title="Proyek Mini CLI" data-module="Level Berikutnya" data-accent="violet" data-number="42">
+      <section class="slide" id="project" data-id="project" data-title="Proyek Mini CLI" data-module="Level Berikutnya" data-accent="violet" data-number="43">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">04 · Level Berikutnya</div>
@@ -7004,7 +7063,7 @@ case "4":
       </section>
 
       <!-- 43 — Final Quiz -->
-      <section class="slide" id="quiz" data-id="quiz" data-title="Uji Pemahaman" data-module="Quiz" data-accent="amber" data-number="43">
+      <section class="slide" id="quiz" data-id="quiz" data-title="Uji Pemahaman" data-module="Quiz" data-accent="amber" data-number="44">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">Cek pemahaman</div>
@@ -7033,7 +7092,7 @@ case "4":
                 <p id="resultCopy">Ulangi kapan saja atau lanjut ke rangkuman.</p>
                 <div class="quiz-result-actions">
                   <button class="btn btn-secondary btn-sm" id="quizRestart"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Ulangi kuis</button>
-                  <button class="btn btn-primary btn-sm" data-goto="44">Lihat rangkuman <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button class="btn btn-primary btn-sm" data-goto="45">Lihat rangkuman <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </div>
             </div>
@@ -7042,7 +7101,7 @@ case "4":
       </section>
 
       <!-- 44 — Recap -->
-      <section class="slide" id="recap" data-id="recap" data-title="Rangkuman & Langkah Berikutnya" data-module="Penutup" data-accent="cyan" data-number="44">
+      <section class="slide" id="recap" data-id="recap" data-title="Rangkuman & Langkah Berikutnya" data-module="Penutup" data-accent="cyan" data-number="45">
         <div class="slide-inner">
           <header class="slide-head">
             <div class="kicker">Penutup</div>
@@ -7232,6 +7291,7 @@ case "4":
       const LS_BEST = "gopherlab.deck.bestScore";
 
       const NOTES = {
+        "setup": `<p><strong>Persiapan:</strong> tanyakan siapa yang sudah memasang Go. Yang belum bisa mengikuti langkah sesuai sistem operasinya, atau memakai playground dulu.</p><p>Tunjukkan cara mengecek instalasi: <code>go version</code>. Panduan lengkap dan solusi masalah ada di situs (tombol di slide).</p>`,
         "var-decl": `<p><strong>Dua cara:</strong> tunjukkan var dan :=. Tekankan := hanya di dalam fungsi dan tipe ditebak dari nilai.</p>`,
         "zero-const": `<p><strong>Zero Value & const:</strong> jelaskan konsep ini lalu minta audiens menebak output sebelum kamu tunjukkan hasilnya.</p>`,
         "t-int": `<p><strong>Tipe int:</strong> jelaskan konsep ini lalu minta audiens menebak output sebelum kamu tunjukkan hasilnya.</p>`,
@@ -10113,6 +10173,32 @@ window.__compiling = function (el, ...btns) {
     setTimeout(() => { clearInterval(iv); show(steps.length - 1, 100); chips.forEach((c) => (c.className = "done")); setTimeout(() => { btns.forEach((b) => b && b.classList.remove("busy")); res(); }, 260); }, wait);
   });
 };
+</script>
+<script>
+(() => {
+  "use strict";
+  const box = document.getElementById("suSlide"); if (!box) return;
+  const S = JSON.parse(document.getElementById("suData").textContent);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
+  let os = localStorage.getItem("anharlab.setup.os") || (p.includes("win") ? "windows" : p.includes("mac") ? "macos" : "linux");
+  const LSK = "anharlab.setup." + S.lang.toLowerCase(); let done = {};
+  try { done = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch {}
+  const osBar = box.querySelector(".su-os"), steps = box.querySelector(".su-steps"), needs = box.querySelector(".su-need-list");
+  osBar.innerHTML = Object.entries(S.os).map(([k, v]) => `<button type="button" class="seg-btn" data-os="${k}">${esc(v.label)}</button>`).join("") + "<small>otomatis sesuai komputer</small>";
+  function draw() {
+    const o = S.os[os] || S.os.linux;
+    osBar.querySelectorAll("[data-os]").forEach((b) => b.classList.toggle("active", b.dataset.os === os));
+    steps.innerHTML = o.steps.map((st) => `<li><b>${st.short}</b>${st.cmds.length ? `<div class="su-cmds">${st.cmds.map((c) => `<button type="button" class="su-cmd" data-copy="${esc(c)}" title="Klik untuk menyalin"><b>${esc(o.prompt)}</b><span>${esc(c)}</span><i>salin</i></button>`).join("")}</div>` : ""}</li>`).join("");
+    needs.innerHTML = S.needs.map((n, i) => `<button type="button" class="su-need${done[i] ? " on" : ""}" data-need="${i}"><span class="ic">${n.icon}</span><span><strong>${esc(n.name)}</strong><small>${n.why.replace(/<[^>]+>/g, "").split(". ")[0].replace(/\.$/, "")}.</small></span><span class="lv ${n.level}">${n.level}</span></button>`).join("");
+  }
+  box.addEventListener("click", (e) => {
+    const ob = e.target.closest("[data-os]"); if (ob) { os = ob.dataset.os; localStorage.setItem("anharlab.setup.os", os); draw(); return; }
+    const nb = e.target.closest("[data-need]"); if (nb) { done[nb.dataset.need] = !done[nb.dataset.need]; localStorage.setItem(LSK, JSON.stringify(done)); draw(); return; }
+    const cb = e.target.closest("[data-copy]"); if (cb) { navigator.clipboard?.writeText(cb.dataset.copy); cb.classList.add("done"); cb.querySelector("i").textContent = "tersalin ✓"; setTimeout(() => { cb.classList.remove("done"); cb.querySelector("i").textContent = "salin"; }, 1200); }
+  });
+  draw();
+})();
 </script>
 </body>
 </html>

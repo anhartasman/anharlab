@@ -39,6 +39,7 @@
 
   const ICONS = {
     home: '<path d="M3 10.4 12 3l9 7.4"/><path d="M5.5 9.2V21h13V9.2"/><path d="M9.5 21v-6h5v6"/>',
+    setup: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1l-5.8 5.8a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.5-.5-2.3 2.6-2.6Z"/>',
     terminal: '<rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/>',
     presentation: '<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v4M8 21h8M9.5 7.5l4 2.5-4 2.5V7.5Z"/>',
     lab: '<path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.6A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.4L14 9.2V3"/><path d="M7.4 15h9.2"/>',
@@ -351,6 +352,7 @@
     if (primary) {
       const items = [
         { id: "home", label: "Beranda", icon: "home", url: "#/" },
+        { id: "setup", label: "Panduan Setup", icon: "setup", url: "#/setup" },
         { id: "playground", label: "Playground", icon: "terminal", url: "#/playground" },
         { id: "latihan", label: "Latihan", icon: "lab", url: "#/latihan", badge: `${Math.max(TOTAL_CHALLENGES - state.challenges.length, 0)}` },
         { id: "cheatsheet", label: "Cheatsheet", icon: "bookOpen", url: "#/cheatsheet" },
@@ -447,6 +449,8 @@
       parts = [{ label: "Beranda", url: "#/" }, { label: "Latihan", current: true }];
     } else if (route.page === "cheatsheet") {
       parts = [{ label: "Beranda", url: "#/" }, { label: "Cheatsheet", current: true }];
+    } else if (route.page === "setup") {
+      parts = [{ label: "Beranda", url: "#/" }, { label: "Panduan Setup", current: true }];
     } else {
       parts = [{ label: "Beranda", url: "#/" }, { label: "Tidak ditemukan", current: true }];
     }
@@ -484,6 +488,7 @@
     if (parts[0] === "playground") return { page: "playground", query };
     if (parts[0] === "latihan") return { page: "latihan", query };
     if (parts[0] === "cheatsheet") return { page: "cheatsheet", query };
+    if (parts[0] === "setup") return { page: "setup", query };
     return { page: "notfound", query };
   }
 
@@ -506,6 +511,7 @@
     else if (currentRoute.page === "playground") renderPlayground(currentRoute.query);
     else if (currentRoute.page === "latihan") renderLab();
     else if (currentRoute.page === "cheatsheet") renderCheatsheet();
+    else if (currentRoute.page === "setup") renderSetup();
     else renderNotFound();
 
     updateBreadcrumb(currentRoute);
@@ -550,6 +556,7 @@ func main() {
           <div class="hero-actions">
             <a class="btn btn-primary" href="#/lesson/${resume.id}">${icon(count > 0 ? "play" : "compass")} ${resumeLabel}</a>
             <a class="btn btn-secondary" href="#/playground">${icon("terminal")} Coba playground</a>
+            <a class="btn btn-ghost" href="#/setup">${icon("setup")} Panduan setup</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat"><strong>${TOTAL_LESSONS}</strong><span>Materi</span></div>
@@ -1847,6 +1854,151 @@ func main() {
     </div>`;
 
     setDocumentMeta("Cheatsheet Go — GopherLab", "Referensi sintaks Go lengkap untuk pemula: variabel, fungsi, slice, struct, error, dan perintah go.");
+  }
+
+  /* ------------------------------------------------------------------------
+     Panduan setup (#/setup) — isi dari assets/setup.js (window.SETUP)
+     ------------------------------------------------------------------------ */
+
+  function detectOS() {
+    const p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
+    if (p.includes("win")) return "windows";
+    if (p.includes("mac") || p.includes("iphone") || p.includes("ipad")) return "macos";
+    return "linux";
+  }
+
+  function setupCmds(cmds, prompt, title) {
+    if (!cmds || !cmds.length) return "";
+    return `<div class="terminal-block su-term">
+      <div class="terminal-bar">${icon("terminal")} ${esc(title || "Terminal")}</div>
+      <div class="terminal-body">${cmds
+        .map((c) => `<div class="term-line su-cmd"><span class="term-prompt">${esc(prompt)}</span><span class="term-cmd">${esc(c)}</span><button type="button" class="su-copy" data-su-copy="${esc(c)}" aria-label="Salin perintah">${icon("copy")}</button></div>`)
+        .join("")}</div>
+    </div>`;
+  }
+
+  function renderSetup() {
+    const S = window.SETUP;
+    if (!S) { renderNotFound(); return; }
+    const LSK = "anharlab.setup." + S.lang.toLowerCase();
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch {}
+    let os = localStorage.getItem("anharlab.setup.os") || detectOS();
+    const LEVEL = { wajib: "Wajib", disarankan: "Disarankan", opsional: "Opsional" };
+    const first = S.first;
+
+    app.innerHTML = `<div class="page setup-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <div class="eyebrow">Persiapan</div>
+          <h1>${esc(S.title)}.</h1>
+          <p>${S.lead}</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn-secondary btn-sm" href="#/lesson/setup">${icon("book")} Materi: program pertama</a>
+          <a class="btn btn-ghost btn-sm" href="#/playground">${icon("terminal")} Playground online</a>
+        </div>
+      </div>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">1</span><h2>Yang perlu diinstall</h2><span class="su-progress" id="suProgress"></span></div>
+        <div class="su-needs">
+          ${S.needs
+            .map(
+              (n, i) => `<label class="su-need lvl-${n.level}">
+                <input type="checkbox" data-su-need="${i}" ${done[i] ? "checked" : ""}>
+                <span class="su-need-ic">${n.icon}</span>
+                <span class="su-need-body">
+                  <span class="su-need-top"><strong>${esc(n.name)}</strong><span class="su-tag">${LEVEL[n.level] || n.level}</span></span>
+                  <span class="su-need-why">${n.why}</span>
+                  ${n.url ? `<a class="su-link" href="${n.url}" target="_blank" rel="noopener">${icon("external")} ${esc(n.link)}</a>` : ""}
+                </span>
+                <span class="su-check" aria-hidden="true">${icon("check")}</span>
+              </label>`
+            )
+            .join("")}
+        </div>
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">2</span><h2>Pasang ${esc(S.lang)}</h2></div>
+        <div class="su-os" role="tablist" aria-label="Sistem operasi">
+          ${Object.entries(S.os).map(([k, v]) => `<button type="button" role="tab" class="su-os-btn" data-su-os="${k}">${esc(v.label)}</button>`).join("")}
+          <span class="su-os-hint">dipilih otomatis sesuai komputermu</span>
+        </div>
+        <ol class="su-steps" id="suSteps"></ol>
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">3</span><h2>Cek hasilnya</h2></div>
+        <p>Kalau semua perintah di bawah menampilkan nomor versi (bukan pesan error), instalasimu berhasil.</p>
+        ${renderBlock({ t: "terminal", title: "Terminal", lines: S.verify })}
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">4</span><h2>Siapkan editor</h2></div>
+        <ol class="su-list">${S.editor.map((x) => `<li>${x}</li>`).join("")}</ol>
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">5</span><h2>Program pertama di komputermu</h2></div>
+        <p>Buat folder proyek, lalu buat file <code>${esc(first.file)}</code> di dalamnya.</p>
+        ${setupCmds(first.cmds, "$", "Terminal")}
+        ${renderBlock({ t: "code", file: first.file, code: first.code, out: first.out })}
+        <p>Jalankan dari folder yang sama:</p>
+        ${setupCmds(first.run, "$", "Terminal")}
+        <div class="callout tip"><p>${first.note}</p></div>
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">6</span><h2>Menjalankan situs kelas ini secara lokal</h2></div>
+        <p>${S.site.html}</p>
+        ${setupCmds(["python3 server.py"], "$", "Terminal · folder kelas")}
+        <div class="callout info"><p>${S.site.need}</p></div>
+      </section>
+
+      <section class="su-section">
+        <div class="su-h"><span class="su-num">?</span><h2>Kalau ada masalah</h2></div>
+        <div class="su-trouble">
+          ${S.trouble.map((t) => `<details class="su-q"><summary>${t.q}</summary><p>${t.a}</p></details>`).join("")}
+        </div>
+      </section>
+
+      <div class="lab-tip">
+        ${icon("spark")}
+        <div><strong>Belum bisa memasang apa pun?</strong> Tidak apa-apa. Semua materi bisa dicoba dulu di <a href="#/playground">Playground</a>, lalu pasang alatnya saat kamu siap.</div>
+      </div>
+    </div>`;
+
+    function drawSteps() {
+      const o = S.os[os] || S.os.linux;
+      $$("[data-su-os]").forEach((b) => { const on = b.dataset.suOs === os; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+      $("#suSteps").innerHTML = o.steps
+        .map((st) => `<li class="su-step"><h3>${esc(st.title)}</h3><p>${st.html}</p>${setupCmds(st.cmds, o.prompt, o.label === "Windows" ? "PowerShell" : "Terminal")}</li>`)
+        .join("");
+    }
+    function drawProgress() {
+      const req = S.needs.map((n, i) => [n, i]).filter(([n]) => n.level === "wajib");
+      const ok = req.filter(([, i]) => done[i]).length;
+      const el = $("#suProgress");
+      el.textContent = ok === req.length ? "✓ alat wajib siap" : `${ok} dari ${req.length} alat wajib siap`;
+      el.classList.toggle("ok", ok === req.length);
+    }
+    app.querySelector(".su-os").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-su-os]"); if (!b) return;
+      os = b.dataset.suOs; localStorage.setItem("anharlab.setup.os", os); drawSteps();
+    });
+    app.querySelector(".su-needs").addEventListener("change", (e) => {
+      const c = e.target.closest("[data-su-need]"); if (!c) return;
+      done[c.dataset.suNeed] = c.checked; localStorage.setItem(LSK, JSON.stringify(done)); drawProgress();
+    });
+    app.querySelector(".setup-page").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-su-copy]"); if (!b) return;
+      navigator.clipboard?.writeText(b.dataset.suCopy);
+      b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 1200);
+    });
+    drawSteps(); drawProgress();
+    setDocumentMeta(`${S.title} — Anhar Lab`, `Cara memasang ${S.lang} di Windows, macOS, dan Linux: apa saja yang perlu diinstall, cara mengecek, dan solusi masalah umum.`);
   }
 
   function renderNotFound() {
