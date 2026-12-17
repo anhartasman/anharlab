@@ -546,7 +546,7 @@ func main() {
         <div class="hero-copy">
           <div class="hero-badge"><span class="badge-icon">${icon("spark")}</span> Kursus interaktif · 100% bahasa Indonesia</div>
           <h1>Belajar <span class="gradient-text">Go</span>.<br>Dari nol, sampai <span class="underline-art">bisa.</span></h1>
-          <p class="hero-lead">Kuasai bahasa yang menjalankan Docker, Kubernetes, dan ribuan layanan modern. <strong>13 materi terstruktur, kuis interaktif, dan playground Go asli</strong> — tanpa perlu pengalaman coding sebelumnya.</p>
+          <p class="hero-lead">Pelajari bahasa yang dipakai untuk membuat Docker, Kubernetes, dan ribuan layanan modern lainnya. <strong>13 materi terstruktur, kuis interaktif, dan playground Go asli</strong> — tanpa perlu pengalaman coding sebelumnya.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#/lesson/${resume.id}">${icon(count > 0 ? "play" : "compass")} ${resumeLabel}</a>
             <a class="btn btn-secondary" href="#/playground">${icon("terminal")} Coba playground</a>
@@ -596,8 +596,8 @@ func main() {
         <div class="section-head">
           <div>
             <div class="eyebrow">Peta perjalanan</div>
-            <h2>Empat modul. Satu fondasi Go yang kuat.</h2>
-            <p>Materi disusun berurutan, masing-masing dengan contoh kode, kuis, dan latihan agar konsep benar-benar menempel.</p>
+            <h2>Empat modul untuk dasar Go yang kuat.</h2>
+            <p>Materi disusun berurutan. Setiap materi dilengkapi contoh kode, kuis, dan latihan supaya konsepnya benar-benar dipahami.</p>
           </div>
           ${count > 0 ? `<a class="link-arrow" href="#/lesson/${resume.id}">${count === TOTAL_LESSONS ? "Ulangi materi" : "Lanjut belajar"} ${icon("arrowRight")}</a>` : ""}
         </div>
@@ -610,30 +610,30 @@ func main() {
         <div class="section-head">
           <div>
             <div class="eyebrow">Kenapa Go?</div>
-            <h2>Dibuat untuk kode yang bertahan lama.</h2>
-            <p>Sedikit aturan, tooling lengkap, dan performa yang konsisten. Itulah alasan Go betah di produksi.</p>
+            <h2>Kenapa banyak perusahaan memakai Go?</h2>
+            <p>Aturannya sedikit, peralatannya lengkap, dan performanya stabil. Karena itu Go banyak dipakai untuk aplikasi yang berjalan di server sungguhan.</p>
           </div>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
             <div class="feature-icon">${icon("bolt")}</div>
-            <h3>Kompilasi kilat</h3>
-            <p>Siklus tulis–jalankan terasa instan. Kamu lebih banyak berkarya, lebih sedikit menunggu.</p>
+            <h3>Kompilasi cepat</h3>
+            <p>Dari selesai menulis sampai program berjalan hanya butuh sebentar. Waktumu lebih banyak dipakai untuk membuat, bukan menunggu.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon">${icon("route")}</div>
-            <h3>Konkurensi wajar</h3>
-            <p>Goroutine dan channel membuat pekerjaan paralel bisa dibaca manusia, bukan hanya mesin.</p>
+            <h3>Konkurensi yang mudah</h3>
+            <p>Dengan goroutine dan channel, kode yang menjalankan banyak pekerjaan sekaligus tetap mudah ditulis dan dibaca.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon">${icon("shield")}</div>
-            <h3>Sedikit kejutan</h3>
-            <p>Satu cara format, error eksplisit, tanpa warisan rumit. Kode orang lain terasa familiar.</p>
+            <h3>Mudah dipahami</h3>
+            <p>Gaya penulisannya seragam, error ditangani secara terang-terangan, dan tidak ada inheritance yang rumit. Kode orang lain pun mudah diikuti.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon">${icon("box")}</div>
             <h3>Satu binary</h3>
-            <p>Build sekali, jalankan di mana saja. Deploy jadi urusan menyalin satu file, bukan memasang runtime.</p>
+            <p>Hasil build berupa satu file yang bisa langsung dijalankan. Untuk deploy, cukup salin file itu tanpa memasang runtime tambahan.</p>
           </article>
         </div>
       </section>

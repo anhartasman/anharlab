@@ -36,27 +36,27 @@ window.DATA = {
       module: "fondasi",
       order: 1,
       title: "Kenapa Belajar Go?",
-      subtitle: "Mengenal bahasa yang cepat, sederhana, dan dipakai oleh infrastruktur internet modern.",
+      subtitle: "Mengenal bahasa yang cepat, sederhana, dan banyak dipakai di balik layanan internet saat ini.",
       duration: 7,
       level: "Pemula",
       goals: [
-        "Memahami apa itu Go dan masalah apa yang ingin dipecahkannya",
+        "Memahami apa itu Go dan masalah apa yang ingin diselesaikannya",
         "Mengenali 4 ciri utama Go: cepat, sederhana, konkuren, dan tooling lengkap",
-        "Tahu jalur belajar yang akan kita tempuh bersama"
+        "Mengetahui urutan materi yang akan kita pelajari"
       ],
       blocks: [
         {
           t: "lead",
-          html: "Go — sering disebut <strong>Golang</strong> — adalah bahasa pemrograman buatan Google yang dirancang agar mudah dibaca, cepat dikompilasi, dan kuat untuk pekerjaan modern seperti API, CLI, cloud, dan layanan jaringan."
+          html: "Go — sering disebut <strong>Golang</strong> — adalah bahasa pemrograman buatan Google yang dirancang supaya mudah dibaca, cepat dikompilasi, dan andal untuk membuat API, aplikasi CLI, layanan cloud, dan jaringan."
         },
         { t: "h2", text: "Apa itu Go, sebenarnya?" },
         {
           t: "p",
-          html: "Go pertama kali diperkenalkan tahun 2009 oleh Robert Griesemer, Rob Pike, dan Ken Thompson. Frustrasi dengan bahasa yang lambat dikompilasi dan terlalu rumit, mereka membuat bahasa dengan aturan yang sedikit, sintaks yang bersih, dan hasil kompilasi berupa <strong>satu file binary</strong> tanpa runtime eksternal."
+          html: "Go pertama kali diperkenalkan tahun 2009 oleh Robert Griesemer, Rob Pike, dan Ken Thompson. Mereka jenuh dengan bahasa yang lama dikompilasi dan terlalu rumit, lalu membuat bahasa baru dengan aturan yang sedikit, sintaks yang rapi, dan hasil kompilasi berupa <strong>satu file binary</strong> yang bisa langsung dijalankan tanpa runtime tambahan."
         },
         {
           t: "p",
-          html: "Go adalah bahasa <em>compiled</em> dan <em>strongly typed</em>. Artinya kode diperiksa sebelum dijalankan, dan setiap variabel punya tipe yang jelas. Ini terdengar ketat, tetapi justru membantu menangkap banyak kesalahan lebih awal."
+          html: "Go adalah bahasa <em>compiled</em> dan <em>strongly typed</em>. Artinya kode diperiksa sebelum dijalankan, dan setiap variabel punya tipe yang jelas. Kedengarannya ketat, tetapi justru karena itu banyak kesalahan sudah ketahuan sebelum program dijalankan."
         },
         {
           t: "code",
@@ -72,17 +72,17 @@ func main() {
         },
         {
           t: "p",
-          html: "Program di atas sudah menunjukkan hampir semua upacara yang dibutuhkan program Go paling kecil: sebuah <code>package</code>, satu <code>import</code>, dan fungsi <code>main</code> sebagai pintu masuk."
+          html: "Program di atas sudah berisi semua bagian wajib untuk program Go yang paling sederhana: sebuah <code>package</code>, satu <code>import</code>, dan fungsi <code>main</code> sebagai titik awal program."
         },
         { t: "h2", text: "Empat hal yang membuat Go terasa berbeda" },
         {
           t: "list",
           style: "feature",
           items: [
-            "<strong>Kompilasi super cepat.</strong> Proyek besar tetap terasa ringan. Siklus tulis–jalankan tidak membuatmu menunggu.",
-            "<strong>Sederhana dengan sengaja.</strong> Hanya satu kata kunci perulangan: <code>for</code>. Tidak ada kelas, warisan, atau keajaiban tersembunyi.",
-            "<strong>Konkurensi kelas satu.</strong> <code>goroutine</code> dan <code>channel</code> membuat pekerjaan paralel terasa wajar, bukan fitur tambahan.",
-            "<strong>Tooling bawaan.</strong> Format, test, dokumentasi, dependency, dan profiling tersedia lewat satu perintah <code>go</code>."
+            "<strong>Kompilasi sangat cepat.</strong> Proyek besar pun tetap cepat dikompilasi, jadi kamu tidak lama menunggu setiap kali mencoba kode.",
+            "<strong>Sengaja dibuat sederhana.</strong> Hanya ada satu kata kunci perulangan: <code>for</code>. Tidak ada class, inheritance, atau perilaku tersembunyi yang membingungkan.",
+            "<strong>Konkurensi sudah bawaan.</strong> Dengan <code>goroutine</code> dan <code>channel</code>, menjalankan banyak pekerjaan sekaligus terasa alami karena sudah jadi bagian dari bahasanya.",
+            "<strong>Peralatan bawaan.</strong> Merapikan kode, testing, dokumentasi, mengelola dependency, dan profiling cukup lewat satu perintah <code>go</code>."
           ]
         },
         { t: "h2", text: "Di mana Go dipakai?" },
@@ -99,13 +99,13 @@ func main() {
         {
           t: "note",
           kind: "info",
-          title: "Go bukan obat segala penyakit",
-          html: "Untuk aplikasi frontend, Go bukan pilihan utama. Untuk ilmu data dan machine learning, ekosistem Python masih jauh lebih kaya. Go bersinar di backend, infrastruktur, CLI, dan sistem yang butuh performa serta kesederhanaan."
+          title: "Go tidak cocok untuk semua hal",
+          html: "Untuk aplikasi frontend, Go bukan pilihan utama. Untuk ilmu data dan machine learning, ekosistem Python masih jauh lebih kaya. Go paling unggul untuk backend, infrastruktur, CLI, dan sistem yang butuh performa tinggi tetapi tetap sederhana."
         },
-        { t: "h2", text: "Peta perjalanan kita" },
+        { t: "h2", text: "Urutan materi kita" },
         {
           t: "p",
-          html: "Kursus ini disusun bertahap. Kita mulai dari nol, lalu naik perlahan sampai kamu bisa membangun program CLI utuh dengan struct, error handling, dan interface."
+          html: "Kursus ini disusun bertahap. Kita mulai dari nol, lalu naik sedikit demi sedikit sampai kamu bisa membuat program CLI utuh dengan struct, error handling, dan interface."
         },
         {
           t: "list",
@@ -119,8 +119,8 @@ func main() {
         },
         {
           t: "tip",
-          title: "Cara paling efektif memakai kursus ini",
-          html: "Baca sedikit, ketik ulang contohnya, lalu ubah satu hal dan prediksi hasilnya. Jangan hanya menyalin. Rasa penasaran saat <em>“apa yang terjadi kalau…”</em> adalah tempat belajar yang sebenarnya."
+          title: "Cara belajar yang paling efektif",
+          html: "Baca sedikit, ketik ulang contohnya, lalu ubah satu bagian dan tebak hasilnya sebelum dijalankan. Jangan cuma menyalin. Justru saat kamu penasaran <em>“kalau ini diubah, apa yang terjadi?”</em>, di situlah kamu paling banyak belajar."
         },
         {
           t: "quiz",
@@ -288,7 +288,7 @@ func main() {
         {
           t: "tip",
           title: "Biasakan membaca pesan error",
-          html: "Kompiler Go terkenal informatif. Saat ada error, baca barisnya, lihat nomor kolomnya, lalu perbaiki satu per satu. Jangan panik: error adalah teman belajar."
+          html: "Pesan error dari kompiler Go biasanya jelas. Saat ada error, baca barisnya, lihat nomor kolomnya, lalu perbaiki satu per satu. Tidak perlu panik, error justru membantumu belajar."
         },
         {
           t: "quiz",
@@ -440,7 +440,7 @@ func main() {
         {
           t: "warning",
           title: "Hati-hati membandingkan tipe berbeda",
-          html: "<code>int</code> dan <code>int64</code> adalah tipe berbeda. Operasi <code>int + int64</code> tidak bisa dilakukan tanpa konversi. Ini terasa merepotkan, tetapi mencegah bug diam-diam."
+          html: "<code>int</code> dan <code>int64</code> adalah tipe berbeda. Operasi <code>int + int64</code> tidak bisa dilakukan tanpa konversi. Memang terasa merepotkan, tetapi cara ini mencegah bug yang sulit ketahuan."
         },
         { t: "h2", text: "Format output dengan fmt.Printf" },
         {
@@ -522,7 +522,7 @@ func main() {
       blocks: [
         {
           t: "lead",
-          html: "Program yang menarik biasanya menerima data, mengolahnya, lalu memberi jawaban. Di sini kita akan bermain dengan operator dan membuat program yang bertanya kepada pengguna."
+          html: "Program biasanya menerima data, mengolahnya, lalu menampilkan hasilnya. Di materi ini kita mencoba berbagai operator dan membuat program yang bisa bertanya kepada pengguna."
         },
         { t: "h2", text: "Operator aritmatika" },
         {
@@ -666,7 +666,7 @@ func main() {
       blocks: [
         {
           t: "lead",
-          html: "Program yang berguna harus bisa memilih. Kalau nilai cukup, tampilkan “lulus”; kalau tidak, tampilkan pesan lain. Di Go, alat utamanya adalah <code>if</code> dan <code>switch</code>."
+          html: "Program sering perlu mengambil keputusan. Misalnya, kalau nilainya cukup, tampilkan “lulus”; kalau tidak, tampilkan pesan lain. Di Go, keputusan seperti ini ditulis dengan <code>if</code> dan <code>switch</code>."
         },
         { t: "h2", text: "if, else if, else" },
         {
@@ -815,7 +815,7 @@ func main() {
       id: "perulangan",
       module: "kendali",
       order: 6,
-      title: "Perulangan: Satu for untuk Semua",
+      title: "Perulangan dengan for",
       subtitle: "Ulangi pekerjaan tanpa menyalin kode, dari hitungan sederhana sampai range.",
       duration: 12,
       level: "Pemula",
