@@ -1,0 +1,12 @@
+# Deployment web statis di Vercel: hanya beranda, kelas, download page, dan aset web.
+server.py
+desktop/
+*.md
+__pycache__/
+*.pyc
+.DS_Store
+.git/
+.gitignore
+.vercel/
+.env
+.env.*

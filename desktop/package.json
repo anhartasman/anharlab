@@ -1,0 +1,17 @@
+{
+  "name": "anharlab-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Aplikasi desktop Anhar Lab — kelas Golang, Java, dan Matematika interaktif.",
+  "scripts": {
+    "build:frontend": "node scripts/build-frontend.mjs",
+    "dev": "npm run build:frontend && tauri dev",
+    "build": "npm run build:frontend && tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

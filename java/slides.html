@@ -4508,6 +4508,7 @@ body.pk-dragging .pk-trash{display:block}
 .lp-in textarea{height:52px;resize:vertical;border:0;outline:0;padding:6px 12px;background:var(--code-bg);color:var(--code-text);font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .cover-gopher,.recap-gopher{overflow:visible}
 </style>
+  <script src="../assets/runtime.js"></script>
 </head>
 <body>
   <!-- icon sprite -->
@@ -6603,7 +6604,7 @@ Rata-rata: 83.0</span></pre>
     <div class="lp-editor" id="lpEditorWrap"><textarea id="lpEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor kode Java"></textarea><span class="dirty">● diubah</span></div>
     <div class="lp-in"><label for="lpIn">Input <small>(stdin, satu nilai per baris, untuk Scanner)</small></label><textarea id="lpIn" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="mis. Budi&#10;20"></textarea></div>
     <div class="lp-out"><div class="lp-out-bar">Output <span class="st" id="lpStatus">siap</span><button class="lp-btn run" id="lpRun2" title="Ctrl/⌘ + Enter">▶ Jalankan</button></div><pre id="lpOut"><span class="m">// tekan Jalankan (Ctrl/⌘ + Enter)</span></pre></div>
-    <div class="lp-hint">Kode slide otomatis dibungkus menjadi <code>public class Main</code> lengkap dan dijalankan dengan JDK di komputermu (butuh <code>python3 server.py</code> + JDK 11+).</div>
+    <div class="lp-hint">Kode slide otomatis dibungkus menjadi <code>public class Main</code> lengkap dan dijalankan dengan JDK di komputermu lewat aplikasi desktop Anhar Lab (butuh JDK 11+).</div>
   </aside>
 
   <canvas class="draw-canvas" id="drawCanvas"></canvas>
@@ -7587,7 +7588,7 @@ window.__formatJava = function (code) {
       if (!d.compile && !d.error && !d.err) confetti(10);
     } catch (err) {
       await done(600);
-      setOut('<span class="e">Tidak bisa menghubungi runner Java.\nJalankan lewat: python3 server.py lalu buka http://localhost:8000/java/slides.html\n(butuh JDK 11+ terpasang)</span>');
+      setOut('<span class="e">Tidak bisa menghubungi runner Java lokal.\nPastikan JDK 11+ terpasang, lalu buka ulang aplikasi Anhar Lab.</span>');
       statusEl.textContent = "offline";
     }
     btn.disabled = false;
@@ -8870,7 +8871,7 @@ const BLK_CFG = (() => {
           resBody.innerHTML = `<pre class="pk-pre">${esc(out) || '<span class="m">(tanpa output)</span>'}</pre>${err ? `<pre class="pk-pre e">${esc(err)}</pre>` : ""}` + (same ? `<div class="ex-verdict ok">✓ Output sama dengan target${touched ? " — mantap, susunanmu benar!" : ""}</div>` : '<div class="ex-verdict no">≠ Output berbeda dari target (tidak apa-apa kalau kamu sedang bereksperimen)</div>');
           if (same && touched) confetti();
         }
-      } catch { await done(600); resBody.innerHTML = '<div class="e">Tidak bisa menghubungi runner Java. Jalankan lewat: python3 server.py lalu buka http://localhost:8000/java/slides.html (butuh JDK 11+)</div>'; }
+      } catch { await done(600); resBody.innerHTML = '<div class="e">Tidak bisa menghubungi runner Java lokal. Pastikan JDK 11+ terpasang, lalu buka ulang aplikasi Anhar Lab.</div>'; }
       btn.disabled = btn2.disabled = false;
     }
     $(".pk-run", pblk).onclick = run; $(".pk-run2", pblk).onclick = run;
@@ -8937,7 +8938,7 @@ const BLK_CFG = (() => {
           res.innerHTML = html;
           if (ok) { passed[id] = true; localStorage.setItem(LS, JSON.stringify(passed)); tabBtn.classList.add("passed"); confetti(); }
         }
-      } catch { await done(600); res.innerHTML = '<div class="e">Tidak bisa menghubungi runner Java.\nJalankan lewat: python3 server.py lalu buka http://localhost:8000/java/slides.html (butuh JDK 11+)</div>'; }
+      } catch { await done(600); res.innerHTML = '<div class="e">Tidak bisa menghubungi runner Java lokal.\nPastikan JDK 11+ terpasang, lalu buka ulang aplikasi Anhar Lab.</div>'; }
       btn.disabled = false;
     }
     $(".ex-run", wrap).onclick = run;

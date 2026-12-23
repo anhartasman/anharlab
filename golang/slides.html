@@ -4501,6 +4501,7 @@ body.pk-dragging .pk-trash{display:block}
 .su-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 @media (max-width:900px){.su-grid{grid-template-columns:1fr}}
 </style>
+  <script src="../assets/runtime.js"></script>
 </head>
 <body>
   <!-- icon sprite -->
@@ -7245,7 +7246,7 @@ case "4":
     <div class="lp-ideas" id="lpIdeas" hidden></div>
     <div class="lp-editor" id="lpEditorWrap"><textarea id="lpEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor kode Go"></textarea><span class="dirty">● diubah</span></div>
     <div class="lp-out"><div class="lp-out-bar">Output <span class="st" id="lpStatus">siap</span><button class="lp-btn run" id="lpRun2" title="Ctrl/⌘ + Enter">▶ Jalankan</button></div><pre id="lpOut"><span class="m">// tekan Jalankan (Ctrl/⌘ + Enter)</span></pre></div>
-    <div class="lp-hint">Kode slide otomatis dibungkus menjadi program lengkap. Dijalankan di Go Playground asli (butuh <code>python3 server.py</code> + internet).</div>
+    <div class="lp-hint">Kode slide otomatis dibungkus menjadi program lengkap. Dijalankan di komputermu lewat aplikasi desktop Anhar Lab (butuh Go SDK terpasang).</div>
   </aside>
 
   <canvas class="draw-canvas" id="drawCanvas"></canvas>
@@ -8831,7 +8832,7 @@ function wrapSnippet(raw) {
       if (data.error) setOut('<span class="e">' + esc(data.error) + "</span>");
     } catch (err) {
       await done(600);
-      setOut('<span class="e">Tidak bisa menghubungi runner.\nJalankan lewat: python3 server.py lalu buka http://localhost:8000/slides.html</span>');
+      setOut('<span class="e">Tidak bisa menghubungi runner lokal.\nPastikan Go SDK terpasang, lalu buka ulang aplikasi Anhar Lab.</span>');
       statusEl.textContent = "offline";
     }
     btn.disabled = false;
@@ -10025,7 +10026,7 @@ const BLK_CFG = (() => {
           resBody.innerHTML = `<pre class="pk-pre">${esc(out) || '<span class="m">(tanpa output)</span>'}</pre>${err ? `<pre class="pk-pre e">${esc(err)}</pre>` : ""}` + (same ? `<div class="ex-verdict ok">✓ Output sama dengan target${touched ? " — mantap, susunanmu benar!" : ""}</div>` : '<div class="ex-verdict no">≠ Output berbeda dari target (tidak apa-apa kalau kamu sedang bereksperimen)</div>');
           if (same && touched) confetti();
         }
-      } catch { await done(600); resBody.innerHTML = '<div class="e">Tidak bisa menghubungi runner. Jalankan lewat: python3 server.py lalu buka http://localhost:8000/slides.html</div>'; }
+      } catch { await done(600); resBody.innerHTML = '<div class="e">Tidak bisa menghubungi runner lokal. Pastikan Go SDK terpasang, lalu buka ulang aplikasi Anhar Lab.</div>'; }
       btn.disabled = btn2.disabled = false;
     }
     $(".pk-run", pblk).onclick = run; $(".pk-run2", pblk).onclick = run;
@@ -10092,7 +10093,7 @@ const BLK_CFG = (() => {
           res.innerHTML = html;
           if (ok) { passed[id] = true; localStorage.setItem(LS, JSON.stringify(passed)); tabBtn.classList.add("passed"); confetti(); }
         }
-      } catch { await done(600); res.innerHTML = '<div class="e">Tidak bisa menghubungi runner.\nJalankan lewat: python3 server.py lalu buka http://localhost:8000/slides.html</div>'; }
+      } catch { await done(600); res.innerHTML = '<div class="e">Tidak bisa menghubungi runner lokal.\nPastikan Go SDK terpasang, lalu buka ulang aplikasi Anhar Lab.</div>'; }
       btn.disabled = false;
     }
     $(".ex-run", wrap).onclick = run;

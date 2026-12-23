@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AnharLab",
+  "version": "0.1.0",
+  "identifier": "id.anharlab.desktop",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Anhar Lab — Belajar Interaktif",
+        "width": 1440,
+        "height": 920,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "shortDescription": "Belajar Go, Java, dan Matematika secara interaktif.",
+    "longDescription": "Anhar Lab adalah aplikasi desktop edukasi berbahasa Indonesia. Berisi kelas Golang, Java Dasar, dan Matematika Dasar dengan materi, kuis, latihan, mode slide, serta Playground yang menjalankan kode Go dan Java langsung di komputer pengguna.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

@@ -23,9 +23,12 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const app = $("#app");
+  const IS_DESKTOP_RUNTIME = Boolean(window.__ANHARLAB_DESKTOP__);
+  const IS_LOCAL_RUNTIME = !IS_DESKTOP_RUNTIME && (["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname) || location.protocol === "file:");
 
   let currentRoute = null;
   let codeStore = new Map();
+  let codeExplain = new Map();
   let codeSeq = 0;
   let fillStore = new Map();
   let orderStore = new Map();
@@ -518,6 +521,7 @@
       tocObserver = null;
     }
     codeStore = new Map();
+    codeExplain = new Map();
     fillStore = new Map();
     orderStore = new Map();
     codeSeq = 0;
@@ -894,17 +898,39 @@ Halo, Java!
     const code = block.code || "";
     const lang = block.lang || "java";
     const runnable = lang !== "text" && block.run !== false;
-    return `<div class="code-block">
+    const explainApi = window.AnharLabExplain;
+    const interactive = lang !== "text" && Boolean(explainApi);
+    let bodyHtml;
+    if (interactive) {
+      const built = explainApi.build(block, lang);
+      codeExplain.set(id, built);
+      const highlighted = explainApi.highlightLines(highlightCode, code, lang);
+      const rows = built.lines.map((line, idx) => {
+        if (!line.trim()) return `<div class="cl-gap" aria-hidden="true"></div>`;
+        const lineNo = idx + 1;
+        return `<div class="cl-row" data-line="${idx}">
+          <button type="button" class="cl-line" data-explain-code="${id}" data-line="${idx}" aria-expanded="false" title="Klik untuk penjelasan baris ${lineNo}">
+            <span class="cl-no">${lineNo}</span><span class="cl-code">${highlighted[idx] || ""}</span>
+          </button>
+          <div class="cl-exp" hidden></div>
+        </div>`;
+      }).join("");
+      bodyHtml = `<div class="code-lines" data-code-id="${id}">${rows}</div>`;
+    } else {
+      bodyHtml = `<pre><code>${highlightCode(code, lang)}</code></pre>`;
+    }
+    return `<div class="code-block${interactive ? " code-interactive" : ""}">
       <div class="code-head">
         <div class="code-dots"><i></i><i></i><i></i></div>
         <span class="code-file">${esc(block.file || "Main.java")}</span>
         <span class="code-lang">${lang === "text" ? "text" : "java"}</span>
+        ${interactive ? `<span class="code-hint">Klik baris untuk penjelasan</span>` : ""}
         <div class="code-actions">
           <button class="code-action" data-copy-code="${id}" title="Salin kode">${icon("copy")} <span>Salin</span></button>
           ${!runnable ? "" : `<button class="code-action" data-try-code="${id}" title="Buka di Playground">${icon("terminal")} <span>Coba</span></button>`}
         </div>
       </div>
-      <pre><code>${highlightCode(code, lang)}</code></pre>
+      ${bodyHtml}
       ${block.note ? `<div class="code-note">${esc(block.note)}</div>` : ""}
       ${block.stdin ? `<div class="code-output code-stdin"><span class="code-output-label">Input yang diketik</span><pre>${esc(block.stdin)}</pre></div>` : ""}
       ${block.out ? `<div class="code-output"><span class="code-output-label">Output</span><pre>${esc(block.out)}</pre></div>` : ""}
@@ -1344,7 +1370,7 @@ public class Main {
         <div class="page-head-copy">
           <div class="eyebrow">${challenge ? "Latihan terarah" : "Ruang eksperimen"}</div>
           <h1>${challenge ? esc(challenge.title) : "Playground Java"}</h1>
-          <p>${challenge ? "Selesaikan tantangan di bawah. Output harus cocok persis dengan target." : "Tulis kode Java, isi input bila perlu, lalu jalankan. Kode dikompilasi dan dijalankan oleh JDK di komputer ini."}</p>
+          <p>${challenge ? "Selesaikan tantangan di bawah. Output harus cocok persis dengan target." : "Tulis kode Java, isi input bila perlu, lalu jalankan. Kode dikompilasi dan dijalankan oleh runner Java yang terhubung."}</p>
         </div>
         <div class="head-actions">
           <span class="runner-status" id="runnerStatus">Memeriksa runner…</span>
@@ -1353,7 +1379,11 @@ public class Main {
 
       <div class="runner-note" id="runnerNote">
         ${icon("warning")}
-        <div><strong>Runner Java belum aktif.</strong> Pastikan JDK 11 atau lebih baru sudah terpasang, jalankan <code>python3 server.py</code> di folder proyek, lalu buka <code>http://localhost:8000/java/</code>. Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Java Playground online.</div>
+        <div><strong>Runner Java belum aktif.</strong> ${IS_DESKTOP_RUNTIME
+          ? `JDK 11+ belum terdeteksi di komputer ini. Pasang JDK (mis. Temurin 17/21 dari <code>adoptium.net</code>), lalu buka ulang aplikasi Anhar Lab.`
+          : IS_LOCAL_RUNTIME
+            ? `Pastikan JDK 11 atau lebih baru sudah terpasang, jalankan <code>python3 server.py</code> di folder proyek, lalu buka <code>http://localhost:8000/java/</code>.`
+            : `Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.`} Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Java Playground online.</div>
       </div>
 
       ${
@@ -1633,7 +1663,53 @@ public class Main {
       consoleBody.innerHTML = html;
     }
 
+    const COMPILE_STEPS = [
+      ["📖", "Membaca kode"],
+      ["🔎", "Memeriksa sintaks & tipe"],
+      ["⚙️", "javac mengompilasi"],
+      ["☕", "JVM menjalankan program"]
+    ];
+    const COMPILE_ART = `<div class="cmp-gopher"><span class="cmp-gear g2">⚙️</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M46 14c-6 7 6 11 0 19M60 10c-6 8 6 13 0 22M74 14c-6 7 6 11 0 19" stroke="#ffc46b" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M22 42h70v26c0 21-15.7 36-35 36S22 89 22 68V42Z" fill="#f89820"/><path d="M92 50h6c8.3 0 14 5.6 14 13s-5.7 13-14 13h-7" stroke="#f89820" stroke-width="7" stroke-linecap="round"/><path d="M22 42h70v9H22z" fill="#c2610a"/><ellipse cx="44" cy="68" rx="5" ry="7" fill="#1a0f05"/><ellipse cx="70" cy="68" rx="5" ry="7" fill="#1a0f05"/><circle cx="45.8" cy="65.4" r="1.9" fill="#fff"/><circle cx="71.8" cy="65.4" r="1.9" fill="#fff"/><path d="M49 84c2.4 2.6 5.2 3.9 8 3.9s5.6-1.3 8-3.9" stroke="#1a0f05" stroke-width="3.5" stroke-linecap="round"/><path d="M14 106h86" stroke="#c2610a" stroke-width="6" stroke-linecap="round"/></svg><span class="cmp-gear">⚙️</span></div>`;
+
+    function startCompilingAnimation() {
+      const t0 = performance.now();
+      consoleBody.innerHTML = `<div class="cmp">${COMPILE_ART}<div class="cmp-main"><div class="cmp-step"></div><div class="cmp-bar"><span></span></div><div class="cmp-track">${COMPILE_STEPS.map((s) => `<span>${s[1]}</span>`).join("")}</div></div></div>`;
+      const stepEl = $(".cmp-step", consoleBody);
+      const bar = $(".cmp-bar span", consoleBody);
+      const chips = $$(".cmp-track span", consoleBody);
+      let k = -1;
+      const show = (n, pct) => {
+        if (n !== k) {
+          k = n;
+          stepEl.innerHTML = `<span class="cmp-ic swap">${COMPILE_STEPS[n][0]}</span><span class="swap">${COMPILE_STEPS[n][1]}</span><span class="cmp-dots"><i></i><i></i><i></i></span>`;
+          chips.forEach((c, i) => { c.className = i < n ? "done" : i === n ? "now" : ""; });
+        }
+        bar.style.width = (pct == null ? ((n + 1) / COMPILE_STEPS.length) * 88 : pct) + "%";
+      };
+      show(0);
+      const iv = setInterval(() => { if (k < COMPILE_STEPS.length - 1) show(k + 1); }, 380);
+      return (min = 1400) => new Promise((resolve) => {
+        const wait = Math.max(0, min - (performance.now() - t0));
+        setTimeout(() => {
+          clearInterval(iv);
+          show(COMPILE_STEPS.length - 1, 100);
+          chips.forEach((c) => { c.className = "done"; });
+          setTimeout(resolve, 260);
+        }, wait);
+      });
+    }
+
     function offlineMessage() {
+      if (IS_DESKTOP_RUNTIME) {
+        return `<div class="err">JDK 11+ belum terdeteksi di komputer ini.</div>
+<div class="meta">Pasang JDK (mis. Temurin 17/21 dari https://adoptium.net), lalu buka ulang aplikasi Anhar Lab.</div>
+<div class="meta">Alternatif: salin kode dan jalankan di https://dev.java/playground/</div>`;
+      }
+      if (!IS_LOCAL_RUNTIME) {
+        return `<div class="err">Fitur menjalankan kode membutuhkan aplikasi desktop Anhar Lab.</div>
+<div class="meta">Unduh aplikasinya di halaman download, lalu buka kelas ini dari aplikasi.</div>
+<div class="meta">Alternatif: salin kode dan jalankan di https://dev.java/playground/</div>`;
+      }
       return `<div class="err">Runner Java lokal tidak terdeteksi.</div>
 <div class="meta">Pastikan JDK 11+ terpasang (cek dengan: java -version), lalu jalankan dari folder proyek:</div>
 <span class="success-line">$ python3 server.py</span>
@@ -1648,14 +1724,21 @@ public class Main {
         await checkRunner();
         if (!pg.runnerOnline) {
           setConsole("error", offlineMessage());
-          showToast("Runner Java offline. Jalankan python3 server.py (butuh JDK 11+).", "warning");
+          showToast(IS_DESKTOP_RUNTIME ? "JDK 11+ belum terdeteksi. Pasang JDK lalu buka ulang aplikasi." : IS_LOCAL_RUNTIME ? "Runner Java offline. Jalankan python3 server.py (butuh JDK 11+)." : "Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.", "warning");
           return;
         }
       }
       pg.running = true;
       runBtn.disabled = true;
       runBtn.innerHTML = `${icon("refresh")} Menjalankan…`;
-      setConsole("running", `<div class="meta">Mengompilasi dan menjalankan ${esc(javaClassName(textarea.value))}.java…</div>`);
+      setConsole("running", "");
+      const finishCompiling = startCompilingAnimation();
+      let compileDone = false;
+      const finish = async (min = 1400) => {
+        if (compileDone) return;
+        compileDone = true;
+        await finishCompiling(min);
+      };
 
       try {
         const res = await fetch("/api/java/run", {
@@ -1672,6 +1755,7 @@ public class Main {
         const vet = data.vet || "";
 
         if (errors) {
+          await finish();
           setConsole("error", `<div class="err">${esc(errors)}</div>${stderr ? `<div class="err">${esc(stderr)}</div>` : ""}`);
           if (challenge) maybeChallenge(false, stdout);
           return;
@@ -1683,6 +1767,7 @@ public class Main {
         if (vet) html += `<div class="meta">${esc(vet)}</div>`;
         if (!html) html = `<div class="meta">Program selesai tanpa output.</div>`;
 
+        await finish();
         const isChallengeSuccess = challenge ? maybeChallenge(true, stdout) : false;
         if (isChallengeSuccess) {
           html += `<div class="success-line" style="margin-top:10px">✓ Output cocok dengan target. Tantangan selesai!</div>`;
@@ -1694,6 +1779,7 @@ public class Main {
           setConsole("success", html);
         }
       } catch (error) {
+        await finish();
         setConsole("error", `<div class="err">${esc(error.message || "Gagal menjalankan kode.")}</div>`);
       } finally {
         pg.running = false;
@@ -1839,7 +1925,7 @@ public class Main {
         if (status) {
           status.classList.add("offline");
           status.textContent = "Runner offline";
-          status.title = "Pasang JDK 11+ dan jalankan python3 server.py untuk mengaktifkan runner";
+          status.title = IS_DESKTOP_RUNTIME ? "Pasang JDK 11+ lalu buka ulang aplikasi" : IS_LOCAL_RUNTIME ? "Pasang JDK 11+ dan jalankan python3 server.py untuk mengaktifkan runner" : "Fitur menjalankan kode tersedia di aplikasi desktop";
         }
       });
   }
@@ -2291,6 +2377,66 @@ public class Main {
     }
   }
 
+  function closeLineExplanations(blockEl) {
+    if (!blockEl) return;
+    blockEl.querySelectorAll(".cl-row.open").forEach((row) => {
+      row.classList.remove("open");
+      const line = row.querySelector(".cl-line");
+      if (line) line.setAttribute("aria-expanded", "false");
+      const exp = row.querySelector(".cl-exp");
+      if (exp) {
+        exp.hidden = true;
+        exp.innerHTML = "";
+      }
+    });
+    blockEl.querySelectorAll(".cl-row.rel").forEach((row) => row.classList.remove("rel"));
+  }
+
+  function openLineExplanation(blockEl, idx, toggle = false) {
+    if (!blockEl) return;
+    const targetIdx = Number(idx);
+    const row = blockEl.querySelector(`.cl-row[data-line="${targetIdx}"]`);
+    if (!row) return;
+    if (toggle && row.classList.contains("open")) {
+      closeLineExplanations(blockEl);
+      return;
+    }
+    const data = codeExplain.get(blockEl.dataset.codeId);
+    const ex = data && data.explanations[targetIdx];
+    if (!ex) return;
+    closeLineExplanations(blockEl);
+
+    const explainable = [];
+    data.explanations.forEach((item, i) => {
+      if (item && data.lines[i].trim()) explainable.push(i);
+    });
+    const pos = explainable.indexOf(targetIdx);
+    const prev = pos > 0 ? explainable[pos - 1] : null;
+    const next = pos >= 0 && pos < explainable.length - 1 ? explainable[pos + 1] : null;
+    const related = (ex.related || []).filter((n) => n >= 0 && n < data.lines.length && n !== targetIdx && data.lines[n].trim());
+
+    row.classList.add("open");
+    row.querySelector(".cl-line")?.setAttribute("aria-expanded", "true");
+    related.forEach((n) => {
+      const relRow = blockEl.querySelector(`.cl-row[data-line="${n}"]`);
+      if (relRow) relRow.classList.add("rel");
+    });
+
+    const codeId = esc(blockEl.dataset.codeId);
+    const relHtml = related.length
+      ? `<div class="cl-exp-rel"><span>Lihat juga</span>${related.map((n) => `<button type="button" class="cl-jump" data-explain-code="${codeId}" data-line="${n}">baris ${n + 1}</button>`).join("")}</div>`
+      : "";
+    const navHtml = `<div class="cl-exp-nav">
+      <button type="button" class="cl-nav" data-explain-code="${codeId}" ${prev != null ? `data-line="${prev}"` : "disabled"}>← Sebelumnya</button>
+      <span>${pos + 1} / ${explainable.length}</span>
+      <button type="button" class="cl-nav" data-explain-code="${codeId}" ${next != null ? `data-line="${next}"` : "disabled"}>Berikutnya →</button>
+    </div>`;
+    const exp = row.querySelector(".cl-exp");
+    exp.innerHTML = `<div class="cl-exp-lbl">Penjelasan baris ${targetIdx + 1}</div><p>${window.AnharLabExplain ? window.AnharLabExplain.rich(ex.text) : esc(ex.text)}</p>${relHtml}${navHtml}`;
+    exp.hidden = false;
+    requestAnimationFrame(() => row.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  }
+
   /* ------------------------------------------------------------------------
      Event delegation
      ------------------------------------------------------------------------ */
@@ -2299,6 +2445,19 @@ public class Main {
     const option = event.target.closest(".q-option");
     if (option) {
       handleOptionClick(option);
+      return;
+    }
+
+    const lineBtn = event.target.closest(".cl-line[data-explain-code]");
+    if (lineBtn) {
+      openLineExplanation(lineBtn.closest(".code-lines"), lineBtn.dataset.line, true);
+      return;
+    }
+
+    const jumpBtn = event.target.closest(".cl-jump[data-explain-code], .cl-nav[data-explain-code]");
+    if (jumpBtn) {
+      if (jumpBtn.disabled || !jumpBtn.dataset.line) return;
+      openLineExplanation(jumpBtn.closest(".code-lines"), jumpBtn.dataset.line, false);
       return;
     }
 

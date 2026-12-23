@@ -38,6 +38,22 @@ JAVA_TIMEOUT = 15
 MAX_OUTPUT = 64 * 1024
 
 
+def post_form(url: str, fields: dict[str, str]) -> dict:
+    """POST form-urlencoded ke Go Playground API dan kembalikan JSON."""
+    data = urllib.parse.urlencode(fields).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "AnharLab/1.0 (local learning project)",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+        return json.loads(response.read().decode("utf-8", errors="replace"))
+
+
 def find_java() -> str | None:
     """Cari perintah java: JAVA_BIN, JAVA_HOME, lalu PATH."""
     candidates = [os.environ.get("JAVA_BIN")]

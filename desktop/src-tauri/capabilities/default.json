@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Kapabilitas utama jendela Anhar Lab.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

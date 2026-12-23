@@ -1,3 +1,5 @@
+> **Catatan arsitektur (versi terbaru):** repo ini sekarang memiliki **versi web** dan **aplikasi desktop Tauri** di folder [`desktop/`](../desktop/). Di browser remote, fitur yang menjalankan kode (Playground, Latihan, Live Coding) diarahkan ke `download.html`; di **localhost** dengan `python3 server.py`, fitur tersebut tetap bisa dipakai lewat browser. Aplikasi desktop menjalankan Go secara lokal di komputer pengguna. Panduan di bawah adalah dokumentasi kelas Golang; lihat [README utama](../README.md) untuk arsitektur terbaru.
+
 # GopherLab — Belajar Go dari Nol
 
 Situs kursus **Go (Golang) interaktif berbahasa Indonesia** untuk pemula. Materi disusun dari pengenalan bahasa sampai proyek CLI pertama, lengkap dengan kuis, latihan kode, dan playground yang benar-benar menjalankan Go.
@@ -144,6 +146,6 @@ Untuk menambah tantangan, tambahkan objek baru ke `DATA.challenges`:
 
 ## Lisensi & kredit
 
-Dibuat sebagai proyek pembelajaran. Go dan logo gopher adalah milik The Go Authors. Situs ini adalah proyek edukasi tidak resmi.
+Proyek ini dirilis di bawah lisensi MIT — lihat [`../LICENSE`](../LICENSE). Dibuat sebagai proyek pembelajaran. Go dan logo gopher adalah milik The Go Authors. Situs ini adalah proyek edukasi tidak resmi.
 
 Selamat belajar — dan selamat menulis Go! 🐹
