@@ -187,10 +187,6 @@
     setCaption("linux", linuxPrimary);
     if (appImage && deb) setAlt("linux-deb", deb, "Unduh paket .deb");
     else setAlt("linux-deb", null);
-
-    // Paket lab offline
-    const offline = pickAsset(assets, [/offline/, /lab[-_ ]?pack/, /toolchain/]);
-    setLink("offline", offline, "⬇️ Unduh Paket Lab Offline");
   }
 
   function renderEmpty(message) {
@@ -198,7 +194,7 @@
     if (status) {
       status.innerHTML = `${esc(message)} · <a href="${RELEASES_URL}" target="_blank" rel="noopener">halaman rilis GitHub</a>`;
     }
-    ["windows", "macos", "linux", "offline"].forEach((key) => setLink(key, null, "", "Belum tersedia"));
+    ["windows", "macos", "linux"].forEach((key) => setLink(key, null, "", "Belum tersedia"));
     ["windows-alt", "macos-intel", "linux-deb"].forEach((key) => setAlt(key, null));
     ["windows", "macos", "linux"].forEach((key) => {
       const el = $(`[data-file="${key}"]`);

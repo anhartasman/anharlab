@@ -61,7 +61,7 @@ Script kecil ini dimuat di semua halaman kelas dan slide:
   - Go dijalankan dengan `go run` / `gofmt`; Java dengan `javac` + `java` di komputer pengguna.
   - tidak ada redirect gate.
 
-Halaman `download.html` mengambil daftar aset dari rilis GitHub terbaru (`anhartasman/anharlab`) dan mencocokkannya dengan OS pengguna (Windows `.exe`/`.msi`, macOS `.dmg`, Linux `.AppImage`/`.deb`, serta paket offline jika ada).
+Halaman `download.html` mengambil daftar aset dari rilis GitHub terbaru (`anhartasman/anharlab`) dan mencocokkannya dengan OS pengguna (Windows `.exe`/`.msi`, macOS `.dmg`, Linux `.AppImage`/`.deb`). Installer tidak membundel toolchain; halaman unduh menyediakan tautan resmi Go SDK/JDK beserta panduan pemasangannya.
 
 ## Versi desktop (Tauri)
 

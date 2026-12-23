@@ -1383,7 +1383,7 @@ public class Main {
           ? `JDK 11+ belum terdeteksi di komputer ini. Pasang JDK (mis. Temurin 17/21 dari <code>adoptium.net</code>), lalu buka ulang aplikasi Anhar Lab.`
           : IS_LOCAL_RUNTIME
             ? `Pastikan JDK 11 atau lebih baru sudah terpasang, jalankan <code>python3 server.py</code> di folder proyek, lalu buka <code>http://localhost:8000/java/</code>.`
-            : `Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.`} Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Java Playground online.</div>
+            : `Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.`} <a href="#/setup">Buka Panduan Setup Java →</a> Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Java Playground online.</div>
       </div>
 
       ${
@@ -1703,6 +1703,7 @@ public class Main {
       if (IS_DESKTOP_RUNTIME) {
         return `<div class="err">JDK 11+ belum terdeteksi di komputer ini.</div>
 <div class="meta">Pasang JDK (mis. Temurin 17/21 dari https://adoptium.net), lalu buka ulang aplikasi Anhar Lab.</div>
+<div class="meta"><a href="#/setup" style="color:inherit;text-decoration:underline">Buka Panduan Setup Java →</a> untuk langkah lengkap dan tautan unduhan resmi.</div>
 <div class="meta">Alternatif: salin kode dan jalankan di https://dev.java/playground/</div>`;
       }
       if (!IS_LOCAL_RUNTIME) {
@@ -1714,6 +1715,7 @@ public class Main {
 <div class="meta">Pastikan JDK 11+ terpasang (cek dengan: java -version), lalu jalankan dari folder proyek:</div>
 <span class="success-line">$ python3 server.py</span>
 <div class="meta">dan buka http://localhost:8000/java/</div>
+<div class="meta"><a href="#/setup" style="color:inherit;text-decoration:underline">Buka Panduan Setup Java →</a> untuk langkah lengkap dan tautan unduhan resmi.</div>
 <div class="meta">Alternatif: salin kode dan jalankan di https://dev.java/playground/</div>`;
     }
 

@@ -3208,6 +3208,12 @@ kbd {
   font-size: 10px;
 }
 
+.runner-note a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .playground-toolbar {
   display: flex;
   flex-wrap: wrap;

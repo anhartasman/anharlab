@@ -92,7 +92,7 @@ Urutan pencarian `go`:
 
 1. `ANHARLAB_GO_HOME` (env) → `<home>/bin/go`
 2. Data aplikasi → `toolchains/go/bin/go`
-3. Resource aplikasi → `toolchains/go/bin/go` (untuk paket offline)
+3. Resource aplikasi → `toolchains/go/bin/go` (cadangan bila toolchain dibundel manual)
 4. Lokasi umum: `/usr/local/go/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `/usr/bin`, `Program Files\Go\bin`, `%LOCALAPPDATA%\Programs\Go\bin`
 5. `PATH`
 
@@ -169,16 +169,16 @@ dan mencocokkan nama aset:
 | Windows | berakhiran `.exe` (utama) atau `.msi`; hindari `arm64` |
 | macOS | `.dmg`; `universal` diprioritaskan, lalu `aarch64`/`arm64`, `x64`/`x86_64`/`intel` sebagai alternatif |
 | Linux | `.AppImage` (utama) dan `.deb` |
-| Paket Lab Offline | nama mengandung `offline`, `lab-pack`, atau `toolchain` |
 
 Berkas `.sig` dan `.json` diabaikan. Jika rilis/aset belum ada, tombol menampilkan **Belum tersedia** dan mengarah ke halaman rilis GitHub.
 
 Langkah rilis manual:
 
 1. Ubah `version` di `desktop/package.json` (opsional) dan `desktop/src-tauri/tauri.conf.json` + `desktop/src-tauri/Cargo.toml` — samakan versinya.
-2. Build di tiap OS (disarankan lewat GitHub Actions matrix `windows-latest`, `macos-latest`, `ubuntu-22.04`): `npm ci && npm run build`.
-3. Tanda tangani installer (Authenticode di Windows, Developer ID + notarization di macOS) sebelum dipublikasikan.
-4. Buat GitHub Release dengan tag `v<versi>` dan unggah installer dari `target/release/bundle/`.
-5. Opsional: buat arsip Paket Lab Offline berisi installer + Go SDK + JDK dan beri nama mengandung `offline`.
+2. Build di tiap OS (disarankan lewat GitHub Actions matrix `.github/workflows/release.yml`): `npm ci && npm run build`.
+3. Tanda tangani installer (Authenticode di Windows, Developer ID + notarization di macOS) bila sertifikat sudah tersedia.
+4. Push tag `v<versi>`; workflow membuat draf release dan mengunggah installer dari `target/release/bundle/`. Periksa aset lalu publish.
+5. Jika runner macOS GitHub sedang antre, build lokal dengan `npx tauri build --target universal-apple-darwin --bundles dmg` lalu unggah DMG ke release dengan `gh release upload v<versi> <dmg> --clobber`.
+6. Toolchain Go/JDK tidak dibundel. Halaman unduh mengarahkan pengguna ke tautan resmi dan panduan setup masing-masing kelas.
 
-> Auto-update Tauri belum dikonfigurasi di versi ini. Halaman unduh sudah siap begitu rilis GitHub pertama dipublikasikan.
+> Auto-update Tauri belum dikonfigurasi di versi ini.

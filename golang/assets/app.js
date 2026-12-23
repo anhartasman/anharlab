@@ -1381,7 +1381,7 @@ func main() {
           ? `Go SDK belum terdeteksi di komputer ini. Pasang Go dari <code>go.dev/dl</code>, lalu buka ulang aplikasi Anhar Lab.`
           : IS_LOCAL_RUNTIME
             ? `Jalankan <code>python3 server.py</code> di folder proyek, lalu buka <code>http://localhost:8000</code>.`
-            : `Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.`} Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Go Playground.</div>
+            : `Fitur menjalankan kode tersedia di aplikasi desktop Anhar Lab.`} <a href="#/setup">Buka Panduan Setup Go →</a> Tanpa runner, kamu tetap bisa menulis kode dan menyalinnya ke Go Playground.</div>
       </div>
 
       ${
@@ -1628,6 +1628,7 @@ func main() {
       if (IS_DESKTOP_RUNTIME) {
         return `<div class="err">Go SDK belum terdeteksi di komputer ini.</div>
 <div class="meta">Pasang Go dari https://go.dev/dl, lalu buka ulang aplikasi Anhar Lab.</div>
+<div class="meta"><a href="#/setup" style="color:inherit;text-decoration:underline">Buka Panduan Setup Go →</a> untuk langkah lengkap dan tautan unduhan resmi.</div>
 <div class="meta">Alternatif: salin kode dan jalankan di https://go.dev/play</div>`;
       }
       if (!IS_LOCAL_RUNTIME) {
@@ -1639,6 +1640,7 @@ func main() {
 <div class="meta">Jalankan server lokal dari folder proyek:</div>
 <span class="success-line">$ python3 server.py</span>
 <div class="meta">lalu buka http://localhost:8000</div>
+<div class="meta"><a href="#/setup" style="color:inherit;text-decoration:underline">Buka Panduan Setup Go →</a> untuk langkah lengkap dan tautan unduhan resmi.</div>
 <div class="meta">Alternatif: salin kode dan jalankan di https://go.dev/play</div>`;
     }
 

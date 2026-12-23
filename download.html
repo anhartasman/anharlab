@@ -14,6 +14,7 @@
 <style>
 :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f7f9fc;--sky:#0ea5e9;--sky-d:#0369a1;--vio:#8b5cf6;--go:#00add8;--grn:#10b981;--amb:#f59e0b;--fh:"Baloo 2",system-ui,sans-serif;--fb:"Plus Jakarta Sans",system-ui,sans-serif;--fm:"JetBrains Mono",monospace}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -87,11 +88,24 @@ nav a.l.active{background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(
 .alt-links a[hidden]{display:none}
 .pfoot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
 .pfoot b{color:#0f172a;font-family:var(--fm);font-weight:600}
-.offline{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;border-radius:20px;border:1px solid #fde68a;background:linear-gradient(120deg,#fffbeb,#fff);flex-wrap:wrap}
-.offline h3{margin:0 0 5px;font:800 20px var(--fh)}
-.offline p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;max-width:640px}
-.offline .actions{display:flex;gap:8px;flex-wrap:wrap}
-.offline .dl-btn{width:auto;min-width:190px}
+.toolchain{margin-top:18px;padding:20px 22px;border-radius:20px;border:1px solid #bae6fd;background:linear-gradient(120deg,#f0f9ff,#fff)}
+.toolchain-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.toolchain-head .ti{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#e0f2fe;font-size:21px}
+.toolchain-head h3{margin:0 0 5px;font:800 20px var(--fh)}
+.toolchain-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;max-width:760px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.tcard h4{margin:0;font:800 16px var(--fh);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tcard h4 small{font:600 11px var(--fb);color:var(--muted);margin-left:2px}
+.tcard p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6;flex:1}
+.tcard code{font-family:var(--fm);font-size:11px;background:#f1f5f9;padding:1px 5px;border-radius:5px;color:#334155}
+.tcard .tlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tlinks a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:800;border:1px solid var(--line);background:#f8fafc;color:var(--ink);transition:background .18s,border-color .18s}
+.tlinks a:hover{background:#f1f5f9;border-color:#cbd5e1}
+.tlinks a.ext{background:linear-gradient(135deg,#0ea5e9,#0284c7);border-color:transparent;color:#fff;box-shadow:0 10px 22px -14px rgba(2,132,199,.8)}
+.tlinks a.ext:hover{background:linear-gradient(135deg,#0284c7,#0369a1)}
+.tnote{margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;line-height:1.6}
+.tnote b{color:var(--ink)}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .why .card{padding:18px;border-radius:18px;border:1px solid var(--line);background:#fff}
 .why .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:10px;background:#f0f9ff;border:1px solid #e0f2fe}
@@ -105,10 +119,11 @@ nav a.l.active{background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(
 .prereq{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--muted);line-height:1.65}
 .prereq .pi{font-size:20px;line-height:1.2}
 .prereq b{color:var(--ink)}
+.prereq a{color:var(--sky-d);font-weight:700;text-decoration:underline}
 .prereq code{font-family:var(--fm);font-size:11.5px;background:#f1f5f9;padding:1px 5px;border-radius:5px;color:#334155}
 footer{margin-top:46px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{font-weight:700;color:var(--sky-d)}
-@media(max-width:900px){.platforms,.why,.steps{grid-template-columns:1fr}.pdesc{min-height:0}.offline{align-items:flex-start;flex-direction:column}.hero{padding-top:26px}}
+@media(max-width:900px){.platforms,.why,.steps,.tgrid{grid-template-columns:1fr}.pdesc{min-height:0}.hero{padding-top:26px}}
 @media(max-width:560px){.wrap{padding:0 16px}nav a.l{padding:7px 9px;font-size:12.5px}.logo{font-size:21px}.hero h1{font-size:36px}.sec-head h2{font-size:24px}.quick a{width:100%;justify-content:center}}
 </style>
 </head>
@@ -131,6 +146,7 @@ footer a{font-weight:700;color:var(--sky-d)}
     <p class="sub">Materi, kuis, dan slide Anhar Lab tetap bisa dibuka di web. Untuk <b>menjalankan kode Go &amp; Java</b> di web publik, unduh aplikasi desktopnya — kode dieksekusi langsung di komputermu, tanpa server dan bisa offline. (Di localhost, <code>python3 server.py</code> juga bisa dipakai.)</p>
     <div class="quick">
       <a class="p" href="#unduh">⬇️ Unduh aplikasi</a>
+      <a href="#toolchain">🧰 Panduan pasang Go &amp; Java</a>
       <a href="./golang/">🐹 Buka kelas Golang di web</a>
       <a href="./java/">☕ Buka kelas Java di web</a>
     </div>
@@ -148,7 +164,7 @@ footer a{font-weight:700;color:var(--sky-d)}
     <span class="bi">✅</span>
     <div>
       <strong>Kamu sudah membuka halaman ini dari aplikasi desktop Anhar Lab.</strong>
-      <p>Fitur menjalankan kode sudah aktif. <a href="./">Kembali ke beranda aplikasi →</a></p>
+      <p>Fitur menjalankan kode aktif selama Go SDK/JDK sudah terpasang di komputermu. <a href="./">Kembali ke beranda aplikasi →</a></p>
     </div>
   </div>
 
@@ -175,7 +191,7 @@ footer a{font-weight:700;color:var(--sky-d)}
       <article class="pcard" data-os="macos">
         <span class="rec" hidden>Disarankan untukmu</span>
         <div class="phead"><div class="picon">🍎</div><div><h3>macOS</h3><small>macOS 11+ · Apple Silicon &amp; Intel</small></div></div>
-        <p class="pdesc">Pilih varian yang sesuai: <b>Apple Silicon</b> (M1/M2/M3/M4) atau <b>Intel</b>. Aplikasi sudah ditandatangani dan dinotarisasi.</p>
+        <p class="pdesc"><b>Universal</b> untuk Apple Silicon &amp; Intel. Build ini belum ditandatangani/dinotarisasi—saat pertama membuka, gunakan klik kanan → Open.</p>
         <a class="dl-btn primary loading" data-download="macos" href="https://github.com/anhartasman/anharlab/releases" target="_blank" rel="noopener">Memuat rilis…</a>
         <a class="dl-btn small" data-download="macos-intel" href="https://github.com/anhartasman/anharlab/releases" target="_blank" rel="noopener" hidden>Unduh untuk Mac Intel</a>
         <p class="psub" data-file="macos">Rilis pertama belum tersedia? Tombol akan mengarah ke halaman rilis GitHub.</p>
@@ -193,14 +209,33 @@ footer a{font-weight:700;color:var(--sky-d)}
       </article>
     </div>
 
-    <div class="offline">
-      <div>
-        <h3>🏫 Paket Lab Offline</h3>
-        <p>Untuk sekolah atau lab komputer tanpa internet: satu arsip berisi aplikasi desktop + Go SDK + JDK, siap dibagikan lewat USB atau jaringan lokal.</p>
+    <div class="toolchain" id="toolchain">
+      <div class="toolchain-head">
+        <div class="ti">🧰</div>
+        <div>
+          <h3>Pasang Go &amp; JDK sendiri—tanpa bundel</h3>
+          <p>Installer Anhar Lab tidak menyertakan toolchain. Pasang dari sumber resmi di bawah, ikuti panduan langkah demi langkah, lalu buka ulang aplikasi. Kamu hanya perlu memasang yang kelasmu butuhkan.</p>
+        </div>
       </div>
-      <div class="actions">
-        <a class="dl-btn primary loading" data-download="offline" href="https://github.com/anhartasman/anharlab/releases" target="_blank" rel="noopener">Memuat paket…</a>
+      <div class="tgrid">
+        <article class="tcard">
+          <h4>🐹 Go SDK <small>untuk kelas Golang</small></h4>
+          <p>Berisi <code>go</code> dan <code>gofmt</code>. Tersedia installer Windows/macOS atau arsip Linux; setelah terpasang cek dengan <code>go version</code>.</p>
+          <div class="tlinks">
+            <a class="ext" href="https://go.dev/dl/" target="_blank" rel="noopener">⬇️ Unduh di go.dev/dl</a>
+            <a href="golang/#/setup">📘 Panduan setup Go →</a>
+          </div>
+        </article>
+        <article class="tcard">
+          <h4>☕ JDK 11+ <small>untuk kelas Java</small></h4>
+          <p>Pilih JDK LTS (17 atau 21) dari Adoptium Temurin. Harus JDK, bukan JRE, karena aplikasi membutuhkan <code>javac</code>; cek dengan <code>java -version</code> dan <code>javac -version</code>.</p>
+          <div class="tlinks">
+            <a class="ext" href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">⬇️ Unduh di Adoptium</a>
+            <a href="java/#/setup">📘 Panduan setup Java →</a>
+          </div>
+        </article>
       </div>
+      <p class="tnote"><b>Tanpa memasang toolchain?</b> Materi, kuis, dan slide tetap bisa dibuka. Hanya tombol <b>Jalankan</b> di Playground, Latihan, dan Live Coding yang memerlukan Go/JDK. Setelah memasang, tutup lalu buka ulang Anhar Lab agar toolchain terdeteksi.</p>
     </div>
   </section>
 
@@ -238,13 +273,13 @@ footer a{font-weight:700;color:var(--sky-d)}
       </div>
     </div>
     <div class="steps">
-      <div class="step"><b>Unduh &amp; pasang</b><p>Jalankan installer sesuai sistem operasi. Di Windows, klik <i>More info → Run anyway</i> bila SmartScreen muncul (aplikasi sudah ditandatangani jika tersedia). Di macOS, seret aplikasi ke folder Applications.</p></div>
+      <div class="step"><b>Unduh &amp; pasang</b><p>Jalankan installer sesuai sistem operasi. Build ini belum ditandatangani: di Windows klik <i>More info → Run anyway</i> bila SmartScreen muncul; di macOS buka lewat klik kanan → Open atau System Settings → Privacy &amp; Security → Open Anyway, lalu seret aplikasi ke folder Applications.</p></div>
       <div class="step"><b>Buka aplikasi</b><p>Aplikasi akan membuka beranda Anhar Lab. Materi, kuis, progres belajar, dan slide bisa diakses tanpa internet.</p></div>
-      <div class="step"><b>Mulai menjalankan kode</b><p>Buka Playground atau Live Coding. Kode Go dan Java akan dikompilasi serta dijalankan di komputermu, lengkap dengan output dan pesan error.</p></div>
+      <div class="step"><b>Pasang toolchain &amp; mulai belajar</b><p>Pasang Go SDK dan/atau JDK dari tautan di bagian atas bila ingin menjalankan kode, lalu buka ulang aplikasi. Kode akan dikompilasi serta dijalankan langsung di komputermu.</p></div>
     </div>
     <div class="prereq">
       <span class="pi">🧰</span>
-      <div><b>Prasyarat untuk menjalankan kode:</b> komputer perlu memiliki <b>Go SDK</b> (untuk kelas Golang) dan <b>JDK 11+</b> (untuk kelas Java). Aplikasi mendeteksi keduanya secara otomatis, termasuk instalasi standar di PATH, <code>JAVA_HOME</code>, dan lokasi umum di tiap sistem operasi. Materi dan slide tetap bisa dibuka walau belum memasang toolchain. Untuk pengembangan lokal, browser di <code>localhost</code> tetap bisa menjalankan kode lewat <code>python3 server.py</code>.</div>
+      <div><b>Prasyarat untuk menjalankan kode:</b> pasang <a href="https://go.dev/dl/" target="_blank" rel="noopener">Go SDK</a> untuk kelas Golang dan/atau <a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">JDK 11+</a> untuk kelas Java. Aplikasi mendeteksi keduanya secara otomatis, termasuk instalasi standar di PATH, <code>JAVA_HOME</code>, dan lokasi umum di tiap sistem operasi. Panduan lengkap ada di <a href="#toolchain">Persiapan Toolchain</a>. Materi dan slide tetap bisa dibuka walau belum memasang toolchain. Untuk pengembangan lokal, browser di <code>localhost</code> tetap bisa menjalankan kode lewat <code>python3 server.py</code>.</div>
     </div>
   </section>
 
