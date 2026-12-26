@@ -1,6 +1,6 @@
 [package]
 name = "anharlab-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "Aplikasi desktop Anhar Lab — belajar Go, Java, dan Matematika secara interaktif."
 authors = ["Anhar Lab"]
 license = "MIT"
