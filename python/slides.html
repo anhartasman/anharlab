@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonLab Slide Deck — presentasi interaktif belajar Python untuk pemula. 21 slide ramah awam dengan simulasi, kuis, praktikum susun kode, dan live coding.">
+  <meta name="theme-color" content="#050f1c">
+  <title>PythonLab Slides — Belajar Python Interaktif</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      --bg: #050f1c;
+      --stage: #081729;
+      --surface: #0d2036;
+      --surface-2: #122a45;
+      --surface-3: #183451;
+      --text: #eff7ff;
+      --text-soft: #d7e7f6;
+      --muted: #a7c0d8;
+      --faint: #7d97b0;
+      --line: rgba(148, 185, 219, 0.16);
+      --line-strong: rgba(148, 185, 219, 0.3);
+      --brand: #4b8bbe;
+      --brand-bright: #7cc4ff;
+      --yellow: #ffd43b;
+      --yellow-soft: rgba(255, 212, 59, 0.13);
+      --mint: #5eead4;
+      --green: #34d399;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+      --code-bg: #040b15;
+      --code-border: rgba(120, 166, 207, 0.2);
+      --radius: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { height: 100%; overflow: hidden; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.55;
+      background:
+        radial-gradient(900px 520px at 84% -10%, rgba(75, 139, 190, 0.24), transparent 64%),
+        radial-gradient(820px 520px at 6% 104%, rgba(255, 212, 59, 0.09), transparent 64%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(148, 185, 219, 0.15) 0.7px, transparent 0.7px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(80% 70% at 50% 50%, #000 10%, transparent 100%);
+    }
+
+    ::selection { background: rgba(255, 212, 59, 0.3); color: #fff; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    code { font-family: var(--font-mono); font-size: 0.9em; color: var(--yellow); background: rgba(255, 212, 59, 0.1); padding: 1px 5px; border-radius: 5px; }
+    a { color: var(--brand-bright); text-underline-offset: 3px; }
+    a:hover { color: var(--yellow); }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+
+    /* ================= Deck chrome ================= */
+    .deck {
+      position: relative;
+      width: min(1480px, calc(100vw - 32px), calc((100vh - 32px) * 16 / 9));
+      width: min(1480px, calc(100vw - 32px), calc((100dvh - 32px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      display: grid;
+      grid-template-rows: 54px 4px minmax(0, 1fr) 58px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(900px 460px at 84% -12%, rgba(75, 139, 190, 0.2), transparent 64%),
+        radial-gradient(760px 480px at 0% 104%, rgba(255, 212, 59, 0.08), transparent 64%),
+        linear-gradient(145deg, #0a1c31, #050f1c 68%);
+      box-shadow: 0 50px 130px rgba(0, 0, 0, 0.55), 0 0 110px rgba(75, 139, 190, 0.12);
+    }
+
+    .deck::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 185, 219, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 185, 219, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent 100%);
+    }
+
+    .stage-top {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 13, 24, 0.66);
+      backdrop-filter: blur(16px);
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(75, 139, 190, 0.16);
+      border: 1px solid rgba(124, 196, 255, 0.25);
+      flex: none;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mode {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 212, 59, 0.28);
+      background: var(--yellow-soft);
+      color: var(--yellow);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .top-module {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-module::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 8px rgba(255, 212, 59, 0.65);
+      flex: none;
+    }
+
+    .top-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .chrome-btn {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .chrome-btn:hover { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+    .chrome-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .chrome-btn.exit { border-color: var(--line); }
+
+    .stage-progress { position: relative; z-index: 20; background: rgba(148, 185, 219, 0.09); }
+    .stage-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--brand), var(--brand-bright), var(--yellow));
+      box-shadow: 0 0 14px rgba(255, 212, 59, 0.35);
+      transition: width 0.45s var(--ease);
+    }
+
+    .stage-viewport { position: relative; z-index: 1; min-height: 0; overflow: hidden; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: clamp(18px, 2.6vw, 34px) clamp(20px, 3.4vw, 50px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface-3) transparent;
+    }
+    .slide.is-active { display: flex; animation: slideIn 0.35s var(--ease); }
+    .slide-inner { width: 100%; max-width: 1280px; margin: auto; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .stage-footer {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 13, 24, 0.7);
+      backdrop-filter: blur(16px);
+    }
+    .nav-btn {
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); transform: translateY(-1px); }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .nav-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    .footer-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+    .deck-dots { display: flex; align-items: center; gap: 4px; max-width: 100%; overflow: hidden; }
+    .deck-dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(148, 185, 219, 0.24);
+      flex: none;
+      transition: width 0.3s var(--ease), background 0.2s;
+    }
+    .deck-dot:hover { background: rgba(148, 185, 219, 0.55); }
+    .deck-dot.active { width: 20px; background: var(--yellow); box-shadow: 0 0 9px rgba(255, 212, 59, 0.5); }
+    .key-hint { color: var(--faint); font-size: 9px; white-space: nowrap; }
+    .key-hint kbd, kbd {
+      display: inline-block;
+      padding: 2px 5px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      font: 600 9px var(--font-mono);
+    }
+    .slide-count { color: var(--muted); font: 700 10px var(--font-mono); white-space: nowrap; }
+
+    /* ================= Slide typography ================= */
+    .s-head { margin-bottom: clamp(12px, 1.8vw, 20px); }
+    .s-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      color: var(--yellow);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .s-title {
+      margin: 0 0 7px;
+      font-size: clamp(24px, 3.2vw, 43px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+    .s-title .accent { color: var(--yellow); }
+    .s-title .blue { color: var(--brand-bright); }
+    .s-sub { margin: 0; max-width: 880px; color: var(--muted); font-size: clamp(12px, 1.25vw, 16px); line-height: 1.6; }
+    .s-sub b { color: var(--text); }
+
+    /* ================= Generic components ================= */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 1.2vw, 14px); }
+    .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(12px, 1.8vw, 22px); align-items: start; }
+    .split.wide-left { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+
+    .card {
+      position: relative;
+      padding: clamp(12px, 1.4vw, 17px);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18, 42, 69, 0.85), rgba(10, 25, 43, 0.82));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+    .card h3 { margin: 0 0 5px; font-size: clamp(14px, 1.4vw, 18px); line-height: 1.2; }
+    .card p { margin: 0; color: var(--muted); font-size: clamp(11.5px, 1.05vw, 13.5px); line-height: 1.55; }
+    .card .big { font-size: 24px; line-height: 1; margin-bottom: 8px; display: block; }
+    .card.tint-blue { border-color: rgba(124, 196, 255, 0.28); background: linear-gradient(180deg, rgba(75, 139, 190, 0.18), rgba(10, 25, 43, 0.82)); }
+    .card.tint-yellow { border-color: rgba(255, 212, 59, 0.3); background: linear-gradient(180deg, rgba(255, 212, 59, 0.1), rgba(10, 25, 43, 0.82)); }
+    .card.tint-mint { border-color: rgba(94, 234, 212, 0.26); background: linear-gradient(180deg, rgba(94, 234, 212, 0.08), rgba(10, 25, 43, 0.82)); }
+
+    .note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 13px;
+      margin-top: 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(124, 196, 255, 0.22);
+      background: rgba(75, 139, 190, 0.11);
+      color: var(--muted);
+      font-size: clamp(11px, 1.02vw, 13px);
+      line-height: 1.55;
+    }
+    .note.yellow { border-color: rgba(255, 212, 59, 0.26); background: var(--yellow-soft); }
+    .note.mint { border-color: rgba(94, 234, 212, 0.24); background: rgba(94, 234, 212, 0.08); }
+    .note b { color: var(--text); }
+    .note .ic { flex: none; font-size: 16px; line-height: 1.3; }
+
+    .code-box, .term-box {
+      border-radius: 14px;
+      border: 1px solid var(--code-border);
+      background: var(--code-bg);
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--code-border);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--faint);
+      font: 600 9.5px var(--font-mono);
+    }
+    .code-dots { display: flex; gap: 4px; margin-right: 3px; }
+    .code-dots i { width: 6px; height: 6px; border-radius: 50%; background: #37526c; }
+    .code-dots i:nth-child(1) { background: #f07178; opacity: 0.8; }
+    .code-dots i:nth-child(2) { background: var(--yellow); opacity: 0.8; }
+    .code-dots i:nth-child(3) { background: var(--green); opacity: 0.8; }
+    .code-bar .tag {
+      margin-left: auto;
+      color: var(--brand-bright);
+      font-size: 8px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .code-box pre, .term-box pre {
+      margin: 0;
+      padding: 11px 13px;
+      overflow-x: auto;
+      color: #e3f0fb;
+      font: 500 clamp(10.5px, 1.02vw, 12.8px)/1.68 var(--font-mono);
+      tab-size: 4;
+      white-space: pre;
+      scrollbar-width: thin;
+      scrollbar-color: #294259 transparent;
+    }
+    .term-box pre { color: #b8d9ee; }
+    .term-box .prompt { color: var(--yellow); }
+    .term-box .ok { color: var(--green); }
+    .term-box .err { color: var(--rose); }
+    .tk-com { color: #6a8aa3; font-style: italic; }
+    .tk-str { color: #b9e88a; }
+    .tk-kw { color: #ff9ac0; }
+    .tk-num { color: #f6c177; }
+    .tk-fn { color: #c4b5fd; }
+    .tk-typ { color: #79d8f2; }
+    .tk-var { color: #9cdcfe; }
+    .tk-const { color: var(--yellow); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.16s, background 0.18s, border-color 0.18s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--line-strong); background: var(--surface-3); color: var(--text); }
+    .btn.primary { background: linear-gradient(135deg, #4b8bbe, #2f6f9f); border-color: transparent; color: #fff; box-shadow: 0 10px 24px -14px rgba(75, 139, 190, 0.9); }
+    .btn.primary:hover { color: #fff; background: linear-gradient(135deg, #5b9bcc, #3578ab); }
+    .btn.yellow { background: linear-gradient(135deg, #ffd43b, #f0b90b); border-color: transparent; color: #1e1600; box-shadow: 0 10px 24px -14px rgba(255, 212, 59, 0.7); }
+    .btn.yellow:hover { color: #1e1600; background: linear-gradient(135deg, #ffe066, #f6c21c); }
+    .btn.ghost { background: transparent; }
+    .btn.small { min-height: 30px; padding: 5px 10px; font-size: 10.5px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: rgba(5, 13, 24, 0.35);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill b { color: var(--yellow); }
+
+    .field-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+    .field, select.field, textarea.field {
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(4, 11, 21, 0.65);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--brand-bright); box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.14); }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .out-panel {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(124, 196, 255, 0.26);
+      background: rgba(4, 11, 21, 0.5);
+      font: 500 11.5px/1.65 var(--font-mono);
+      color: #c8e6fb;
+      white-space: pre-wrap;
+      min-height: 42px;
+    }
+    .out-panel .label { display: block; margin-bottom: 3px; color: var(--faint); font: 700 8.5px var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .step-dots { display: flex; gap: 5px; }
+    .step-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(148, 185, 219, 0.25); transition: background 0.2s, transform 0.2s; }
+    .step-dots i.on { background: var(--yellow); transform: scale(1.15); }
+
+    .mini-tag { display: inline-block; padding: 2px 7px; border-radius: 6px; background: rgba(255, 212, 59, 0.12); color: var(--yellow); font-size: 9px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .nowrap { white-space: nowrap; }
+
+    /* ================= Cover ================= */
+    .slide-cover { justify-content: center; }
+    .cover-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 26px; align-items: center; }
+    .cover-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 99px; border: 1px solid rgba(255, 212, 59, 0.34); background: var(--yellow-soft); color: var(--yellow); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .cover-title { margin: 14px 0 10px; font-size: clamp(34px, 5.3vw, 74px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
+    .cover-title .gr { background: linear-gradient(95deg, var(--brand-bright), var(--yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cover-sub { margin: 0 0 18px; max-width: 560px; color: var(--muted); font-size: clamp(13px, 1.35vw, 17px); line-height: 1.65; }
+    .cover-sub b { color: var(--text); }
+    .cover-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cover-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .cover-art { position: relative; min-height: 260px; display: grid; place-items: center; }
+    .cover-glow { position: absolute; width: 72%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(75, 139, 190, 0.45), transparent 68%); filter: blur(4px); }
+    .cover-snake { position: relative; width: min(330px, 78%); filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.4)); animation: floaty 4.2s ease-in-out infinite alternate; }
+    @keyframes floaty { to { transform: translateY(-10px) rotate(1.5deg); } }
+    .float-code { position: absolute; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(8, 23, 41, 0.9); color: var(--brand-bright); font: 600 10.5px var(--font-mono); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); }
+    .float-code.f1 { left: 0; top: 12%; color: var(--yellow); }
+    .float-code.f2 { right: 0; top: 24%; }
+    .float-code.f3 { right: 4%; bottom: 12%; color: var(--mint); }
+
+    /* ================= Agenda / why cards ================= */
+    .agenda-card { text-align: left; display: flex; flex-direction: column; gap: 6px; min-height: 126px; transition: transform 0.18s, border-color 0.18s; }
+    .agenda-card:hover { transform: translateY(-3px); border-color: var(--yellow); }
+    .agenda-card .num { color: var(--yellow); font: 800 10px var(--font-mono); letter-spacing: 0.06em; }
+    .agenda-card h3 { margin: 0; font-size: 16px; }
+    .agenda-card p { font-size: 11.5px; }
+    .agenda-card .go { margin-top: auto; color: var(--brand-bright); font-size: 10.5px; font-weight: 800; }
+
+    .why-card { text-align: left; cursor: pointer; transition: transform 0.18s, border-color 0.18s, background 0.18s; }
+    .why-card:hover { transform: translateY(-3px); border-color: var(--brand-bright); }
+    .why-card.active { border-color: var(--yellow); background: linear-gradient(180deg, rgba(255, 212, 59, 0.13), rgba(10, 25, 43, 0.82)); }
+    .why-card .big { font-size: 26px; }
+    .why-result { margin-top: 12px; min-height: 84px; }
+
+    /* ================= How Python works ================= */
+    .flow-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .flow-step { text-align: left; cursor: pointer; transition: transform 0.18s, border-color 0.18s; }
+    .flow-step:hover { transform: translateY(-2px); border-color: var(--brand-bright); }
+    .flow-step.active { border-color: var(--yellow); background: linear-gradient(180deg, rgba(255, 212, 59, 0.12), rgba(10, 25, 43, 0.85)); }
+    .flow-step .n { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: rgba(75, 139, 190, 0.24); color: var(--brand-bright); font: 800 11px var(--font-mono); margin-bottom: 8px; }
+    .flow-step.active .n { background: var(--yellow); color: #211800; }
+    .flow-step h3 { font-size: 13.5px; }
+    .flow-step p { font-size: 11px; }
+    .how-result { min-height: 172px; }
+
+    /* ================= Setup ================= */
+    .setup-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(4, 11, 21, 0.55); border: 1px solid var(--line); margin-bottom: 10px; }
+    .setup-tab { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 8px; font-size: 10.5px; font-weight: 800; }
+    .setup-tab.active { background: var(--brand); color: #fff; }
+    .setup-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    .setup-list li { display: flex; gap: 9px; align-items: flex-start; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .setup-list li .num { flex: none; width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; background: rgba(75, 139, 190, 0.25); color: var(--brand-bright); font: 800 10px var(--font-mono); margin-top: 1px; }
+    .setup-list code, .inline-code { font-family: var(--font-mono); font-size: 0.9em; color: var(--yellow); background: rgba(255, 212, 59, 0.1); padding: 1px 5px; border-radius: 5px; }
+    .setup-cmd { margin-top: 10px; }
+    .setup-cmd pre { padding: 9px 11px; font-size: 11.5px; }
+
+    /* ================= Type / item chips ================= */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(4, 11, 21, 0.5);
+      color: var(--text-soft);
+      font: 600 12px var(--font-mono);
+      transition: transform 0.16s, border-color 0.18s, background 0.18s;
+    }
+    .chip:hover { transform: translateY(-2px); border-color: var(--brand-bright); }
+    .chip.active { border-color: var(--yellow); background: var(--yellow-soft); color: var(--yellow); }
+    .type-result { margin-top: 12px; min-height: 92px; }
+    .type-result .type-name { color: var(--yellow); font: 700 18px var(--font-mono); }
+
+    /* ================= Interactive layouts ================= */
+    .control-card { display: flex; flex-direction: column; gap: 9px; }
+    .control-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .control-row > * { flex: 1; min-width: 90px; }
+    .control-row > .no-grow { flex: 0 0 auto; min-width: 0; }
+    .range { width: 100%; accent-color: var(--yellow); }
+    .big-output { font: 800 clamp(17px, 1.8vw, 23px) var(--font-ui); color: var(--yellow); letter-spacing: -0.02em; }
+    .out-lines { display: grid; gap: 3px; }
+    .out-lines div { padding: 3px 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.035); animation: lineIn 0.25s var(--ease); }
+    @keyframes lineIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+    /* code with active lines */
+    .code-lines { padding: 10px 12px; margin: 0; font: 500 clamp(10.5px, 1.02vw, 12.8px)/1.65 var(--font-mono); color: #e3f0fb; overflow-x: auto; }
+    .code-lines .ln { display: flex; gap: 10px; padding: 1px 6px; margin: 0 -6px; border-radius: 7px; border-left: 2px solid transparent; transition: background 0.2s, border-color 0.2s; white-space: pre; }
+    .code-lines .ln .no { color: var(--faint); width: 14px; text-align: right; flex: none; user-select: none; font-size: 0.82em; line-height: inherit; }
+    .code-lines .ln.active { background: rgba(255, 212, 59, 0.1); border-left-color: var(--yellow); }
+    .code-lines .ln.active .no { color: var(--yellow); }
+
+    /* list builder */
+    .list-items { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; margin: 8px 0; }
+    .list-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 10px; border-radius: 9px; border: 1px solid rgba(124, 196, 255, 0.28); background: rgba(75, 139, 190, 0.14); color: var(--text); font: 600 11.5px var(--font-mono); }
+    .list-chip button { border: 0; background: transparent; color: var(--rose); font-weight: 800; padding: 0 2px; line-height: 1; }
+    .empty-note { color: var(--faint); font-size: 11.5px; padding: 6px 0; }
+
+    /* dictionary */
+    .dict-btns { display: grid; gap: 6px; }
+    .dict-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(4, 11, 21, 0.45); color: var(--text-soft); font-size: 12px; font-weight: 700; }
+    .dict-btn:hover, .dict-btn.active { border-color: var(--yellow); background: var(--yellow-soft); color: var(--yellow); }
+    .dict-btn small { color: var(--faint); font-weight: 600; }
+
+    /* quiz */
+    .quiz-q { padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(4, 11, 21, 0.33); }
+    .quiz-q + .quiz-q { margin-top: 6px; }
+    .quiz-q .q-title { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--text); }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .quiz-opt { text-align: left; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: rgba(18, 42, 69, 0.6); color: var(--text-soft); font-size: 11px; font-weight: 600; }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--brand-bright); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(52, 211, 153, 0.15); color: #b5f5dc; }
+    .quiz-opt.wrong { border-color: var(--rose); background: rgba(251, 113, 133, 0.14); color: #ffc2cb; }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-feedback { margin-top: 5px; color: var(--muted); font-size: 10.8px; min-height: 16px; }
+
+    /* praktikum order */
+    .order-pool, .order-answer { display: flex; flex-direction: column; gap: 6px; min-height: 128px; padding: 8px; border-radius: 12px; border: 1px dashed var(--line-strong); background: rgba(4, 11, 21, 0.38); }
+    .order-item { width: 100%; text-align: left; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 500 11.5px var(--font-mono); white-space: pre; display: flex; align-items: center; gap: 8px; transition: transform 0.15s, border-color 0.15s, background 0.15s; }
+    .order-item:hover { border-color: var(--yellow); transform: translateX(2px); }
+    .order-item .idx { width: 18px; height: 18px; border-radius: 6px; background: rgba(75, 139, 190, 0.25); color: var(--brand-bright); display: grid; place-items: center; font: 700 9px var(--font-ui); flex: none; }
+    .order-answer .order-item { background: rgba(75, 139, 190, 0.16); border-color: rgba(124, 196, 255, 0.28); }
+    .order-answer .order-item.correct { border-color: var(--green); background: rgba(52, 211, 153, 0.13); }
+    .order-answer .order-item.wrong { border-color: var(--rose); background: rgba(251, 113, 133, 0.13); }
+    .order-empty { color: var(--faint); font-size: 11px; text-align: center; margin: auto; font-family: var(--font-ui); }
+    .order-feedback { margin-top: 8px; font-size: 11.5px; color: var(--muted); min-height: 18px; }
+    .order-feedback.ok { color: var(--green); }
+    .order-feedback.no { color: var(--rose); }
+
+    /* live coding */
+    .py-editor { width: 100%; min-height: 154px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--code-border); background: var(--code-bg); color: #e3f0fb; font: 500 11.5px/1.7 var(--font-mono); outline: none; white-space: pre; tab-size: 4; }
+    .py-editor:focus { border-color: var(--brand-bright); }
+    .py-gate { padding: 9px 11px; border-radius: 11px; border: 1px solid rgba(255, 212, 59, 0.3); background: var(--yellow-soft); color: var(--muted); font-size: 11.5px; line-height: 1.55; margin-bottom: 8px; }
+    .py-gate b { color: var(--yellow); }
+    .py-out { min-height: 90px; max-height: 150px; overflow: auto; }
+    .py-status { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .py-status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+    .py-status.online .dot { background: var(--green); }
+    .py-status.offline .dot { background: var(--yellow); }
+
+    /* closing */
+    .closing-box { text-align: center; padding: 8px 0; }
+    .closing-emoji { font-size: clamp(40px, 5vw, 62px); line-height: 1; margin-bottom: 8px; }
+    .closing-title { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 44px); letter-spacing: -0.04em; line-height: 1.08; }
+    .closing-sub { margin: 0 auto 14px; max-width: 760px; color: var(--muted); font-size: clamp(12px, 1.2vw, 15px); line-height: 1.65; }
+    .closing-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .recap-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .recap-row span { padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: rgba(4, 11, 21, 0.35); color: var(--text-soft); font-size: 10.5px; font-weight: 700; }
+
+    /* overview modal */
+    .overview {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 9, 17, 0.86);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px;
+      overflow: auto;
+    }
+    .overview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .overview-head h2 { margin: 0; font-size: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .overview-item { text-align: left; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; gap: 8px; align-items: center; }
+    .overview-item:hover, .overview-item.active { border-color: var(--yellow); background: var(--surface-2); }
+    .overview-item .n { color: var(--yellow); font: 700 10px var(--font-mono); flex: none; }
+    .overview-item .t { font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overview-item .m { margin-left: auto; color: var(--faint); font-size: 9px; white-space: nowrap; }
+
+    @keyframes pulseSoft { 50% { box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.16); } }
+
+    @media (max-width: 900px) {
+      body { display: block; overflow: hidden; }
+      .deck {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: 0;
+        grid-template-rows: 48px 3px minmax(0, 1fr) 52px;
+      }
+      .top-module { display: none; }
+      .chrome-btn .label { display: none; }
+      .slide { padding: 16px 14px 20px; }
+      .cover-grid, .split, .split.wide-left, .grid-2, .grid-3, .grid-4, .flow-row { grid-template-columns: 1fr; }
+      .cover-art { min-height: 190px; order: -1; }
+      .cover-snake { width: min(190px, 60%); }
+      .float-code { font-size: 9px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .why-result, .how-result { min-height: 0; }
+      .key-hint { display: none; }
+      .deck-dots { display: none; }
+      .footer-center { justify-content: center; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .quiz-opts { grid-template-columns: 1fr; }
+      .cover-title { font-size: 38px; }
+      .s-title { font-size: 27px; }
+      .nav-btn .nav-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <script src="../assets/runtime.js"></script>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <header class="stage-top">
+      <a class="deck-brand" href="index.html" title="Buka situs materi PythonLab">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="5" y="5" width="38" height="38" rx="12" fill="#102b4a"/><path d="M14 32c0-7.6 5-13 12.5-13h2.2c4.6 0 7.6 2.9 7.6 7s-3 6.9-7.6 6.9h-6.8c-2.1 0-3.7 1.5-3.7 3.5s1.6 3.5 3.7 3.5h9.4" stroke="#ffd43b" stroke-width="4.6" stroke-linecap="round"/><circle cx="29.2" cy="25" r="1.9" fill="#fff"/><circle cx="30" cy="25" r=".9" fill="#0c2540"/></svg>
+        </span>
+        <span class="brand-name">PythonLab</span>
+        <span class="brand-mode">Slide Interaktif</span>
+      </a>
+      <span class="top-module" id="topModule">Intro</span>
+      <div class="top-actions">
+        <button class="chrome-btn" id="overviewBtn" type="button" title="Peta slide (M)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="label">Peta slide</span>
+        </button>
+        <button class="chrome-btn" id="fullscreenBtn" type="button" title="Layar penuh (F)">
+          <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <span class="label">Layar penuh</span>
+        </button>
+        <a class="chrome-btn exit" href="index.html">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+          <span class="label">Materi</span>
+        </a>
+      </div>
+    </header>
+    <div class="stage-progress"><span id="progressBar"></span></div>
+
+    <main class="stage-viewport" id="viewport">
+      <!-- 1. COVER -->
+      <section class="slide slide-cover is-active" id="cover" data-id="cover" data-title="Belajar Python dari Nol" data-module="Intro">
+        <div class="slide-inner">
+          <div class="cover-grid">
+            <div>
+              <span class="cover-eyebrow">🐍 Kelas interaktif untuk pemula</span>
+              <h1 class="cover-title">Belajar <span class="gr">Python</span><br>dari nol, dengan ramah.</h1>
+              <p class="cover-sub">Bayangkan Python seperti menulis catatan untuk komputer: <b>pendek, jelas, dan langsung bisa dicoba</b>. Kita akan berkenalan dari program pertama sampai membuat buku kas sederhana. Klik, geser, dan coba semua bagian interaktifnya!</p>
+              <div class="cover-actions">
+                <button class="btn yellow" id="startDeckBtn" type="button">▶ Mulai dari awal</button>
+                <a class="btn ghost" href="index.html">📚 Buka situs materi</a>
+              </div>
+              <div class="cover-pills">
+                <span class="pill">🎬 <b>21</b> slide</span>
+                <span class="pill">🧠 <b>Ramah awam</b></span>
+                <span class="pill">👆 <b>Banyak simulasi</b></span>
+                <span class="pill">⌨️ <b>← →</b> untuk pindah</span>
+              </div>
+            </div>
+            <div class="cover-art" aria-hidden="true">
+              <div class="cover-glow"></div>
+              <svg class="cover-snake" viewBox="0 0 340 300" fill="none">
+                <path d="M54 230c0-84 54-160 138-160h8c38 0 66 24 66 57s-28 56-66 56H136c-22 0-37 15-37 34s15 33 37 33h72" stroke="#4b8bbe" stroke-width="42" stroke-linecap="round"/>
+                <path d="M54 230c0-84 54-160 138-160h8c38 0 66 24 66 57s-28 56-66 56H136c-22 0-37 15-37 34s15 33 37 33h72" stroke="#ffd43b" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 25"/>
+                <circle cx="214" cy="126" r="12" fill="#06101d"/>
+                <circle cx="219" cy="121" r="4.5" fill="#fff"/>
+                <path d="M286 182c18 0 30 7 36 17" stroke="#fb7185" stroke-width="9" stroke-linecap="round"/>
+                <path d="M160 56c10-13 23-20 38-24" stroke="#7cc4ff" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+              </svg>
+              <span class="float-code f1">print("Halo!")</span>
+              <span class="float-code f2">for i in range(3):</span>
+              <span class="float-code f3">nama = "Sari"</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AGENDA -->
+      <section class="slide" id="agenda" data-id="agenda" data-title="Peta Perjalanan" data-module="Intro">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🗺️ Agenda</div>
+            <h2 class="s-title">Empat <span class="accent">petualangan</span> kecil.</h2>
+            <p class="s-sub">Klik kartu untuk langsung menuju modulnya, atau ikuti urutan slide dengan tombol panah. Tidak ada yang perlu dihafal—cukup dipahami dan dicoba.</p>
+          </header>
+          <div class="grid-4">
+            <button class="card agenda-card tint-blue" type="button" data-goto="why">
+              <span class="num">01 · FONDASI</span>
+              <h3>Kenalan &amp; alat</h3>
+              <p>Kenapa Python seru, cara ia bekerja, menyiapkan alat, dan program pertama.</p>
+              <span class="go">Mulai di sini →</span>
+            </button>
+            <button class="card agenda-card tint-mint" type="button" data-goto="if">
+              <span class="num">02 · ALUR PROGRAM</span>
+              <h3>Ambil keputusan</h3>
+              <p>Variabel, operator, input, if/elif/else, perulangan, dan fungsi.</p>
+              <span class="go">Buka modul →</span>
+            </button>
+            <button class="card agenda-card tint-yellow" type="button" data-goto="list">
+              <span class="num">03 · MENGOLAH DATA</span>
+              <h3>Rak &amp; buku kontak</h3>
+              <p>Simpan banyak data dengan list dan dictionary, lalu bermain dengan teks.</p>
+              <span class="go">Buka modul →</span>
+            </button>
+            <button class="card agenda-card tint-blue" type="button" data-goto="error">
+              <span class="num">04 · PROYEK</span>
+              <h3>Tangguh &amp; berkarya</h3>
+              <p>Menangani error, membaca file, memakai modul, lalu proyek buku kas.</p>
+              <span class="go">Buka modul →</span>
+            </button>
+          </div>
+          <div class="note yellow" style="margin-top:14px">
+            <span class="ic">💡</span>
+            <div><b>Cara pakai slide ini:</b> gunakan tombol <b>←</b> / <b>→</b>, klik bagian yang berwarna kuning untuk mencoba, dan jangan takut salah. Ini tempat latihan, bukan ujian.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHY PYTHON -->
+      <section class="slide" id="why" data-id="why" data-title="Kenapa Python?" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🐍 Kenalan dulu</div>
+            <h2 class="s-title">Kenapa banyak orang <span class="accent">jatuh cinta</span> pada Python?</h2>
+            <p class="s-sub">Python dibuat tahun 1991 oleh Guido van Rossum. Kuncinya: <b>mudah dibaca manusia</b>. Klik tiap kartu untuk melihat contohnya.</p>
+          </header>
+          <div class="grid-4" id="whyCards">
+            <button class="card why-card" type="button" data-why="web">
+              <span class="big">🌐</span>
+              <h3>Bikin web</h3>
+              <p>Dari halaman sederhana sampai layanan besar.</p>
+            </button>
+            <button class="card why-card" type="button" data-why="data">
+              <span class="big">📊</span>
+              <h3>Mengolah data</h3>
+              <p>Rapikan tabel, hitung rata-rata, buat grafik.</p>
+            </button>
+            <button class="card why-card" type="button" data-why="auto">
+              <span class="big">🤖</span>
+              <h3>Otomasi</h3>
+              <p>Suruh komputer mengerjakan tugas berulang.</p>
+            </button>
+            <button class="card why-card" type="button" data-why="ai">
+              <span class="big">✨</span>
+              <h3>Data &amp; AI</h3>
+              <p>Bahasa favorit untuk eksperimen kecerdasan buatan.</p>
+            </button>
+          </div>
+          <div class="card why-result" id="whyResult">
+            <span class="mini-tag">Contoh</span>
+            <p style="margin-top:6px" id="whyResultText">Klik salah satu kartu di atas untuk melihat contoh singkat Python di bidang tersebut.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOW PYTHON WORKS -->
+      <section class="slide" id="how" data-id="how" data-title="Cara Python Bekerja" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧠 Cara kerja</div>
+            <h2 class="s-title">Python itu seperti <span class="blue">koki membaca resep</span>.</h2>
+            <p class="s-sub">Kamu menulis langkah-langkahnya (kode), lalu <b>interpreter Python</b> membaca dari atas ke bawah dan mengerjakannya satu per satu.</p>
+          </header>
+          <div class="flow-row" id="howSteps">
+            <button class="card flow-step active" type="button" data-how="0">
+              <span class="n">1</span>
+              <h3>✍️ Kamu menulis kode</h3>
+              <p>Simpan di file berakhiran <code>.py</code>, misalnya <code>main.py</code>.</p>
+            </button>
+            <button class="card flow-step" type="button" data-how="1">
+              <span class="n">2</span>
+              <h3>🐍 Python membaca</h3>
+              <p>Interpreter membaca baris demi baris dari atas ke bawah.</p>
+            </button>
+            <button class="card flow-step" type="button" data-how="2">
+              <span class="n">3</span>
+              <h3>💬 Hasil muncul</h3>
+              <p>Output tampil di layar, atau pesan error memberi petunjuk.</p>
+            </button>
+          </div>
+          <div class="card how-result" id="howResult">
+            <div class="row-between" style="margin-bottom:8px">
+              <span class="mini-tag" id="howTag">Langkah 1 · Menulis</span>
+              <div class="step-dots" id="howDots"><i class="on"></i><i></i><i></i></div>
+            </div>
+            <div id="howBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETUP -->
+      <section class="slide" id="setup" data-id="setup" data-title="Siapkan Alatmu" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧰 Persiapan</div>
+            <h2 class="s-title">Siapkan <span class="accent">alatmu</span>, lalu mulai.</h2>
+            <p class="s-sub">Untuk mencoba di Playground slide ini kamu belum perlu memasang apa pun. Kalau ingin menjalankan Python di komputermu sendiri, ikuti langkah singkat ini.</p>
+          </header>
+          <div class="split">
+            <div class="card">
+              <div class="setup-tabs" role="tablist" aria-label="Pilih sistem operasi">
+                <button class="setup-tab active" type="button" data-os="windows">Windows</button>
+                <button class="setup-tab" type="button" data-os="macos">macOS</button>
+                <button class="setup-tab" type="button" data-os="linux">Linux</button>
+              </div>
+              <ol class="setup-list" id="setupSteps"></ol>
+              <div class="setup-cmd code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+                <pre id="setupCmd"></pre>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="card tint-yellow">
+                <span class="big">⬇️</span>
+                <h3>Unduh Python 3</h3>
+                <p>Ambil installer resmi dari <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>. Di Windows, <b>centang “Add python.exe to PATH”</b>.</p>
+                <div class="row" style="margin-top:9px">
+                  <a class="btn yellow small" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Buka python.org</a>
+                  <a class="btn small" href="index.html#/setup">Panduan lengkap →</a>
+                </div>
+              </div>
+              <div class="note mint">
+                <span class="ic">✅</span>
+                <div><b>Cek cepat:</b> buka terminal baru, ketik <code>python3 --version</code> (Windows: <code>python --version</code>). Kalau muncul <b>Python 3.10+</b>, kamu siap.</div>
+              </div>
+              <div class="note">
+                <span class="ic">🧩</span>
+                <div><b>Editor opsional:</b> VS Code + ekstensi Python dari Microsoft. Bisa juga mulai dengan IDLE bawaan Python.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HELLO -->
+      <section class="slide" id="hello" data-id="hello" data-title="Program Pertama" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">👋 Program pertama</div>
+            <h2 class="s-title">Satu baris, dan komputer <span class="accent">berbicara</span>.</h2>
+            <p class="s-sub">Ketik pesanmu di kotak bawah. Lihat bagaimana pesan itu berubah menjadi kode Python dan output-nya. Inilah inti perintah <code>print()</code>.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <label class="field-label" for="helloInput">Pesan yang ingin dicetak</label>
+              <input class="field" id="helloInput" type="text" value="Halo, Python!" maxlength="60" autocomplete="off">
+              <div class="note yellow">
+                <span class="ic">💡</span>
+                <div><b>Tanda kutip</b> menandai bahwa itu teks (string). Apa yang ada di dalam kutip akan dicetak apa adanya oleh <code>print()</code>.</div>
+              </div>
+              <div class="note">
+                <span class="ic">🎮</span>
+                <div>Coba ganti dengan namamu, atau tambahkan emoji 🐍. Perhatikan kode di kanan ikut berubah!</div>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span><span class="tag">kode</span></div>
+                <pre id="helloCode"></pre>
+              </div>
+              <div class="term-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>output</span><span class="tag">terminal</span></div>
+                <pre><span class="prompt">$</span> python3 main.py
+<span id="helloOut"></span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PRINT -->
+      <section class="slide" id="print" data-id="print" data-title="print & Komentar" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🖨️ print &amp; komentar</div>
+            <h2 class="s-title">Bicara lewat <span class="blue">print()</span>.</h2>
+            <p class="s-sub"><code>print()</code> mencetak nilai lalu pindah baris. Ia juga bisa mencetak banyak nilai sekaligus, mengatur pemisah, atau menahan pindah baris. Klik contoh untuk melihat hasilnya.</p>
+          </header>
+          <div class="split">
+            <div class="card">
+              <span class="mini-tag">Pilih contoh</span>
+              <div class="chips" id="printTabs" style="margin:9px 0 10px">
+                <button class="chip active" type="button" data-print="0">print("Halo")</button>
+                <button class="chip" type="button" data-print="1">print("Halo", "Dunia")</button>
+                <button class="chip" type="button" data-print="2">print("A", "B", sep="-")</button>
+                <button class="chip" type="button" data-print="3">print("Halo", end="!")</button>
+              </div>
+              <div class="out-panel" id="printOut"></div>
+              <div class="note yellow" style="margin-top:10px">
+                <span class="ic">💬</span>
+                <div><b>Komentar</b> dimulai dengan tanda <code>#</code>. Python mengabaikannya. Komentar berguna untuk menulis catatan bagi pembaca kode.</div>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span><span class="tag">klik kode</span></div>
+                <pre id="printCode"></pre>
+              </div>
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>komentar</span></div>
+                <pre><span class="tk-com"># Ini komentar, tidak dijalankan</span>
+print(<span class="tk-str">"Halo"</span>)  <span class="tk-com"># komentar di samping kode</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. VARIABEL -->
+      <section class="slide" id="variabel" data-id="variabel" data-title="Variabel" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">📦 Variabel</div>
+            <h2 class="s-title">Variabel: <span class="accent">kotak berlabel</span> untuk menyimpan nilai.</h2>
+            <p class="s-sub">Tanda <code>=</code> berarti “masukkan nilai di kanan ke dalam kotak bernama di kiri”. Ubah isi kotak di bawah dan lihat kodenya berubah.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <div class="control-row">
+                <div>
+                  <label class="field-label" for="varNama">nama</label>
+                  <input class="field" id="varNama" type="text" value="Sari" maxlength="20" autocomplete="off">
+                </div>
+                <div>
+                  <label class="field-label" for="varUmur">umur</label>
+                  <input class="field" id="varUmur" type="number" value="17" min="1" max="120">
+                </div>
+              </div>
+              <div class="out-panel" id="varOut"></div>
+              <div class="note yellow">
+                <span class="ic">🏷️</span>
+                <div><b>Aturan nama variabel:</b> huruf kecil, boleh angka dan garis bawah, tidak diawali angka, tanpa spasi. Contoh: <code>nama_lengkap</code>, <code>umur</code>.</div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span><span class="tag">kode + output</span></div>
+              <pre id="varCode"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. TIPE DATA -->
+      <section class="slide" id="tipe" data-id="tipe" data-title="Tipe Data" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧩 Tipe data</div>
+            <h2 class="s-title">Setiap nilai punya <span class="blue">jenis</span>.</h2>
+            <p class="s-sub">Angka dan teks itu berbeda. Klik nilai di bawah untuk melihat tipe yang dipakai Python dan artinya.</p>
+          </header>
+          <div class="split">
+            <div>
+              <div class="chips" id="typeChips">
+                <button class="chip active" type="button" data-type="int">17</button>
+                <button class="chip" type="button" data-type="float">158.5</button>
+                <button class="chip" type="button" data-type="str">"Halo"</button>
+                <button class="chip" type="button" data-type="bool">True</button>
+                <button class="chip" type="button" data-type="none">None</button>
+              </div>
+              <div class="card type-result" id="typeResult"></div>
+              <div class="note" style="margin-top:10px">
+                <span class="ic">🔎</span>
+                <div>Fungsi <code>type(17).__name__</code> menghasilkan <code>int</code>. Gunakan saat penasaran dengan tipe sebuah nilai.</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:9px">
+              <div class="card"><span class="mini-tag">int</span><h3 style="margin-top:6px">Bilangan bulat</h3><p><code>17</code>, <code>-3</code>, <code>1000</code></p></div>
+              <div class="card"><span class="mini-tag">float</span><h3 style="margin-top:6px">Bilangan desimal</h3><p><code>158.5</code>, <code>3.14</code> memakai titik.</p></div>
+              <div class="card"><span class="mini-tag">str</span><h3 style="margin-top:6px">Teks</h3><p><code>"Halo"</code>, <code>'Rina'</code> diapit kutip.</p></div>
+              <div class="card"><span class="mini-tag">bool</span><h3 style="margin-top:6px">Benar / salah</h3><p><code>True</code> atau <code>False</code> saja.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. OPERATOR & INPUT -->
+      <section class="slide" id="operator" data-id="operator" data-title="Operator & Input" data-module="Fondasi">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧮 Berhitung &amp; bertanya</div>
+            <h2 class="s-title">Operator &amp; <span class="accent">input()</span>: ajak pengguna bicara.</h2>
+            <p class="s-sub">Coba kalkulator kecil ini. Lihat juga hasil pembagian bulat <code>//</code>, sisa bagi <code>%</code>, dan pangkat <code>**</code>. Di bawahnya ada rahasia <code>input()</code>.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <div class="control-row">
+                <div>
+                  <label class="field-label" for="opA">angka pertama</label>
+                  <input class="field" id="opA" type="number" value="17" step="any">
+                </div>
+                <div class="no-grow" style="width:86px">
+                  <label class="field-label" for="opSelect">operator</label>
+                  <select class="field" id="opSelect">
+                    <option value="+">+</option>
+                    <option value="-">−</option>
+                    <option value="*">×</option>
+                    <option value="/">÷</option>
+                    <option value="//">//</option>
+                    <option value="%">%</option>
+                    <option value="**">**</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="opB">angka kedua</label>
+                  <input class="field" id="opB" type="number" value="5" step="any">
+                </div>
+              </div>
+              <div class="out-panel" id="opOut"></div>
+              <div class="code-box" style="margin-top:2px">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span></div>
+                <pre id="opCode"></pre>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="card tint-yellow">
+                <span class="big">⌨️</span>
+                <h3>input() selalu menghasilkan teks</h3>
+                <p>Kalau ingin menghitung umur, ubah dulu dengan <code>int()</code>. Pola paling aman:</p>
+                <div class="code-box" style="margin-top:8px">
+                  <pre><span class="tk-var">nama</span> = <span class="tk-fn">input</span>(<span class="tk-str">"Nama: "</span>)
+<span class="tk-var">umur</span> = <span class="tk-fn">int</span>(<span class="tk-fn">input</span>(<span class="tk-str">"Umur: "</span>))
+<span class="tk-fn">print</span>(<span class="tk-str">f</span><span class="tk-str">"Halo {nama}!"</span>)</pre>
+                </div>
+              </div>
+              <div class="note">
+                <span class="ic">⚠️</span>
+                <div><b>Hati-hati:</b> <code>"17" + 1</code> akan error karena teks tidak bisa ditambah angka. Gunakan <code>int("17") + 1</code>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. IF -->
+      <section class="slide" id="if" data-id="if" data-title="if / elif / else" data-module="Alur Program">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🚦 Percabangan</div>
+            <h2 class="s-title">if / elif / else: <span class="accent">pilih jalan</span> yang tepat.</h2>
+            <p class="s-sub">Geser nilai di bawah. Lihat cabang mana yang dijalankan Python dan bagaimana kode yang aktif disorot.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <div class="row-between">
+                <label class="field-label" for="gradeInput" style="margin:0">nilai siswa</label>
+                <span class="big-output" id="gradeValue">82</span>
+              </div>
+              <input class="range" id="gradeInput" type="range" min="0" max="100" value="82" step="1">
+              <div class="out-panel" id="gradeOut"></div>
+              <div class="note yellow">
+                <span class="ic">📏</span>
+                <div><b>Indentasi 4 spasi</b> menunjukkan baris mana yang termasuk blok <code>if</code>. Baris yang rata kiri dijalankan setelah blok selesai, apa pun hasil kondisinya.</div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span><span class="tag">baris aktif menyala</span></div>
+              <div class="code-lines" id="gradeCode"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. LOOP -->
+      <section class="slide" id="loop" data-id="loop" data-title="Perulangan for & while" data-module="Alur Program">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🔁 Perulangan</div>
+            <h2 class="s-title">for &amp; while: <span class="blue">ulangi</span> tanpa menulis ulang.</h2>
+            <p class="s-sub">Geser jumlah putaran dan lihat komputer bekerja. Inilah kekuatan loop: satu perintah, dikerjakan berkali-kali.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <div class="row-between">
+                <label class="field-label" for="loopInput" style="margin:0">jumlah putaran</label>
+                <span class="pill">🐍 <b id="loopCount">4</b> putaran</span>
+              </div>
+              <input class="range" id="loopInput" type="range" min="1" max="6" value="4" step="1">
+              <div class="out-panel out-lines" id="loopOut"></div>
+              <div class="note yellow">
+                <span class="ic">♾️</span>
+                <div><b>while</b> mengulang selama kondisi benar. Jangan lupa mengubah variabel kondisinya, misalnya <code>energi -= 1</code>, agar tidak berulang selamanya.</div>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>for</span></div>
+                <pre id="loopCode"></pre>
+              </div>
+              <div class="grid-2" style="gap:9px">
+                <div class="card"><h3>🔁 for</h3><p>Untuk jumlah pasti atau setiap item list.</p></div>
+                <div class="card"><h3>⏳ while</h3><p>Untuk mengulang sampai kondisi berubah.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. FUNGSI -->
+      <section class="slide" id="fungsi" data-id="fungsi" data-title="Fungsi" data-module="Alur Program">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧁 Fungsi</div>
+            <h2 class="s-title">Fungsi: <span class="accent">resep kecil</span> yang bisa dipakai berkali-kali.</h2>
+            <p class="s-sub">Bahan masuk lewat parameter, hasil keluar lewat <code>return</code>. Tulis nama di bawah dan panggil fungsi <code>sapa()</code>.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <label class="field-label" for="funcName">nama yang dikirim ke sapa()</label>
+              <div class="control-row">
+                <input class="field" id="funcName" type="text" value="Rina" maxlength="24" autocomplete="off">
+                <button class="btn primary no-grow" id="funcCall" type="button">▶ Panggil sapa()</button>
+              </div>
+              <div class="out-panel" id="funcOut"></div>
+              <div class="grid-3" style="gap:8px; margin-top:2px">
+                <div class="card tint-blue" style="padding:10px"><span class="mini-tag">1</span><p style="margin-top:5px"><b>Masuk:</b> parameter <code>nama</code></p></div>
+                <div class="card tint-yellow" style="padding:10px"><span class="mini-tag">2</span><p style="margin-top:5px"><b>Olah:</b> susun kalimat</p></div>
+                <div class="card tint-mint" style="padding:10px"><span class="mini-tag">3</span><p style="margin-top:5px"><b>Keluar:</b> nilai <code>return</code></p></div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span></div>
+              <pre id="funcCode"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. LIST -->
+      <section class="slide" id="list" data-id="list" data-title="List" data-module="Mengolah Data">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🗂️ List</div>
+            <h2 class="s-title">List: <span class="blue">rak bernomor</span> untuk banyak data.</h2>
+            <p class="s-sub">Tambahkan buah ke rak, lalu klik untuk menghapus. Perhatikan bahwa nomor indeks dimulai dari <b>0</b>, dan <code>len()</code> menghitung isinya.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <div class="control-row">
+                <input class="field" id="listInput" type="text" placeholder="Nama buah baru…" maxlength="20" autocomplete="off">
+                <button class="btn primary no-grow" id="listAdd" type="button">➕ append()</button>
+              </div>
+              <div class="list-items" id="listItems"></div>
+              <div class="out-panel" id="listOut"></div>
+              <div class="note yellow">
+                <span class="ic">🔢</span>
+                <div>Ambil isi list dengan indeks: <code>buah[0]</code>, <code>buah[1]</code>, dan <code>buah[-1]</code> untuk elemen terakhir.</div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span><span class="tag">aksi terakhir</span></div>
+              <pre id="listCode"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. DICTIONARY -->
+      <section class="slide" id="dictionary" data-id="dictionary" data-title="Dictionary" data-module="Mengolah Data">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">📖 Dictionary</div>
+            <h2 class="s-title">Dictionary: <span class="accent">buku kontak</span> untuk data berpasangan.</h2>
+            <p class="s-sub">Setiap nilai punya label (<b>key</b>). Klik kontak di bawah untuk melihat nilainya, seperti mencari nama di ponsel.</p>
+          </header>
+          <div class="split">
+            <div class="card">
+              <span class="mini-tag">Klik untuk mencari</span>
+              <div class="dict-btns" id="dictBtns" style="margin-top:9px">
+                <button class="dict-btn active" type="button" data-key="Rina"><span>👩 Rina</span><small>key</small></button>
+                <button class="dict-btn" type="button" data-key="Budi"><span>👨 Budi</span><small>key</small></button>
+                <button class="dict-btn" type="button" data-key="Sari"><span>👧 Sari</span><small>key</small></button>
+              </div>
+              <div class="out-panel" id="dictOut" style="margin-top:10px"></div>
+              <div class="note" style="margin-top:10px">
+                <span class="ic">🛟</span>
+                <div>Kalau key belum tentu ada, pakai <code>siswa.get("Rina", "tidak ada")</code> agar tidak error.</div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span></div>
+              <pre id="dictCode"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. STRING -->
+      <section class="slide" id="string" data-id="string" data-title="Mengolah Teks" data-module="Mengolah Data">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">✏️ String</div>
+            <h2 class="s-title">Bermain dengan <span class="blue">teks</span> dan huruf.</h2>
+            <p class="s-sub">Teks bisa diubah kapital, dipotong, dirapikan, atau dihitung panjangnya. Klik tombol method di bawah.</p>
+          </header>
+          <div class="split">
+            <div class="card control-card">
+              <label class="field-label" for="strInput">teks</label>
+              <input class="field" id="strInput" type="text" value="  Belajar Python  " maxlength="60" autocomplete="off">
+              <div class="chips" id="strBtns">
+                <button class="chip" type="button" data-str="upper">.upper()</button>
+                <button class="chip" type="button" data-str="lower">.lower()</button>
+                <button class="chip" type="button" data-str="title">.title()</button>
+                <button class="chip" type="button" data-str="strip">.strip()</button>
+                <button class="chip" type="button" data-str="len">len()</button>
+                <button class="chip" type="button" data-str="split">.split()</button>
+                <button class="chip" type="button" data-str="replace">.replace("a","o")</button>
+              </div>
+              <div class="out-panel" id="strOut"></div>
+              <div class="note yellow">
+                <span class="ic">🧵</span>
+                <div>String tidak berubah di tempat. Method mengembalikan teks <b>baru</b>, jadi simpan hasilnya ke variabel atau tampilkan.</div>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>main.py</span></div>
+              <pre id="strCode"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. ERROR -->
+      <section class="slide" id="error" data-id="error" data-title="Menangani Error" data-module="Proyek">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🛠️ Error &amp; try/except</div>
+            <h2 class="s-title">Error itu <span class="accent">petunjuk</span>, bukan musuh.</h2>
+            <p class="s-sub">Setiap pesan error memberi tahu apa yang salah. Klik kartu error untuk melihat penyebab dan cara memperbaikinya.</p>
+          </header>
+          <div class="split">
+            <div>
+              <div class="grid-2" id="errCards" style="gap:8px">
+                <button class="card why-card" type="button" data-err="ValueError"><h3>ValueError</h3><p>Nilai tidak cocok saat dikonversi.</p></button>
+                <button class="card why-card" type="button" data-err="ZeroDivisionError"><h3>ZeroDivisionError</h3><p>Membagi angka dengan nol.</p></button>
+                <button class="card why-card" type="button" data-err="IndexError"><h3>IndexError</h3><p>Indeks list di luar batas.</p></button>
+                <button class="card why-card" type="button" data-err="KeyError"><h3>KeyError</h3><p>Key dictionary tidak ditemukan.</p></button>
+                <button class="card why-card" type="button" data-err="FileNotFoundError"><h3>FileNotFoundError</h3><p>File yang dibuka belum ada.</p></button>
+                <button class="card why-card" type="button" data-err="SyntaxError"><h3>SyntaxError</h3><p>Penulisan kode belum benar.</p></button>
+              </div>
+              <div class="out-panel" id="errOut" style="margin-top:10px"></div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>try / except</span><span class="tag">aman</span></div>
+                <pre><span class="tk-kw">try</span>:
+    umur = <span class="tk-fn">int</span>(<span class="tk-str">"dua puluh"</span>)
+<span class="tk-kw">except</span> <span class="tk-typ">ValueError</span>:
+    <span class="tk-fn">print</span>(<span class="tk-str">"Umur harus berupa angka."</span>)
+<span class="tk-kw">finally</span>:
+    <span class="tk-fn">print</span>(<span class="tk-str">"Pemeriksaan selesai."</span>)</pre>
+              </div>
+              <div class="note mint">
+                <span class="ic">💚</span>
+                <div><b>Kebiasaan baik:</b> baca jenis error dan nomor barisnya, lalu perbaiki satu per satu. Hampir semua programmer melihat error setiap hari.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. QUIZ -->
+      <section class="slide" id="quiz" data-id="quiz" data-title="Kuis Cepat" data-module="Praktikum">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🎯 Kuis cepat</div>
+            <h2 class="s-title">Uji pemahamanmu dengan <span class="accent">ringan</span>.</h2>
+            <p class="s-sub">Pilih satu jawaban untuk setiap pertanyaan. Kamu langsung mendapat penjelasan, jadi salah pun tetap belajar.</p>
+          </header>
+          <div class="split">
+            <div id="quizList"></div>
+            <div style="display:grid; gap:10px; align-content:start">
+              <div class="card tint-yellow">
+                <span class="mini-tag">Skor</span>
+                <div class="big-output" id="quizScore" style="margin-top:6px">0 / 3</div>
+                <p style="margin-top:4px" id="quizNote">Belum dijawab. Santai saja!</p>
+                <button class="btn small" id="quizReset" type="button" style="margin-top:9px">🔄 Ulangi kuis</button>
+              </div>
+              <div class="note">
+                <span class="ic">🌱</span>
+                <div><b>Ingat:</b> tujuan kuis ini bukan menilai, tetapi membantu kamu tahu bagian mana yang perlu diulang.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. PRAKTIKUM -->
+      <section class="slide" id="praktikum" data-id="praktikum" data-title="Praktikum: Susun Kode" data-module="Praktikum">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">🧩 Praktikum</div>
+            <h2 class="s-title">Susun potongan kode menjadi <span class="blue">program yang benar</span>.</h2>
+            <p class="s-sub">Tujuan: buat program yang menjumlahkan angka 1 sampai 3 lalu mencetak hasilnya (6). Klik baris di kiri untuk memasukkannya ke urutan di kanan. Klik baris di kanan untuk mengembalikannya.</p>
+          </header>
+          <div class="split">
+            <div class="card">
+              <span class="mini-tag">Potongan kode</span>
+              <div class="order-pool" id="orderPool" style="margin-top:8px"></div>
+            </div>
+            <div class="card">
+              <div class="row-between">
+                <span class="mini-tag">Urutanmu</span>
+                <button class="btn small ghost" id="orderReset" type="button">↺ Kosongkan</button>
+              </div>
+              <div class="order-answer" id="orderAnswer" style="margin-top:8px"></div>
+              <div class="row" style="margin-top:9px">
+                <button class="btn primary small" id="orderCheck" type="button">✅ Periksa urutan</button>
+                <span class="order-feedback" id="orderFeedback" style="margin:0"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20. LIVE CODING -->
+      <section class="slide" id="live" data-id="live" data-title="Live Coding" data-module="Praktikum">
+        <div class="slide-inner">
+          <header class="s-head">
+            <div class="s-kicker">⌨️ Ujian kecil / live coding</div>
+            <h2 class="s-title">Saatnya menulis kode Python <span class="accent">sungguhan</span>.</h2>
+            <p class="s-sub">Tugas: baca nama dan umur dari input, lalu cetak dua baris: <b>Halo, &lt;nama&gt;!</b> dan <b>Tahun depan umurmu &lt;umur + 1&gt; tahun.</b> Input contoh sudah disiapkan.</p>
+          </header>
+          <div class="split">
+            <div>
+              <div class="py-gate" id="pyGateNote">Memeriksa ketersediaan runner Python…</div>
+              <textarea class="py-editor" id="pyEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor kode Python"></textarea>
+              <div class="row" style="margin-top:8px">
+                <button class="btn primary small py-run" id="pyRunBtn" type="button">▶ Jalankan</button>
+                <button class="btn small" id="pyResetBtn" type="button">↺ Reset</button>
+                <span class="py-status" id="pyRunnerStatus"><span class="dot"></span>memeriksa…</span>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px">
+              <div class="card" style="padding:12px">
+                <span class="mini-tag">Input yang dikirim (stdin)</span>
+                <textarea class="field" id="pyStdin" rows="2" spellcheck="false" style="margin-top:6px; font-family:var(--font-mono); font-size:11.5px">Rina
+16</textarea>
+              </div>
+              <div class="code-box">
+                <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>output</span><span class="tag">target</span></div>
+                <pre class="py-out" id="pyOut"><span class="tk-com"># Output yang diharapkan:
+Halo, Rina!
+Tahun depan umurmu 17 tahun.</span></pre>
+              </div>
+              <div class="note yellow">
+                <span class="ic">💡</span>
+                <div>Gunakan <code>input()</code> untuk membaca nama dan <code>int(input())</code> untuk umur. Lalu cetak dengan <code>print(f"...")</code>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 21. CLOSING -->
+      <section class="slide" id="closing" data-id="closing" data-title="Langkah Selanjutnya" data-module="Penutup">
+        <div class="slide-inner">
+          <div class="closing-box">
+            <div class="closing-emoji">🐍🎉</div>
+            <h2 class="closing-title">Kamu sudah mulai! <span class="accent">Lanjut terus, ya.</span></h2>
+            <p class="closing-sub">Belajar coding itu seperti belajar bersepeda: sedikit goyah di awal, lalu makin lancar karena sering mencoba. Buka situs materi untuk membaca versi lengkap dengan penjelasan setiap baris, latihan, dan proyek buku kas.</p>
+            <div class="closing-links">
+              <a class="btn yellow" href="index.html">📚 Buka Situs Materi</a>
+              <a class="btn primary" href="index.html#/playground">▶ Main di Playground</a>
+              <a class="btn" href="index.html#/latihan">🏋️ Latihan Kode</a>
+              <a class="btn ghost" href="index.html#/cheatsheet">📋 Cheatsheet</a>
+            </div>
+            <div class="recap-row">
+              <span>🖨️ print</span>
+              <span>📦 variabel</span>
+              <span>🚦 if/elif/else</span>
+              <span>🔁 for &amp; while</span>
+              <span>🧁 fungsi</span>
+              <span>🗂️ list</span>
+              <span>📖 dictionary</span>
+              <span>🛠️ try/except</span>
+            </div>
+            <p class="closing-sub" style="margin-top:14px; margin-bottom:0">Ingin menjalankan kode di laptop sendiri? Pasang Python dari <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> atau pakai aplikasi desktop Anhar Lab.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="overview" id="overview" hidden>
+      <div class="overview-head">
+        <h2>🗺️ Peta slide</h2>
+        <button class="btn small" id="overviewClose" type="button">Tutup (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <footer class="stage-footer">
+      <button class="nav-btn" id="prevBtn" type="button" title="Slide sebelumnya (←)">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span class="nav-label">Sebelumnya</span>
+      </button>
+      <div class="footer-center">
+        <div class="deck-dots" id="dots"></div>
+        <span class="key-hint"><kbd>←</kbd> <kbd>→</kbd> pindah · <kbd>M</kbd> peta · <kbd>F</kbd> layar penuh</span>
+      </div>
+      <span class="slide-count" id="slideCount">1 / 21</span>
+      <button class="nav-btn" id="nextBtn" type="button" title="Slide berikutnya (→)">
+        <span class="nav-label">Berikutnya</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const esc = (value = "") => String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+    /* ================= Deck navigation ================= */
+    const slides = $$(".slide");
+    const total = slides.length;
+    let current = -1;
+
+    const dotsWrap = $("#dots");
+    const overviewGrid = $("#overviewGrid");
+    dotsWrap.innerHTML = slides.map((s, i) => `<button class="deck-dot" type="button" data-slide="${i}" aria-label="Slide ${i + 1}: ${esc(s.dataset.title)}" title="${esc(s.dataset.title)}"></button>`).join("");
+    overviewGrid.innerHTML = slides.map((s, i) => `<button class="overview-item" type="button" data-slide="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(s.dataset.title)}</span><span class="m">${esc(s.dataset.module || "")}</span></button>`).join("");
+
+    function goTo(index, updateHash = true) {
+      const next = Math.max(0, Math.min(total - 1, Number(index) || 0));
+      if (next === current && slides[current].classList.contains("is-active")) return;
+      current = next;
+      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
+      slides[current].scrollTop = 0;
+      const slide = slides[current];
+      $("#progressBar").style.width = `${((current + 1) / total) * 100}%`;
+      $("#slideCount").textContent = `${current + 1} / ${total}`;
+      $("#topModule").textContent = slide.dataset.module || "PythonLab";
+      $("#prevBtn").disabled = current === 0;
+      $("#nextBtn").disabled = current === total - 1;
+      $$(".deck-dot").forEach((dot, i) => dot.classList.toggle("active", i === current));
+      $$(".overview-item").forEach((item, i) => item.classList.toggle("active", i === current));
+      if (updateHash && slide.id) {
+        try { history.replaceState(null, "", `#${slide.id}`); } catch {}
+      }
+      if (slide.id === "live") initLiveSlide();
+    }
+
+    $("#prevBtn").addEventListener("click", () => goTo(current - 1));
+    $("#nextBtn").addEventListener("click", () => goTo(current + 1));
+    $("#startDeckBtn").addEventListener("click", () => goTo(1));
+    dotsWrap.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-slide]");
+      if (dot) goTo(Number(dot.dataset.slide));
+    });
+    document.addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-goto]");
+      if (jump) {
+        const target = slides.findIndex((s) => s.id === jump.dataset.goto);
+        if (target >= 0) goTo(target);
+      }
+    });
+
+    // Overview
+    const overview = $("#overview");
+    const toggleOverview = (show) => {
+      const next = show ?? overview.hidden;
+      overview.hidden = !next;
+      if (next) $("#overviewClose").focus();
+    };
+    $("#overviewBtn").addEventListener("click", () => toggleOverview());
+    $("#overviewClose").addEventListener("click", () => toggleOverview(false));
+    overviewGrid.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-slide]");
+      if (!item) return;
+      goTo(Number(item.dataset.slide));
+      toggleOverview(false);
+    });
+
+    // Fullscreen
+    const toggleFullscreen = () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    };
+    $("#fullscreenBtn").addEventListener("click", toggleFullscreen);
+
+    // Keyboard
+    document.addEventListener("keydown", (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (e.key === "Escape") {
+        if (!overview.hidden) { toggleOverview(false); return; }
+      }
+      const typing = target && (target.closest("input, textarea, select, [contenteditable]") || target.isContentEditable);
+      if (typing) return;
+      const onButton = target && target.closest("button, a");
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !onButton)) {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault(); goTo(0);
+      } else if (e.key === "End") {
+        e.preventDefault(); goTo(total - 1);
+      } else if (e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        toggleOverview();
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    // Swipe on touch devices
+    let touchStartX = null;
+    const viewport = $("#viewport");
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.target.closest("input, textarea, select, button, a")) { touchStartX = null; return; }
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    viewport.addEventListener("touchend", (e) => {
+      if (touchStartX == null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 60) goTo(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Initial slide from hash
+    const initialId = (location.hash || "").replace(/^#\/?/, "");
+    const initialIndex = slides.findIndex((s) => s.id === initialId);
+    goTo(initialIndex > 0 ? initialIndex : 0, false);
+    window.addEventListener("hashchange", () => {
+      const id = (location.hash || "").replace(/^#\/?/, "");
+      const idx = slides.findIndex((s) => s.id === id);
+      if (idx >= 0 && idx !== current) goTo(idx, false);
+    });
+
+    /* ================= Slide 3: Why cards ================= */
+    const whyData = {
+      web: {
+        tag: "🌐 Web",
+        title: "Website & layanan online",
+        body: `Framework seperti <b>Django</b> dan <b>Flask</b> ditulis dengan Python. Contohnya Instagram dan Spotify memakai Python di sisi server.`,
+        code: `from flask import Flask\napp = Flask(__name__)\n\n@app.route("/")\ndef halo():\n    return "Halo dari Python!"`
+      },
+      data: {
+        tag: "📊 Data",
+        title: "Analisis data & laporan",
+        body: `Dengan library <b>pandas</b>, mengolah tabel ribuan baris jadi mudah: jumlahkan, kelompokkan, dan buat ringkasan.`,
+        code: `import pandas as pd\ndata = pd.read_csv("nilai.csv")\nprint(data["nilai"].mean())`
+      },
+      auto: {
+        tag: "🤖 Otomasi",
+        title: "Otomasi pekerjaan berulang",
+        body: `Mengganti nama banyak file, mengirim laporan, atau memindahkan data dari satu aplikasi ke aplikasi lain bisa dilakukan otomatis.`,
+        code: `import os\nfor nama in os.listdir("foto"):\n    if nama.endswith(".jpg"):\n        print("Memproses:", nama)`
+      },
+      ai: {
+        tag: "✨ AI & Sains",
+        title: "Kecerdasan buatan & riset",
+        body: `Banyak library AI populer memakai Python: <b>scikit-learn</b>, <b>TensorFlow</b>, dan <b>PyTorch</b>.`,
+        code: `from sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.fit(X, y)`
+      }
+    };
+    const whyCards = $$("[data-why]");
+    function showWhy(key) {
+      const item = whyData[key];
+      if (!item) return;
+      whyCards.forEach((c) => c.classList.toggle("active", c.dataset.why === key));
+      $("#whyResult").innerHTML = `<span class="mini-tag">${item.tag}</span>
+        <h3 style="margin:7px 0 4px; font-size:15px">${esc(item.title)}</h3>
+        <p>${item.body}</p>
+        <pre style="margin-top:9px;padding:9px 10px;border-radius:9px;background:var(--code-bg);border:1px solid var(--code-border);color:#d9ecfb;font:500 10.8px/1.6 var(--font-mono);overflow-x:auto">${esc(item.code)}</pre>`;
+    }
+    whyCards.forEach((card) => card.addEventListener("click", () => showWhy(card.dataset.why)));
+
+    /* ================= Slide 4: How Python works ================= */
+    const howData = [
+      {
+        tag: "Langkah 1 · Menulis",
+        title: "Kamu menulis resep bernama main.py",
+        body: "Semua perintah ditulis berurutan dari atas ke bawah. Setelah disimpan, file <code>.py</code> siap dijalankan.",
+        code: `# main.py\nprint("Halo, Python!")\nprint("Aku sedang belajar.")`,
+        out: ""
+      },
+      {
+        tag: "Langkah 2 · Interpreter bekerja",
+        title: "Python membaca baris demi baris",
+        body: "Interpreter membaca <code>print(\"Halo, Python!\")</code>, lalu langsung menjalankannya. Tidak perlu langkah kompilasi manual.",
+        code: `$ python3 main.py\n\n(Hati: interpreter membaca baris ke-1 → baris ke-2 → dst.)`,
+        out: ""
+      },
+      {
+        tag: "Langkah 3 · Hasil muncul",
+        title: "Output tampil atau error memberi petunjuk",
+        body: "Kalau kode benar, hasilnya muncul di layar. Kalau ada yang salah, Python menunjukkan jenis error dan baris yang perlu diperiksa.",
+        code: `$ python3 main.py\nHalo, Python!\nAku sedang belajar.`,
+        out: ""
+      }
+    ];
+    let howIndex = 0;
+    function showHow(i) {
+      howIndex = i;
+      const item = howData[i];
+      $$("#howSteps .flow-step").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      $("#howTag").textContent = item.tag;
+      $$("#howDots i").forEach((dot, idx) => dot.classList.toggle("on", idx === i));
+      $("#howBody").innerHTML = `
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <h3 style="margin:0 0 5px;font-size:14.5px">${esc(item.title)}</h3>
+            <p style="margin:0;color:var(--muted);font-size:12px;line-height:1.6">${item.body}</p>
+          </div>
+          <div class="term-box"><div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span>terminal</span></div><pre>${esc(item.code)}</pre></div>
+        </div>
+        <div class="row" style="margin-top:9px">
+          <button class="btn small" type="button" id="howNext">${i === howData.length - 1 ? "↺ Ulangi dari awal" : "Langkah berikutnya →"}</button>
+        </div>`;
+      $("#howNext").addEventListener("click", () => showHow((howIndex + 1) % howData.length));
+    }
+    $$("#howSteps .flow-step").forEach((b) => b.addEventListener("click", () => showHow(Number(b.dataset.how))));
+    showHow(0);
+
+    /* ================= Slide 5: Setup OS tabs ================= */
+    const setupOS = {
+      windows: {
+        steps: [
+          "Buka <b>python.org/downloads</b>, klik <b>Download Python 3.x</b>.",
+          "Di layar pertama installer, <b>centang “Add python.exe to PATH”</b>, lalu klik <b>Install Now</b>.",
+          "Tutup semua PowerShell/VS Code, lalu buka terminal baru untuk mengecek versi."
+        ],
+        cmd: `$ python --version\nPython 3.12.x   ← versi bisa berbeda\n\n# Kalau tidak dikenali, coba:\n$ py --version`
+      },
+      macos: {
+        steps: [
+          "Buka <b>python.org/downloads</b>, unduh installer <b>macOS universal2</b>.",
+          "Buka file <code>.pkg</code> dan ikuti petunjuknya. Pengguna Homebrew bisa memakai <code>brew install python</code>.",
+          "Buka Terminal baru, lalu cek dengan perintah python3."
+        ],
+        cmd: `$ python3 --version\nPython 3.12.x   ← versi bisa berbeda\n\n# Alternatif Homebrew:\n$ brew install python`
+      },
+      linux: {
+        steps: [
+          "Cek dulu apakah Python sudah ada dengan <code>python3 --version</code>.",
+          "Kalau belum ada, Ubuntu/Debian: <code>sudo apt install python3 python3-pip</code>. Fedora: <code>sudo dnf install python3 python3-pip</code>.",
+          "Pasang ekstensi Python di VS Code bila ingin editor yang nyaman."
+        ],
+        cmd: `$ python3 --version\nPython 3.12.x\n\n$ sudo apt update && sudo apt install python3 python3-pip`
+      }
+    };
+    function showSetup(os) {
+      const data = setupOS[os] || setupOS.windows;
+      $$(".setup-tab").forEach((b) => b.classList.toggle("active", b.dataset.os === os));
+      $("#setupSteps").innerHTML = data.steps.map((step, i) => `<li><span class="num">${i + 1}</span><span>${step}</span></li>`).join("");
+      $("#setupCmd").textContent = data.cmd;
+    }
+    $$(".setup-tab").forEach((b) => b.addEventListener("click", () => showSetup(b.dataset.os)));
+    showSetup("windows");
+
+    /* ================= Slide 6: Hello input ================= */
+    function updateHello() {
+      const value = $("#helloInput").value;
+      const escaped = value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const code = `print("${escaped}")`;
+      $("#helloCode").innerHTML = `<span class="tk-fn">print</span>(<span class="tk-str">"${esc(escaped)}"</span>)`;
+      $("#helloOut").textContent = value;
+    }
+    $("#helloInput").addEventListener("input", updateHello);
+    updateHello();
+
+    /* ================= Slide 7: print demos ================= */
+    const printData = [
+      { code: `print("Halo")`, out: "Halo", explain: "Mencetak satu nilai lalu pindah baris." },
+      { code: `print("Halo", "Dunia")`, out: "Halo Dunia", explain: "Dua nilai dipisahkan koma → Python menambahkan spasi di antaranya." },
+      { code: `print("A", "B", sep="-")`, out: "A-B", explain: "Parameter sep=\"-\" mengganti pemisah spasi menjadi tanda hubung." },
+      { code: `print("Halo", end="!")`, out: "Halo!", explain: "Parameter end=\"!\" mengganti akhir baris (newline) menjadi tanda seru." }
+    ];
+    function showPrint(i) {
+      const item = printData[i];
+      $$("#printTabs .chip").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      const html = esc(item.code)
+        .replace(/(&quot;.*?&quot;)/g, '<span class="tk-str">$1</span>')
+        .replace(/\bprint\b/g, '<span class="tk-fn">print</span>')
+        .replace(/\bsep\b|\bend\b/g, '<span class="tk-kw">$&</span>');
+      $("#printCode").innerHTML = html;
+      $("#printOut").innerHTML = `<span class="label">Hasil di layar</span>${esc(item.out)}\n<span style="color:var(--faint);font-family:var(--font-ui);font-size:10.5px">${esc(item.explain)}</span>`;
+    }
+    $$("#printTabs .chip").forEach((b) => b.addEventListener("click", () => showPrint(Number(b.dataset.print))));
+    showPrint(0);
+
+    /* ================= Slide 8: Variabel ================= */
+    function updateVars() {
+      const nama = $("#varNama").value.trim() || "Teman";
+      const umurRaw = Number($("#varUmur").value);
+      const umur = Number.isFinite(umurRaw) && umurRaw > 0 ? Math.round(umurRaw) : 17;
+      const safeNama = nama.replace(/"/g, "'");
+      $("#varCode").innerHTML = `<span class="tk-var">nama</span> = <span class="tk-str">"${esc(safeNama)}"</span>\n<span class="tk-var">umur</span> = <span class="tk-num">${umur}</span>\n<span class="tk-fn">print</span>(<span class="tk-str">f</span><span class="tk-str">"Halo, {nama}!"</span>)\n<span class="tk-fn">print</span>(<span class="tk-str">f</span><span class="tk-str">"Tahun depan umurmu {umur + 1} tahun."</span>)\n\n<span class="tk-com"># output:</span>\n<span class="tk-com">Halo, ${esc(safeNama)}!</span>\n<span class="tk-com">Tahun depan umurmu ${umur + 1} tahun.</span>`;
+      $("#varOut").innerHTML = `<span class="label">Isi kotak saat ini</span>nama = "${esc(safeNama)}"\numur = ${umur}\n\nHalo, ${esc(safeNama)}!\nTahun depan umurmu ${umur + 1} tahun.`;
+    }
+    $("#varNama").addEventListener("input", updateVars);
+    $("#varUmur").addEventListener("input", updateVars);
+    updateVars();
+
+    /* ================= Slide 9: Tipe data ================= */
+    const typeData = {
+      int: { name: "int", desc: "Bilangan bulat (tanpa desimal). Cocok untuk menghitung jumlah, umur, skor.", sample: `angka = 17\nprint(angka + 3)   # 20\nprint(type(angka).__name__)  # int` },
+      float: { name: "float", desc: "Bilangan desimal. Di Python selalu memakai titik, bukan koma.", sample: `tinggi = 158.5\nprint(tinggi + 1.5)  # 160.0\nprint(type(tinggi).__name__)  # float` },
+      str: { name: "str", desc: "Teks atau string. Selalu diapit tanda kutip dua atau satu.", sample: `nama = "Rina"\nprint("Halo, " + nama)  # Halo, Rina\nprint(type(nama).__name__)  # str` },
+      bool: { name: "bool", desc: "Nilai benar/salah. Hanya bisa True atau False (huruf T dan F kapital).", sample: `sudah_belajar = True\nprint(sudah_belajar)  # True\nprint(type(sudah_belajar).__name__)  # bool` },
+      none: { name: "None", desc: "Penanda “belum ada nilai”. Berbeda dengan 0 atau teks kosong.", sample: `hasil = None\nprint(hasil)  # None\nprint(type(hasil).__name__)  # NoneType` }
+    };
+    function showType(key) {
+      const item = typeData[key];
+      $$("#typeChips .chip").forEach((b) => b.classList.toggle("active", b.dataset.type === key));
+      $("#typeResult").innerHTML = `<span class="mini-tag">Tipe</span>
+        <div class="type-name" style="margin-top:5px">${item.name}</div>
+        <p style="margin:5px 0 8px">${esc(item.desc)}</p>
+        <pre style="margin:0;padding:8px 9px;border-radius:8px;background:var(--code-bg);border:1px solid var(--code-border);color:#d9ecfb;font:500 10.8px/1.6 var(--font-mono);overflow-x:auto">${esc(item.sample)}</pre>`;
+    }
+    $$("#typeChips .chip").forEach((b) => b.addEventListener("click", () => showType(b.dataset.type)));
+    showType("int");
+
+    /* ================= Slide 10: Operator ================= */
+    function updateOp() {
+      const aRaw = $("#opA").value;
+      const bRaw = $("#opB").value;
+      const a = Number(aRaw);
+      const b = Number(bRaw);
+      const op = $("#opSelect").value;
+      const valid = aRaw !== "" && bRaw !== "" && Number.isFinite(a) && Number.isFinite(b);
+      let resultText;
+      if (!valid) resultText = "Masukkan dua angka dulu, ya.";
+      else if ((op === "/" || op === "//" || op === "%") && b === 0) resultText = "⚠️ Tidak bisa membagi dengan nol! (ZeroDivisionError)";
+      else {
+        let result;
+        if (op === "+") result = a + b;
+        else if (op === "-") result = a - b;
+        else if (op === "*") result = a * b;
+        else if (op === "/") result = a / b;
+        else if (op === "//") result = Math.floor(a / b);
+        else if (op === "%") result = a % b;
+        else result = a ** b;
+        resultText = String(Number(result.toFixed(6)));
+      }
+      $("#opOut").innerHTML = `<span class="label">Hasil</span>${esc(aRaw || "?")} ${op} ${esc(bRaw || "?")} = ${esc(resultText)}`;
+      $("#opCode").innerHTML = `<span class="tk-var">a</span> = <span class="tk-num">${valid ? a : "?"}</span>\n<span class="tk-var">b</span> = <span class="tk-num">${valid ? b : "?"}</span>\n<span class="tk-fn">print</span>(a <span class="tk-kw">${esc(op)}</span> b)   <span class="tk-com"># ${esc(resultText)}</span>`;
+    }
+    ["opA", "opB", "opSelect"].forEach((id) => $("#" + id).addEventListener("input", updateOp));
+    $("#opSelect").addEventListener("change", updateOp);
+    updateOp();
+
+    /* ================= Slide 11: if / grade ================= */
+    function updateGrade() {
+      const nilai = Number($("#gradeInput").value);
+      $("#gradeValue").textContent = nilai;
+      let status, activeRow;
+      if (nilai >= 90) { status = "A"; activeRow = 1; }
+      else if (nilai >= 80) { status = "B"; activeRow = 3; }
+      else if (nilai >= 70) { status = "C"; activeRow = 5; }
+      else { status = "Perlu belajar lagi"; activeRow = 7; }
+      const lines = [
+        ["nilai = " + nilai, false],
+        ["if nilai >= 90:", activeRow === 1],
+        ['    status = "A"', activeRow === 1],
+        ["elif nilai >= 80:", activeRow === 3],
+        ['    status = "B"', activeRow === 3],
+        ["elif nilai >= 70:", activeRow === 5],
+        ['    status = "C"', activeRow === 5],
+        ["else:", activeRow === 7],
+        ['    status = "Perlu belajar lagi"', activeRow === 7],
+        ['print("Nilai:", nilai, "→", status)', false]
+      ];
+      $("#gradeCode").innerHTML = lines.map((line, i) => `<div class="ln${line[1] ? " active" : ""}"><span class="no">${i + 1}</span><span>${esc(line[0])}</span></div>`).join("");
+      $("#gradeOut").innerHTML = `<span class="label">Output program</span>Nilai: ${nilai} → ${esc(status)}`;
+    }
+    $("#gradeInput").addEventListener("input", updateGrade);
+    updateGrade();
+
+    /* ================= Slide 12: loop ================= */
+    function updateLoop() {
+      const n = Number($("#loopInput").value);
+      $("#loopCount").textContent = n;
+      const lines = [];
+      for (let i = 1; i <= n; i++) lines.push(`Putaran ke-${i}`);
+      $("#loopOut").innerHTML = `<span class="label">Output</span>${lines.map((line) => `<div>${esc(line)}</div>`).join("")}<div style="color:var(--green)">Selesai!</div>`;
+      $("#loopCode").innerHTML = `<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-fn">range</span>(<span class="tk-num">1</span>, <span class="tk-num">${n + 1}</span>):\n    <span class="tk-fn">print</span>(<span class="tk-str">f</span><span class="tk-str">"Putaran ke-{i}"</span>)\n<span class="tk-fn">print</span>(<span class="tk-str">"Selesai!"</span>)`;
+    }
+    $("#loopInput").addEventListener("input", updateLoop);
+    updateLoop();
+
+    /* ================= Slide 13: fungsi ================= */
+    function updateFunc() {
+      const nama = $("#funcName").value.trim() || "Teman";
+      const safe = nama.replace(/"/g, "'");
+      $("#funcCode").innerHTML = `<span class="tk-kw">def</span> <span class="tk-fn">sapa</span>(nama):\n    <span class="tk-kw">return</span> <span class="tk-str">f</span><span class="tk-str">"Halo, {nama}!"</span>\n\n<span class="tk-var">hasil</span> = <span class="tk-fn">sapa</span>(<span class="tk-str">"${esc(safe)}"</span>)\n<span class="tk-fn">print</span>(hasil)\n\n<span class="tk-com"># output:</span>\n<span class="tk-com">Halo, ${esc(safe)}!</span>`;
+      $("#funcOut").innerHTML = `<span class="label">Alur pemanggilan</span>sapa("${esc(safe)}")\n  → parameter nama = "${esc(safe)}"\n  → return "Halo, ${esc(safe)}!"\n  → print → Halo, ${esc(safe)}!`;
+    }
+    $("#funcName").addEventListener("input", updateFunc);
+    $("#funcCall").addEventListener("click", () => {
+      updateFunc();
+      const btn = $("#funcCall");
+      btn.textContent = "✓ Terpanggil!";
+      setTimeout(() => { btn.innerHTML = "▶ Panggil sapa()"; }, 900);
+    });
+    updateFunc();
+
+    /* ================= Slide 14: list ================= */
+    let fruits = ["apel", "jeruk"];
+    let lastListAction = 'buah = ["apel", "jeruk"]';
+    function renderList() {
+      const wrap = $("#listItems");
+      wrap.innerHTML = fruits.length
+        ? fruits.map((item, i) => `<span class="list-chip">${esc(item)} <button type="button" data-remove="${i}" aria-label="Hapus ${esc(item)}">×</button></span>`).join("")
+        : `<span class="empty-note">List kosong. Tambahkan buah pertama!</span>`;
+      const pretty = JSON.stringify(fruits).replace(/,/g, ", ");
+      $("#listOut").innerHTML = `<span class="label">Isi list saat ini</span>${esc(pretty)}\nlen(buah) = ${fruits.length}`;
+      const actionLine = lastListAction.startsWith("buah =") ? "# tambahkan buah dengan append()" : lastListAction;
+      $("#listCode").innerHTML = `<span class="tk-var">buah</span> = ${esc(pretty)}\n<span class="tk-com">${esc(actionLine)}</span>\n\n<span class="tk-com"># buah = ${esc(pretty)}</span>`;
+    }
+    function addFruit() {
+      const input = $("#listInput");
+      const value = input.value.trim();
+      if (!value) { input.focus(); return; }
+      fruits.push(value);
+      lastListAction = `buah.append("${value.replace(/"/g, "'")}")  # menambah di akhir`;
+      input.value = "";
+      renderList();
+    }
+    $("#listAdd").addEventListener("click", addFruit);
+    $("#listInput").addEventListener("keydown", (e) => { if (e.key === "Enter") addFruit(); });
+    $("#listItems").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove]");
+      if (!btn) return;
+      const removed = fruits.splice(Number(btn.dataset.remove), 1)[0];
+      lastListAction = `buah.remove("${removed.replace(/"/g, "'")}")  # menghapus nilai`;
+      renderList();
+    });
+    renderList();
+
+    /* ================= Slide 15: dictionary ================= */
+    const contacts = { Rina: { nomor: "08123", kelas: "X-A" }, Budi: { nomor: "08999", kelas: "X-B" }, Sari: { nomor: "08555", kelas: "X-A" } };
+    function showContact(key) {
+      const item = contacts[key];
+      $$("#dictBtns .dict-btn").forEach((b) => b.classList.toggle("active", b.dataset.key === key));
+      $("#dictOut").innerHTML = `<span class="label">Hasil pencarian</span>siswa["${esc(key)}"] → ${esc(JSON.stringify(item))}`;
+      $("#dictCode").innerHTML = `<span class="tk-var">siswa</span> = {\n    <span class="tk-str">"Rina"</span>: {<span class="tk-str">"nomor"</span>: <span class="tk-str">"08123"</span>, <span class="tk-str">"kelas"</span>: <span class="tk-str">"X-A"</span>},\n    <span class="tk-str">"Budi"</span>: {<span class="tk-str">"nomor"</span>: <span class="tk-str">"08999"</span>, <span class="tk-str">"kelas"</span>: <span class="tk-str">"X-B"</span>},\n    <span class="tk-str">"Sari"</span>: {<span class="tk-str">"nomor"</span>: <span class="tk-str">"08555"</span>, <span class="tk-str">"kelas"</span>: <span class="tk-str">"X-A"</span>}\n}\n\n<span class="tk-fn">print</span>(siswa[<span class="tk-str">"${esc(key)}"</span>])\n<span class="tk-com"># ${esc(JSON.stringify(item))}</span>`;
+    }
+    $$("#dictBtns .dict-btn").forEach((b) => b.addEventListener("click", () => showContact(b.dataset.key)));
+    showContact("Rina");
+
+    /* ================= Slide 16: string lab ================= */
+    const strLabels = {
+      upper: { code: ".upper()", desc: "semua huruf jadi kapital" },
+      lower: { code: ".lower()", desc: "semua huruf jadi kecil" },
+      title: { code: ".title()", desc: "huruf pertama tiap kata kapital" },
+      strip: { code: ".strip()", desc: "menghapus spasi di awal & akhir" },
+      len: { code: "len(teks)", desc: "menghitung jumlah karakter" },
+      split: { code: ".split()", desc: "memecah teks menjadi list kata" },
+      replace: { code: '.replace("a", "o")', desc: "mengganti huruf a menjadi o" }
+    };
+    function runStr(method) {
+      const teks = $("#strInput").value;
+      let result, expr, label;
+      if (method === "upper") { result = teks.toUpperCase(); expr = "teks.upper()"; }
+      else if (method === "lower") { result = teks.toLowerCase(); expr = "teks.lower()"; }
+      else if (method === "title") { result = teks.trim().replace(/\b\w/g, (c) => c.toUpperCase()); expr = "teks.title()"; }
+      else if (method === "strip") { result = teks.trim(); expr = "teks.strip()"; }
+      else if (method === "len") { result = String(teks.length); expr = "len(teks)"; }
+      else if (method === "split") { result = JSON.stringify(teks.trim().split(/\s+/).filter(Boolean)); expr = "teks.split()"; }
+      else { result = teks.replace(/a/g, "o"); expr = 'teks.replace("a", "o")'; }
+      label = strLabels[method]?.desc || "";
+      const displayResult = method === "split" ? result.replace(/,/g, ", ") : `"${result}"`;
+      $("#strOut").innerHTML = `<span class="label">Hasil</span>${esc(displayResult)}\n<span style="color:var(--faint);font-family:var(--font-ui);font-size:10.5px">${esc(label)}</span>`;
+      $("#strCode").innerHTML = `<span class="tk-var">teks</span> = <span class="tk-str">"${esc(teks.replace(/"/g, '\\"'))}"</span>\n<span class="tk-var">hasil</span> = ${esc(expr)}\n<span class="tk-fn">print</span>(hasil)\n\n<span class="tk-com"># ${esc(displayResult)}</span>`;
+      $$("#strBtns .chip").forEach((b) => b.classList.toggle("active", b.dataset.str === method));
+    }
+    $("#strInput").addEventListener("input", () => runStr($("#strBtns .chip.active")?.dataset.str || "upper"));
+    $$("#strBtns .chip").forEach((b) => b.addEventListener("click", () => runStr(b.dataset.str)));
+    runStr("upper");
+
+    /* ================= Slide 17: errors ================= */
+    const errData = {
+      ValueError: { cause: "Nilai tidak cocok saat dikonversi, misalnya int(\"abc\").", fix: "Pastikan teks berisi angka, atau tangkap dengan try/except ValueError." },
+      ZeroDivisionError: { cause: "Membagi angka dengan nol, misalnya 10 / 0.", fix: "Periksa nilai pembagi sebelum membagi, atau tangkap dengan except ZeroDivisionError." },
+      IndexError: { cause: "Mengambil indeks list yang tidak ada, misalnya [1, 2][5].", fix: "Cek panjang list dengan len(), ingat indeks terakhir adalah len(list) - 1." },
+      KeyError: { cause: "Key dictionary tidak ditemukan, misalnya siswa[\"nilai\"].", fix: "Gunakan siswa.get(\"nilai\", 0) atau cek dengan if \"nilai\" in siswa." },
+      FileNotFoundError: { cause: "Membuka file yang belum ada di folder tersebut.", fix: "Cek nama file dan foldernya, atau tangkap dengan except FileNotFoundError." },
+      SyntaxError: { cause: "Penulisan kode salah: lupa titik dua, tanda kurung, atau kutip.", fix: "Baca nomor baris di pesan error, lalu periksa pasangan kurung dan kutip." }
+    };
+    function showErr(name) {
+      const item = errData[name];
+      $$("#errCards .why-card").forEach((c) => c.classList.toggle("active", c.dataset.err === name));
+      $("#errOut").innerHTML = `<span class="mini-tag">${esc(name)}</span>
+        <div style="margin-top:6px"><b style="color:var(--text)">Penyebab:</b> ${esc(item.cause)}</div>
+        <div style="margin-top:3px"><b style="color:var(--green)">Cara memperbaiki:</b> ${esc(item.fix)}</div>`;
+    }
+    $$("#errCards .why-card").forEach((c) => c.addEventListener("click", () => showErr(c.dataset.err)));
+    showErr("ValueError");
+
+    /* ================= Slide 18: quiz ================= */
+    const quizQuestions = [
+      { q: "Perintah apa untuk mencetak teks ke layar?", opts: ["echo()", "print()", "say()", "console.log()"], answer: 1, explain: "Di Python, print() mencetak nilai ke layar lalu pindah baris." },
+      { q: "Apa hasil dari 17 // 5?", opts: ["3.4", "3", "2", "4"], answer: 1, explain: "// adalah pembagian bulat: 17 dibagi 5 hasilnya 3 sisa 2." },
+      { q: "Bagaimana cara membuat fungsi bernama sapa?", opts: ["function sapa():", "def sapa():", "func sapa():", "make sapa():"], answer: 1, explain: "Fungsi di Python dibuat dengan kata kunci def, diikuti nama, tanda kurung, dan titik dua." }
+    ];
+    let quizScore = 0;
+    let quizAnswered = new Set();
+    function renderQuiz() {
+      quizScore = 0;
+      quizAnswered = new Set();
+      $("#quizScore").textContent = `0 / ${quizQuestions.length}`;
+      $("#quizNote").textContent = "Belum dijawab. Santai saja!";
+      $("#quizList").innerHTML = quizQuestions.map((q, qi) => `
+        <div class="quiz-q" data-q="${qi}">
+          <p class="q-title"><span style="color:var(--yellow)">${qi + 1}.</span> ${esc(q.q)}</p>
+          <div class="quiz-opts">${q.opts.map((opt, oi) => `<button class="quiz-opt" type="button" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`).join("")}</div>
+          <div class="quiz-feedback" data-fb="${qi}"></div>
+        </div>`).join("");
+    }
+    $("#quizList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      const qi = Number(btn.dataset.q);
+      if (quizAnswered.has(qi)) return;
+      quizAnswered.add(qi);
+      const q = quizQuestions[qi];
+      const chosen = Number(btn.dataset.o);
+      const card = btn.closest(".quiz-q");
+      card.querySelectorAll(".quiz-opt").forEach((opt, oi) => {
+        opt.disabled = true;
+        if (oi === q.answer) opt.classList.add("correct");
+        else if (oi === chosen) opt.classList.add("wrong");
+      });
+      const fb = card.querySelector(`[data-fb="${qi}"]`);
+      if (chosen === q.answer) {
+        quizScore++;
+        fb.innerHTML = `<span style="color:var(--green)"><b>Benar!</b></span> ${esc(q.explain)}`;
+      } else {
+        fb.innerHTML = `<span style="color:var(--rose)"><b>Belum tepat.</b></span> Jawaban benar ditandai hijau. ${esc(q.explain)}`;
+      }
+      $("#quizScore").textContent = `${quizScore} / ${quizQuestions.length}`;
+      if (quizAnswered.size === quizQuestions.length) {
+        $("#quizNote").textContent = quizScore === quizQuestions.length ? "Sempurna! Semua jawaban benar. 🎉" : `Kamu menjawab benar ${quizScore} dari ${quizQuestions.length}. Baca lagi penjelasannya, lalu coba lagi!`;
+      }
+    });
+    $("#quizReset").addEventListener("click", renderQuiz);
+    renderQuiz();
+
+    /* ================= Slide 19: praktikum order ================= */
+    const orderCorrect = [
+      "total = 0",
+      "for i in range(1, 4):",
+      "    total += i",
+      "print(total)"
+    ];
+    const orderShuffled = [
+      "    total += i",
+      "print(total)",
+      "total = 0",
+      "for i in range(1, 4):"
+    ];
+    let orderPoolState = [...orderShuffled];
+    let orderAnswerState = [];
+    let orderFeedbackTimer = null;
+    function renderOrder(feedback = "", cls = "") {
+      const pool = $("#orderPool");
+      const answer = $("#orderAnswer");
+      const poolItems = orderPoolState.map((line) => `<button class="order-item" type="button" data-from="pool" data-line="${esc(line)}">${esc(line)}</button>`).join("");
+      pool.innerHTML = poolItems || `<span class="order-empty">Semua potongan sudah dipindahkan ✓</span>`;
+      answer.innerHTML = orderAnswerState.length
+        ? orderAnswerState.map((line, i) => `<button class="order-item ${cls}" type="button" data-from="answer" data-line="${esc(line)}"><span class="idx">${i + 1}</span><span>${esc(line)}</span></button>`).join("")
+        : `<span class="order-empty">Klik potongan di kiri untuk menyusun urutan di sini.</span>`;
+      const fb = $("#orderFeedback");
+      fb.className = "order-feedback " + cls;
+      fb.textContent = feedback;
+    }
+    function moveOrderPiece(btn) {
+      const from = btn.dataset.from;
+      const line = btn.dataset.line;
+      if (from === "pool") {
+        const idx = orderPoolState.indexOf(line);
+        if (idx < 0) return;
+        orderPoolState.splice(idx, 1);
+        orderAnswerState.push(line);
+      } else {
+        const idx = orderAnswerState.indexOf(line);
+        if (idx < 0) return;
+        orderAnswerState.splice(idx, 1);
+        orderPoolState.push(line);
+      }
+      renderOrder();
+    }
+    $("#orderPool").addEventListener("click", (e) => {
+      const btn = e.target.closest(".order-item");
+      if (btn) moveOrderPiece(btn);
+    });
+    $("#orderAnswer").addEventListener("click", (e) => {
+      const btn = e.target.closest(".order-item");
+      if (btn) moveOrderPiece(btn);
+    });
+    $("#orderReset").addEventListener("click", () => {
+      orderPoolState = [...orderShuffled];
+      orderAnswerState = [];
+      renderOrder();
+    });
+    $("#orderCheck").addEventListener("click", () => {
+      if (orderAnswerState.length !== orderCorrect.length) {
+        renderOrder("Masih ada potongan yang belum dipindahkan. Lengkapi dulu, ya!", "no");
+        return;
+      }
+      const ok = orderAnswerState.every((line, i) => line === orderCorrect[i]);
+      if (ok) {
+        renderOrder("Tepat! total = 0 + 1 + 2 + 3 = 6, lalu dicetak. 🎉", "ok");
+      } else {
+        renderOrder("Belum tepat. Ingat: siapkan total dulu, lalu loop, jumlahkan di dalam loop, dan cetak setelah loop selesai.", "no");
+      }
+      // tandai baris benar setelah render ulang
+      if (ok) {
+        void 0;
+      }
+    });
+    renderOrder();
+
+    /* ================= Slide 20: live coding ================= */
+    const pyStarter = `# Tugas: baca nama & umur, lalu cetak:
+# Halo, <nama>!
+# Tahun depan umurmu <umur+1> tahun.
+nama = input()
+umur = int(input())
+
+# tulis kode di bawah ini
+`;
+    const pyTarget = "Halo, Rina!\nTahun depan umurmu 17 tahun.";
+    let liveInitialized = false;
+    let pyRunnerReady = false;
+
+    function initLiveSlide() {
+      if (liveInitialized) return;
+      liveInitialized = true;
+      const editor = $("#pyEditor");
+      const stdin = $("#pyStdin");
+      const out = $("#pyOut");
+      const gate = $("#pyGateNote");
+      const status = $("#pyRunnerStatus");
+      const runBtn = $("#pyRunBtn");
+      editor.value = pyStarter;
+      stdin.value = "Rina\n16";
+
+      const runtime = window.AnharLabRuntime;
+      const canRun = runtime ? runtime.canRunCode : false;
+
+      if (!canRun) {
+        gate.innerHTML = `<b>Menjalankan kode di sini membutuhkan aplikasi desktop Anhar Lab</b> (atau jalankan <code>python3 server.py</code> di localhost). Kamu tetap bisa menulis kode dan membacanya. <a href="../download.html" target="_blank" rel="noopener">Unduh aplikasi →</a>`;
+        gate.hidden = false;
+        status.className = "py-status offline";
+        status.innerHTML = `<span class="dot"></span>butuh aplikasi desktop`;
+        return;
+      }
+
+      gate.hidden = true;
+      status.className = "py-status";
+      status.innerHTML = `<span class="dot"></span>memeriksa runner…`;
+
+      fetch("/api/python/health", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => {
+          if (!data.ok) throw new Error(data.error || "offline");
+          pyRunnerReady = true;
+          status.className = "py-status online";
+          status.innerHTML = `<span class="dot"></span>${esc(data.version || "Python aktif")}`;
+        })
+        .catch(() => {
+          pyRunnerReady = false;
+          status.className = "py-status offline";
+          status.innerHTML = `<span class="dot"></span>runner Python tidak ditemukan`;
+          gate.hidden = false;
+          gate.innerHTML = `<b>Runner Python belum aktif.</b> Di browser lokal, jalankan <code>python3 server.py</code> dari folder proyek. Di aplikasi desktop, pasang Python 3.10+ dari <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> lalu buka ulang aplikasi. <a href="index.html#/setup">Panduan setup →</a>`;
+        });
+
+      runBtn.addEventListener("click", async () => {
+        if (!pyRunnerReady) {
+          status.className = "py-status offline";
+          status.innerHTML = `<span class="dot"></span>runner belum siap`;
+          return;
+        }
+        runBtn.disabled = true;
+        runBtn.textContent = "⏳ Menjalankan…";
+        out.innerHTML = `<span style="color:var(--faint)">Menjalankan kode Python…</span>`;
+        try {
+          const res = await fetch("/api/python/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code: editor.value, stdin: stdin.value })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          if (data.errors) {
+            out.innerHTML = `<span class="err" style="color:var(--rose)">${esc(data.errors)}</span>`;
+          } else {
+            const stdout = data.stdout || "";
+            const ok = stdout.trim() === pyTarget;
+            out.innerHTML = `<span style="color:${ok ? "var(--green)" : "var(--text-soft)"};font-family:var(--font-mono);font-size:11.5px;white-space:pre-wrap">${esc(stdout || "(program selesai tanpa output)")}</span>` +
+              `<div style="margin-top:8px;font-family:var(--font-ui);font-size:11px;color:${ok ? "var(--green)" : "var(--yellow)"}">${ok ? "✓ Output cocok dengan target. Hebat!" : "Output belum cocok dengan target. Bandingkan huruf, tanda baca, dan baris barunya."}</div>`;
+          }
+        } catch (error) {
+          out.innerHTML = `<span style="color:var(--rose)">${esc(error.message || "Gagal menjalankan kode.")}</span>`;
+        } finally {
+          runBtn.disabled = false;
+          runBtn.textContent = "▶ Jalankan";
+        }
+      });
+
+      $("#pyResetBtn").addEventListener("click", () => {
+        editor.value = pyStarter;
+        stdin.value = "Rina\n16";
+        out.innerHTML = `<span class="tk-com"># Output yang diharapkan:
+Halo, Rina!
+Tahun depan umurmu 17 tahun.</span>`;
+        editor.focus();
+      });
+    }
+    initLiveSlide();
+  })();
+  </script>
+</body>
+</html>

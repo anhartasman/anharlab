@@ -93,7 +93,7 @@ nav a.l.active{background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(
 .toolchain-head .ti{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#e0f2fe;font-size:21px}
 .toolchain-head h3{margin:0 0 5px;font:800 20px var(--fh)}
 .toolchain-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;max-width:760px}
-.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tcard{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}
 .tcard h4{margin:0;font:800 16px var(--fh);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .tcard h4 small{font:600 11px var(--fb);color:var(--muted);margin-left:2px}
@@ -143,12 +143,13 @@ footer a{font-weight:700;color:var(--sky-d)}
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <span class="badge">💻 <b>Aplikasi Desktop</b> · Windows · macOS · Linux</span>
     <h1>Belajar di browser.<br><span class="g">Jalankan kode</span> di aplikasi.</h1>
-    <p class="sub">Materi, kuis, dan slide Anhar Lab tetap bisa dibuka di web. Untuk <b>menjalankan kode Go &amp; Java</b> di web publik, unduh aplikasi desktopnya — kode dieksekusi langsung di komputermu, tanpa server dan bisa offline. (Di localhost, <code>python3 server.py</code> juga bisa dipakai.)</p>
+    <p class="sub">Materi, kuis, dan slide Anhar Lab tetap bisa dibuka di web. Untuk <b>menjalankan kode Go, Java &amp; Python</b> di web publik, unduh aplikasi desktopnya — kode dieksekusi langsung di komputermu, tanpa server. (Di localhost, <code>python3 server.py</code> juga bisa dipakai.)</p>
     <div class="quick">
       <a class="p" href="#unduh">⬇️ Unduh aplikasi</a>
-      <a href="#toolchain">🧰 Panduan pasang Go &amp; Java</a>
+      <a href="#toolchain">🧰 Panduan pasang Go, Java &amp; Python</a>
       <a href="./golang/">🐹 Buka kelas Golang di web</a>
       <a href="./java/">☕ Buka kelas Java di web</a>
+      <a href="./python/">🐍 Buka kelas Python di web</a>
     </div>
   </header>
 
@@ -213,7 +214,7 @@ footer a{font-weight:700;color:var(--sky-d)}
       <div class="toolchain-head">
         <div class="ti">🧰</div>
         <div>
-          <h3>Pasang Go &amp; JDK sendiri—tanpa bundel</h3>
+          <h3>Pasang toolchain Go, Java &amp; Python—tanpa bundel</h3>
           <p>Installer Anhar Lab tidak menyertakan toolchain. Pasang dari sumber resmi di bawah, ikuti panduan langkah demi langkah, lalu buka ulang aplikasi. Kamu hanya perlu memasang yang kelasmu butuhkan.</p>
         </div>
       </div>
@@ -234,8 +235,16 @@ footer a{font-weight:700;color:var(--sky-d)}
             <a href="java/#/setup">📘 Panduan setup Java →</a>
           </div>
         </article>
+        <article class="tcard">
+          <h4>🐍 Python 3.10+ <small>untuk kelas Python</small></h4>
+          <p>Unduh installer resmi Python 3. Di Windows, centang <strong>Add python.exe to PATH</strong>. Cek dengan <code>python3 --version</code> (atau <code>python --version</code>).</p>
+          <div class="tlinks">
+            <a class="ext" href="https://www.python.org/downloads/" target="_blank" rel="noopener">⬇️ Unduh di python.org</a>
+            <a href="python/#/setup">📘 Panduan setup Python →</a>
+          </div>
+        </article>
       </div>
-      <p class="tnote"><b>Tanpa memasang toolchain?</b> Materi, kuis, dan slide tetap bisa dibuka. Hanya tombol <b>Jalankan</b> di Playground, Latihan, dan Live Coding yang memerlukan Go/JDK. Setelah memasang, tutup lalu buka ulang Anhar Lab agar toolchain terdeteksi.</p>
+      <p class="tnote"><b>Tanpa memasang toolchain?</b> Materi, kuis, dan slide tetap bisa dibuka. Hanya tombol <b>Jalankan</b> di Playground, Latihan, dan Live Coding yang memerlukan Go/JDK/Python. Setelah memasang, tutup lalu buka ulang Anhar Lab agar toolchain terdeteksi.</p>
     </div>
   </section>
 
@@ -243,14 +252,14 @@ footer a{font-weight:700;color:var(--sky-d)}
     <div class="sec-head">
       <div>
         <h2>Kenapa perlu aplikasi desktop?</h2>
-        <p>Di browser kamu bisa membaca materi, mencoba alat peraga, dan membuka slide. Untuk menjalankan kode, dibutuhkan akses ke compiler di komputermu.</p>
+        <p>Di browser kamu bisa membaca materi, mencoba alat peraga, dan membuka slide. Untuk menjalankan kode, dibutuhkan akses ke compiler/interpreter di komputermu.</p>
       </div>
     </div>
     <div class="why">
       <div class="card">
         <div class="ico">⚡</div>
         <h3>Kode jalan di komputermu</h3>
-        <p>Go dan Java dikompilasi serta dijalankan langsung oleh komputer peserta. Tidak ada antrean server dan tidak perlu koneksi internet.</p>
+        <p>Go, Java, dan Python dijalankan langsung oleh komputer peserta. Tidak ada antrean server dan tidak perlu koneksi internet.</p>
       </div>
       <div class="card">
         <div class="ico">🔐</div>
@@ -279,7 +288,7 @@ footer a{font-weight:700;color:var(--sky-d)}
     </div>
     <div class="prereq">
       <span class="pi">🧰</span>
-      <div><b>Prasyarat untuk menjalankan kode:</b> pasang <a href="https://go.dev/dl/" target="_blank" rel="noopener">Go SDK</a> untuk kelas Golang dan/atau <a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">JDK 11+</a> untuk kelas Java. Aplikasi mendeteksi keduanya secara otomatis, termasuk instalasi standar di PATH, <code>JAVA_HOME</code>, dan lokasi umum di tiap sistem operasi. Panduan lengkap ada di <a href="#toolchain">Persiapan Toolchain</a>. Materi dan slide tetap bisa dibuka walau belum memasang toolchain. Untuk pengembangan lokal, browser di <code>localhost</code> tetap bisa menjalankan kode lewat <code>python3 server.py</code>.</div>
+      <div><b>Prasyarat untuk menjalankan kode:</b> pasang <a href="https://go.dev/dl/" target="_blank" rel="noopener">Go SDK</a> untuk kelas Golang, <a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">JDK 11+</a> untuk kelas Java, dan/atau <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3.10+</a> untuk kelas Python. Aplikasi mendeteksi ketiganya secara otomatis, termasuk instalasi standar di PATH, <code>JAVA_HOME</code>, dan lokasi umum di tiap sistem operasi. Panduan lengkap ada di <a href="#toolchain">Persiapan Toolchain</a>. Materi dan slide tetap bisa dibuka walau belum memasang toolchain. Untuk pengembangan lokal, browser di <code>localhost</code> tetap bisa menjalankan kode lewat <code>python3 server.py</code>.</div>
     </div>
   </section>
 

@@ -4,7 +4,7 @@
    Tiga mode:
    1. Aplikasi Tauri (window.__TAURI__ tersedia):
         fetch("/api/...") diteruskan ke command Rust `api_request`
-        sehingga Go & Java dijalankan di komputer pengguna.
+        sehingga Go, Java & Python dijalankan di komputer pengguna.
    2. Browser di localhost / 127.0.0.1 / [::1] (peserta menjalankan server.py):
         gate dilewati; fetch("/api/...") memakai backend lokal server.py.
    3. Browser remote (web publik):
@@ -104,7 +104,8 @@
       ["#lpFmt", "live-coding"],
       [".pk-run", "praktikum"],
       [".pk-run2", "praktikum"],
-      [".ex-run", "ujian"]
+      [".ex-run", "ujian"],
+      [".py-run", "live-coding"]
     ];
 
     document.addEventListener("click", (event) => {

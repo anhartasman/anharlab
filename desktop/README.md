@@ -1,11 +1,11 @@
 # Anhar Lab Desktop (Tauri v2 + Rust)
 
-Aplikasi desktop yang membungkus seluruh konten web Anhar Lab (Golang, Java, Matematika, mode slide) dan menjalankan kode **Go & Java langsung di komputer pengguna**.
+Aplikasi desktop yang membungkus seluruh konten web Anhar Lab (Golang, Java, Python, Matematika, mode slide) dan menjalankan kode **Go, Java & Python langsung di komputer pengguna**.
 
 ## Cara kerja singkat
 
 ```text
-desktop/dist/  ← salinan konten web (index.html, download.html, assets/, golang/, java/, matematika/)
+desktop/dist/  ← salinan konten web (index.html, download.html, assets/, golang/, java/, python/, matematika/)
       │  dibundel Tauri (frontendDist: ../dist)
       ▼
 WebView (window.__TAURI__ tersedia karena withGlobalTauri: true)
@@ -18,6 +18,8 @@ Rust (src-tauri/src/lib.rs)
       ├── POST /api/fmt             → go_runner::format    (gofmt via stdin)
       ├── GET  /api/java/health     → java_runner::health
       ├── POST /api/java/run        → java_runner::run     (javac + java)
+      ├── GET  /api/python/health   → python_runner::health
+      ├── POST /api/python/run      → python_runner::run   (python3 main.py)
       └── GET  /api/version
 ```
 
@@ -38,6 +40,9 @@ desktop/
     ├── icons/                   # ikon hasil `npx tauri icon app-icon.svg`
     └── src/
         ├── main.rs
+        ├── go_runner.rs
+        ├── java_runner.rs
+        ├── python_runner.rs
         ├── lib.rs               # command api_request + routing
         ├── go_runner.rs         # deteksi Go, run, gofmt, health
         ├── java_runner.rs       # deteksi JDK, javac, java, health
@@ -111,22 +116,33 @@ Urutan pencarian JDK (`java` **dan** `javac` harus ada di `bin` yang sama):
 5. Lokasi umum Homebrew (`/opt/homebrew/opt/openjdk*/bin`, `/usr/local/opt/openjdk/bin`), `/usr/bin`, `/usr/local/bin`
 6. Scan `/Library/Java/JavaVirtualMachines` (macOS), `/usr/lib/jvm` (Linux), `Program Files\{Java,Eclipse Adoptium,Microsoft,Zulu,Amazon Corretto}` dan `%LOCALAPPDATA%\Programs\...` (Windows)
 
+### Python
+
+Urutan pencarian Python 3 (minimal 3.8, disarankan 3.10+):
+
+1. `ANHARLAB_PYTHON_HOME` / `PYTHON_HOME` (folder instalasi/venv) atau `PYTHON_BIN`
+2. Data/resource aplikasi → `toolchains/python`
+3. `PATH` → `python3` (Unix) atau `python`/`python3` (Windows)
+4. Lokasi umum: `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`, `/usr/bin/python3`, atau `%LOCALAPPDATA%\Programs\Python\Python*` dan `Program Files\Python*` (Windows)
+5. Setiap kandidat diuji dengan `--version`; kandidat yang tidak bisa dijalankan dilewati.
+
 Override untuk pengujian:
 
 ```bash
-ANHARLAB_GO_HOME=/path/ke/go ANHARLAB_JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home npm run dev
+ANHARLAB_GO_HOME=/path/ke/go ANHARLAB_JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home ANHARLAB_PYTHON_HOME=/path/ke/python npm run dev
 ```
 
 Jika toolchain tidak ditemukan:
 
 - Aplikasi tetap terbuka; materi/kuis/slide tetap normal.
 - Playground menampilkan **Runner offline** + petunjuk pemasangan.
-- `/api/health` atau `/api/java/health` mengembalikan `{ "ok": false, ... }`.
+- `/api/health`, `/api/java/health`, atau `/api/python/health` mengembalikan `{ "ok": false, ... }`.
 
 ## Detail runner
 
 - **Go run**: `go run main.go` di folder temp, timeout 30 detik, output 64 KB. Compile error masuk `errors`; panic runtime masuk `stderr` + `events` (kompatibel dengan slide live coding).
 - **gofmt**: stdin → stdout, timeout 10 detik.
+- **Python run**: `python3 -I -B -X utf8 main.py` di folder temp, timeout 15 detik, output 64 KB, stdin didukung. Traceback disaring agar path folder temp tidak membingungkan pengguna.
 - **Java run**:
   - Nama file diambil dari `public class` (komentar/string diabaikan); jika tidak ada, `Main`.
   - Class yang dijalankan dicari dari deklarasi `class` terakhir sebelum `static void main(`.
@@ -151,8 +167,9 @@ Tes mencakup:
 - `process`: stdin/stdout, timeout + kill process tree, spawn error.
 - `go_runner`: run sukses, compile error → `errors`, panic → `stderr`, `gofmt`.
 - `java_runner`: deteksi `public class` di tengah komentar, class main bukan public class, stdin, compile error, runtime exception, versi JDK.
+- `python_runner`: deteksi versi Python, stdin, syntax error, runtime error (traceback tanpa path temp bocor).
 
-Tes Go/Java akan dilewati otomatis bila toolchain tidak tersedia di mesin.
+Tes Go/Java/Python akan dilewati otomatis bila toolchain tidak tersedia di mesin.
 
 ## Rilis & halaman unduh
 
@@ -179,6 +196,6 @@ Langkah rilis manual:
 3. Tanda tangani installer (Authenticode di Windows, Developer ID + notarization di macOS) bila sertifikat sudah tersedia.
 4. Push tag `v<versi>`; workflow membuat draf release dan mengunggah installer dari `target/release/bundle/`. Periksa aset lalu publish.
 5. Jika runner macOS GitHub sedang antre, build lokal dengan `npx tauri build --target universal-apple-darwin --bundles dmg` lalu unggah DMG ke release dengan `gh release upload v<versi> <dmg> --clobber`.
-6. Toolchain Go/JDK tidak dibundel. Halaman unduh mengarahkan pengguna ke tautan resmi dan panduan setup masing-masing kelas.
+6. Toolchain Go/JDK/Python tidak dibundel. Halaman unduh mengarahkan pengguna ke tautan resmi dan panduan setup masing-masing kelas.
 
 > Auto-update Tauri belum dikonfigurasi di versi ini.

@@ -1,6 +1,7 @@
 mod go_runner;
 mod java_runner;
 mod process;
+mod python_runner;
 
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -60,6 +61,7 @@ async fn api_request(
     match (method.as_str(), clean_path.as_str()) {
         ("GET", "/api/health") => ApiResponse::ok(go_runner::health(&app)),
         ("GET", "/api/java/health") => ApiResponse::ok(java_runner::health(&app)),
+        ("GET", "/api/python/health") => ApiResponse::ok(python_runner::health(&app)),
         ("GET", "/api/version") => ApiResponse::ok(json!({
             "ok": true,
             "version": env!("CARGO_PKG_VERSION"),
@@ -113,6 +115,26 @@ async fn api_request(
             {
                 Ok(result) => ApiResponse::ok(result),
                 Err(err) => ApiResponse::err(500, format!("Gagal menjalankan runner Java: {err}")),
+            }
+        }
+
+        ("POST", "/api/python/run") => {
+            let code = match read_code(&body) {
+                Ok(code) => code,
+                Err(response) => return response,
+            };
+            let stdin = text_field(&body, "stdin").unwrap_or_default();
+            if stdin.len() > MAX_STDIN_BYTES {
+                return ApiResponse::err(413, "Input terlalu besar (maksimal 64 KB).");
+            }
+            let app_for_task = app.clone();
+            match tauri::async_runtime::spawn_blocking(move || {
+                python_runner::run(&app_for_task, &code, &stdin)
+            })
+            .await
+            {
+                Ok(result) => ApiResponse::ok(result),
+                Err(err) => ApiResponse::err(500, format!("Gagal menjalankan runner Python: {err}")),
             }
         }
 

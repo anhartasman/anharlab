@@ -10,7 +10,7 @@ const desktopDir = path.resolve(scriptDir, "..");
 const repoRoot = path.resolve(desktopDir, "..");
 const distDir = path.resolve(desktopDir, "dist");
 
-const ENTRIES = ["index.html", "download.html", "assets", "golang", "java", "matematika"];
+const ENTRIES = ["index.html", "download.html", "assets", "golang", "java", "python", "matematika"];
 const SKIP_FILES = new Set([".DS_Store", "Thumbs.db", "server.py"]);
 const SKIP_EXT = /\.(md|pyc|pyo|map)$/i;
 

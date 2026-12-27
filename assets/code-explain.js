@@ -930,6 +930,335 @@
   }
 
   /* ======================================================================
+     PYTHON
+     ====================================================================== */
+
+  const PY_PACKAGES = {
+    math: "berisi fungsi matematika seperti sqrt (akar), pi, dan trigonometri",
+    random: "membuat angka acak, memilih item acak, atau mengacak urutan",
+    datetime: "bekerja dengan tanggal dan waktu (date, datetime, timedelta)",
+    os: "berinteraksi dengan sistem operasi, file, dan variabel lingkungan",
+    sys: "mengakses informasi dan pengaturan interpreter Python",
+    json: "membaca dan menulis data berformat JSON",
+    csv: "membaca dan menulis file tabel CSV",
+    collections: "menyediakan struktur data tambahan seperti Counter dan defaultdict",
+    time: "berhubungan dengan waktu dan jeda (sleep, time)",
+    pathlib: "mengelola path file dan folder dengan cara yang rapi"
+  };
+
+  const PY_METHODS = {
+    append: "menambahkan elemen baru ke akhir list",
+    insert: "menyisipkan elemen pada posisi indeks tertentu",
+    remove: "menghapus nilai pertama yang cocok dari list",
+    pop: "mengambil lalu menghapus elemen dari list/dictionary",
+    clear: "mengosongkan isi list/dictionary",
+    copy: "membuat salinan dangkal dari list/dictionary",
+    sort: "mengurutkan isi list secara langsung",
+    reverse: "membalik urutan isi list",
+    upper: "mengubah semua huruf menjadi kapital",
+    lower: "mengubah semua huruf menjadi kecil",
+    strip: "menghapus spasi atau karakter tertentu di awal dan akhir teks",
+    lstrip: "menghapus spasi di awal teks",
+    rstrip: "menghapus spasi di akhir teks",
+    title: "mengubah huruf pertama setiap kata menjadi kapital",
+    replace: "mengganti bagian teks dengan teks baru",
+    split: "memecah teks menjadi list berdasarkan pemisah",
+    join: "menggabungkan isi list menjadi satu teks",
+    find: "mencari posisi potongan teks (-1 jika tidak ditemukan)",
+    startswith: "mengecek apakah teks diawali potongan tertentu",
+    endswith: "mengecek apakah teks diakhiri potongan tertentu",
+    format: "memasukkan nilai ke dalam template teks",
+    keys: "mengambil semua key dari dictionary",
+    values: "mengambil semua value dari dictionary",
+    items: "mengambil pasangan key dan value untuk diulang",
+    get: "mengambil nilai key dengan aman (ada nilai cadangan jika tidak ada)",
+    update: "menambahkan atau mengganti banyak isi dictionary",
+    write: "menulis teks ke file",
+    read: "membaca seluruh isi file",
+    readlines: "membaca file menjadi list baris",
+    close: "menutup file",
+    randint: "menghasilkan bilangan bulat acak dalam rentang tertentu",
+    choice: "memilih satu elemen acak dari list",
+    shuffle: "mengacak urutan isi list",
+    sqrt: "menghitung akar kuadrat",
+    add: "menambahkan elemen ke set atau list",
+    getattr: "mengambil atribut dari object"
+  };
+
+  function stripPythonComment(line) {
+    let quote = null;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quote) {
+        if (c === "\\") i++;
+        else if (c === quote) quote = null;
+        continue;
+      }
+      if (c === '"' || c === "'") {
+        quote = c;
+        continue;
+      }
+      if (c === "#") return line.slice(0, i);
+    }
+    return line;
+  }
+
+  function explainPythonLine(lines, idx) {
+    const raw = lines[idx];
+    const tr = raw.trim();
+    if (!tr) return null;
+
+    if (tr.startsWith("#")) {
+      const content = tr.replace(/^#\s?/, "").trim();
+      return {
+        text: content
+          ? `Komentar: ${content} — hanya catatan untuk pembaca dan diabaikan oleh Python.`
+          : "Baris komentar kosong; diabaikan oleh Python.",
+        related: []
+      };
+    }
+    if (tr.startsWith('"""') || tr.startsWith("'''")) {
+      return {
+        text: "String panjang (biasanya docstring). Python menyimpannya sebagai teks penjelas; tidak mencetak apa pun kecuali dipakai di print().",
+        related: []
+      };
+    }
+
+    const t = stripPythonComment(tr).trim();
+    if (!t) return null;
+    let m;
+
+    // import
+    if ((m = t.match(/^import\s+([A-Za-z_][\w.]*)(?:\s+as\s+(\w+))?$/))) {
+      const modName = m[1];
+      const root = modName.split(".")[0];
+      const purpose = PY_PACKAGES[root] || `modul ${code(modName, 35)} dari standard library atau package lain`;
+      return {
+        text: `Mengimpor modul ${code(modName, 35)}${m[2] ? ` dengan nama panggilan ${code(m[2], 25)}` : ""} — ${purpose}.${m[2] ? ` Setelah ini modul dipanggil dengan nama ${code(m[2], 25)}.` : ` Setelah ini isinya dipanggil dengan awalan ${code(root + ".", 25)}, misalnya ${code(root + ".fungsi()", 35)}.`}`,
+        related: []
+      };
+    }
+    if ((m = t.match(/^from\s+([A-Za-z_][\w.]*)\s+import\s+(.+)$/))) {
+      const modName = m[1];
+      const names = m[2].trim();
+      const root = modName.split(".")[0];
+      const purpose = PY_PACKAGES[root] || `modul ${code(modName, 35)}`;
+      return {
+        text: `Mengambil ${code(names, 55)} langsung dari modul ${code(modName, 35)} (${purpose}). Nama yang diimpor bisa langsung dipakai tanpa awalan nama modul.`,
+        related: []
+      };
+    }
+
+    // def / class
+    if ((m = t.match(/^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$/))) {
+      const name = m[1];
+      const params = m[2].trim();
+      let paramText = "tanpa parameter";
+      if (params) {
+        const hasDefault = params.includes("=");
+        const hasVarargs = params.includes("*");
+        paramText = `dengan parameter ${code(params, 55)}`;
+        if (hasDefault) paramText += " (ada parameter yang punya nilai bawaan)";
+        if (hasVarargs) paramText += " (tanda * menampung jumlah argumen bebas)";
+      }
+      return {
+        text: `Mendefinisikan fungsi ${code(name, 30)} ${paramText}. Isi fungsi ditulis menjorok ke dalam 4 spasi dan baru dijalankan saat fungsi dipanggil, misalnya ${code(name + "(...)", 35)}.`,
+        related: []
+      };
+    }
+    if ((m = t.match(/^class\s+([A-Za-z_]\w*)(?:\s*\(([^)]*)\))?\s*:$/))) {
+      return {
+        text: `Mendefinisikan class ${code(m[1], 35)}${m[2] ? ` yang mewarisi ${code(m[2], 30)}` : ""}: cetakan untuk membuat object dengan atribut dan method sendiri.`,
+        related: []
+      };
+    }
+
+    // return / break / continue / pass / raise
+    if ((m = t.match(/^return\b\s*(.*)$/))) {
+      const value = m[1].trim();
+      if (!value) return { text: "Keluar dari fungsi saat ini tanpa membawa nilai (mengembalikan None).", related: [] };
+      return {
+        text: `Mengembalikan nilai ${code(value, 70)} kepada pemanggil fungsi, lalu langsung keluar dari fungsi ini. Sisa baris di dalam fungsi tidak dijalankan.`,
+        related: []
+      };
+    }
+    if (/^break\b/.test(t)) return { text: "Perintah break: langsung menghentikan loop (for/while) terdekat dan keluar dari loop.", related: [] };
+    if (/^continue\b/.test(t)) return { text: "Perintah continue: melewati sisa perintah di putaran ini dan langsung lanjut ke putaran berikutnya.", related: [] };
+    if (/^pass\b/.test(t)) return { text: "Perintah pass tidak melakukan apa-apa. Dipakai sebagai penanda sementara agar blok kode yang belum selesai tetap valid.", related: [] };
+    if ((m = t.match(/^raise\s+(.+)$/))) return { text: `Melempar error ${code(m[1], 65)} secara sengaja. Error ini bisa ditangkap oleh blok try/except di sekitarnya.`, related: [] };
+
+    // if / elif / else
+    if ((m = t.match(/^if\s+(.+?)\s*:$/))) {
+      const cond = m[1].trim();
+      if (cond === '__name__ == "__main__"' || cond === "__name__ == '__main__'") {
+        return { text: "Memeriksa apakah file ini dijalankan langsung sebagai program utama (bukan diimpor dari file lain). Kode di dalam blok ini hanya berjalan saat file dijalankan langsung.", related: [] };
+      }
+      return { text: `Membuka blok ${code("if")}: periksa kondisi ${code(cond, 75)}. Jika hasilnya ${code("True")}, baris-baris yang menjorok di bawahnya dijalankan; jika ${code("False")}, blok dilewati.`, related: [] };
+    }
+    if ((m = t.match(/^elif\s+(.+?)\s*:$/))) {
+      return { text: `Blok ${code("elif")} (else if): hanya diperiksa jika kondisi if/elif sebelumnya ${code("False")}. Jika kondisi ${code(m[1].trim(), 70)} bernilai ${code("True")}, jalankan blok ini.`, related: [] };
+    }
+    if (/^else\s*:$/.test(t)) {
+      return { text: `Blok ${code("else")}: dijalankan jika semua kondisi if/elif sebelumnya bernilai ${code("False")}.`, related: [] };
+    }
+
+    // for
+    if ((m = t.match(/^for\s+(.+?)\s+in\s+(.+?)\s*:$/))) {
+      const vars = m[1].trim().replace(/\s+/g, " ");
+      const iterable = m[2].trim();
+      if (/^range\s*\(/.test(iterable)) {
+        const argsRaw = iterable.replace(/^range\s*\(/, "").replace(/\)$/, "").trim();
+        return {
+          text: `Mengulang blok di bawahnya untuk setiap angka dari ${code(iterable, 55)}. Variabel ${code(vars, 25)} berisi angka putaran saat ini. Ingat: angka batas akhir range tidak ikut, jadi ${code("range(1, 4)", 30)} menghasilkan 1, 2, 3.`,
+          related: []
+        };
+      }
+      if (/^enumerate\s*\(/.test(iterable)) {
+        return {
+          text: `Mengulang setiap elemen ${code(iterable, 60)} sambil memberi nomor urut. Variabel ${code(vars, 30)} menerima nomor dan nilai elemennya; start=1 membuat penomoran dimulai dari 1.`,
+          related: []
+        };
+      }
+      if (/\.items\s*\(\s*\)$/.test(iterable)) {
+        return {
+          text: `Mengulang setiap pasangan key dan value dari dictionary ${code(iterable.replace(/\.items\s*\(\s*\)$/, ""), 50)}. Variabel ${code(vars, 30)} menerima key dan value pada setiap putaran.`,
+          related: []
+        };
+      }
+      return {
+        text: `Mengulang setiap elemen di ${code(iterable, 60)}. Di setiap putaran, variabel ${code(vars, 30)} diisi satu elemen, lalu blok yang menjorok di bawahnya dijalankan.`,
+        related: []
+      };
+    }
+
+    // while
+    if ((m = t.match(/^while\s+(.+?)\s*:$/))) {
+      return { text: `Loop ${code("while")}: blok di bawahnya diulang terus selama kondisi ${code(m[1].trim(), 70)} bernilai ${code("True")}. Pastikan ada perintah di dalam loop yang mengubah variabel kondisi agar tidak berulang selamanya.`, related: [] };
+    }
+
+    // try / except / finally
+    if (/^try\s*:$/.test(t)) return { text: "Membuka blok try: perintah di dalamnya dicoba dijalankan. Kalau terjadi error, Python akan mencari blok except yang cocok.", related: [] };
+    if ((m = t.match(/^except(?:\s+([A-Za-z_][\w.]*(?:\s*\([^)]*\))?)(?:\s+as\s+(\w+))?)?\s*:$/))) {
+      const errName = m[1] ? m[1].trim() : "semua error";
+      return { text: `Menangkap error ${code(errName, 40)}${m[2] ? ` dan menyimpannya di variabel ${code(m[2], 25)}` : ""}. Kalau error itu terjadi di blok try, program melompat ke sini alih-alih berhenti.`, related: [] };
+    }
+    if (/^finally\s*:$/.test(t)) return { text: `Blok ${code("finally")} selalu dijalankan setelah try/except selesai, baik terjadi error maupun tidak. Cocok untuk membersihkan sumber daya.`, related: [] };
+
+    // with open
+    if ((m = t.match(/^with\s+open\s*\((.+?)\)\s+as\s+([A-Za-z_]\w*)\s*:$/))) {
+      const args = m[1].trim();
+      const fileName = (args.match(/^["']([^"']+)["']/) || [])[1] || args;
+      const mode = /["']w["']/.test(args) ? "menulis (mode w, isi lama ditimpa)" : /["']a["']/.test(args) ? "menambah di akhir file (mode a)" : "membaca (mode r)";
+      return {
+        text: `Membuka file ${code(fileName, 40)} untuk ${mode}, lalu memberi nama ${code(m[2], 25)} di dalam blok. Kata kunci ${code("with")} memastikan file otomatis ditutup setelah blok selesai.`,
+        related: []
+      };
+    }
+
+    // print
+    if ((m = t.match(/^print\s*\((.*)\)$/))) {
+      const args = m[1].trim();
+      if (!args) return { text: "Mencetak baris kosong (pindah baris).", related: [] };
+      let extra = "";
+      if (/sep\s*=/.test(args)) extra += " Parameter sep mengganti pemisah antar nilai (bawaannya spasi).";
+      if (/end\s*=/.test(args)) extra += " Parameter end mengganti akhir baris (bawaannya newline).";
+      if (/\bf["']/.test(args)) extra += " Teks diawali f berarti f-string: nilai di dalam kurung kurawal ikut dihitung dan disisipkan.";
+      return {
+        text: `Mencetak ${code(args, 80)} ke layar. Kalau ada beberapa nilai dipisahkan koma, Python memberi spasi di antaranya lalu pindah baris.${extra}`,
+        related: []
+      };
+    }
+
+    // input langsung dalam assignment
+    if ((m = t.match(/^([A-Za-z_]\w*)\s*=\s*int\s*\(\s*input\s*\((.*)\)\s*\)$/))) {
+      return { text: `Menampilkan pertanyaan ${code(m[2].trim() || "input", 45)} lalu membaca ketikan pengguna, mengubahnya menjadi bilangan bulat dengan ${code("int()", 20)}, dan menyimpannya ke variabel ${code(m[1], 30)}.`, related: [] };
+    }
+    if ((m = t.match(/^([A-Za-z_]\w*)\s*=\s*float\s*\(\s*input\s*\((.*)\)\s*\)$/))) {
+      return { text: `Menampilkan pertanyaan ${code(m[2].trim() || "input", 45)} lalu membaca ketikan pengguna, mengubahnya menjadi bilangan desimal dengan ${code("float()", 20)}, dan menyimpannya ke variabel ${code(m[1], 30)}.`, related: [] };
+    }
+    if ((m = t.match(/^([A-Za-z_]\w*)\s*=\s*input\s*\((.*)\)$/))) {
+      return { text: `Menampilkan pertanyaan ${code(m[2].trim() || "input", 45)} lalu menunggu pengguna mengetik jawaban. Hasil input selalu berupa teks (str) dan disimpan ke variabel ${code(m[1], 30)}.`, related: [] };
+    }
+
+    // del
+    if ((m = t.match(/^del\s+(.+)$/))) {
+      return { text: `Menghapus ${code(m[1].trim(), 50)} (bisa variabel, elemen list, atau key dictionary). Setelah dihapus, nama/key itu tidak bisa diakses lagi.`, related: [] };
+    }
+
+    // augmented assignment
+    if ((m = t.match(/^([A-Za-z_][\w.[\]"']*)\s*(\+=|-=|\*=|\/=|%=|\/\/=|\*\*=)\s*(.+)$/))) {
+      const ops = { "+=": "menambahkan", "-=": "mengurangi", "*=": "mengalikan", "/=": "membagi", "%=": "mengambil sisa bagi", "//=": "membagi bulat", "**=": "memangkatkan" };
+      return { text: `Operator ${code(m[2], 12)} ${ops[m[2]] || "mengubah"} nilai ${code(m[1], 35)} dengan ${code(m[3].trim(), 55)}. Bentuk ini singkatan dari ${code(`${m[1]} = ${m[1]} ${m[2].slice(0, -1)} ${m[3].trim()}`, 60)}.`, related: [] };
+    }
+
+    // assignment
+    if ((m = t.match(/^([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*=\s*(.+)$/)) && !/^=/.test(m[2])) {
+      const lhs = m[1].replace(/\s+/g, " ");
+      const rhs = m[2].trim();
+      if (/^input\s*\(/.test(rhs)) {
+        return { text: `Membaca ketikan pengguna dengan ${code(rhs, 60)} lalu menyimpannya ke variabel ${code(lhs, 30)} sebagai teks (str).`, related: [] };
+      }
+      if (/^["']/.test(rhs)) {
+        return { text: `Menyimpan teks ${code(rhs, 65)} ke variabel ${code(lhs, 30)}. Teks diapit tanda kutip dan bertipe str.`, related: [] };
+      }
+      if (/^f["']/.test(rhs)) {
+        return { text: `Menyusun teks dengan f-string ${code(rhs, 65)}: nilai di dalam kurung kurawal dihitung dan disisipkan ke teks, lalu hasilnya disimpan ke ${code(lhs, 30)}.`, related: [] };
+      }
+      if (/^-?\d+(\.\d+)?$/.test(rhs)) {
+        return { text: `Menyimpan angka ${code(rhs, 30)} ke variabel ${code(lhs, 30)}. Angka tanpa titik desimal bertipe int; yang memakai titik bertipe float.`, related: [] };
+      }
+      if (/^\[/.test(rhs)) return { text: `Membuat list ${code(rhs, 65)} dan menyimpannya ke variabel ${code(lhs, 30)}. List bisa berisi banyak nilai dalam urutan tertentu.`, related: [] };
+      if (/^\{/.test(rhs)) return { text: `Membuat dictionary ${code(rhs, 65)} berisi pasangan key-value, lalu menyimpannya ke variabel ${code(lhs, 30)}.`, related: [] };
+      return { text: `Menyimpan hasil ${code(rhs, 70)} ke variabel ${code(lhs, 30)}. Python menghitung sisi kanan lebih dulu, baru menyimpannya ke variabel di kiri.`, related: [] };
+    }
+
+    // assignment ke elemen list/dictionary
+    if ((m = t.match(/^([A-Za-z_]\w*\[[^\]]+\](?:\.[A-Za-z_]\w*)*)\s*=\s*(.+)$/))) {
+      return { text: `Mengisi elemen ${code(m[1], 45)} dengan nilai ${code(m[2].trim(), 60)}. Untuk dictionary, key baru otomatis ditambahkan; untuk list, indeks harus sudah ada.`, related: [] };
+    }
+
+    // method call statement
+    if ((m = t.match(/^([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\.([A-Za-z_]\w*)\s*\((.*)\)$/))) {
+      const obj = m[1];
+      const method = m[2];
+      const args = m[3].trim();
+      const desc = PY_METHODS[method];
+      return {
+        text: desc
+          ? `Memanggil method ${code(method, 25)} pada ${code(obj, 35)}${args ? ` dengan argumen ${code(args, 50)}` : ""}: ${desc}.`
+          : `Memanggil method ${code(method, 25)} pada ${code(obj, 35)}${args ? ` dengan argumen ${code(args, 50)}` : ""}. Method bekerja memakai data milik ${code(obj, 35)}.`,
+        related: []
+      };
+    }
+
+    // pasangan key: value di dalam dictionary literal
+    if ((m = t.match(/^("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z_]\w*)\s*:\s*(.+?),?\s*$/))) {
+      return { text: `Pasangan key-value pada dictionary: key ${code(m[1], 35)} berisi nilai ${code(m[2].replace(/,$/, ""), 55)}.`, related: [] };
+    }
+    if (/^[}\])],?$/.test(t)) {
+      return { text: `Menutup literal data (kurung kurawal, siku, atau kurung) yang dibuka di baris-baris sebelumnya.`, related: [] };
+    }
+
+    // fungsi bawaan / pemanggilan fungsi sebagai perintah
+    if ((m = t.match(/^([A-Za-z_]\w*)\s*\((.*)\)$/))) {
+      const name = m[1];
+      const args = m[2].trim();
+      if (name === "input") return { text: `Menampilkan pertanyaan ${code(args || "input", 45)} dan menunggu pengguna mengetik jawaban. Hasil input selalu berupa teks.`, related: [] };
+      if (name === "len") return { text: `Menghitung jumlah elemen/karakter dari ${code(args, 50)} dengan fungsi len().`, related: [] };
+      if (name === "int" || name === "float" || name === "str") return { text: `Mengubah nilai ${code(args, 50)} menjadi tipe ${code(name, 15)} memakai fungsi ${code(name + "()", 20)}.`, related: [] };
+      if (name === "sorted") return { text: `Mengembalikan salinan list ${code(args, 55)} yang sudah diurutkan tanpa mengubah list aslinya.`, related: [] };
+      if (name === "range") return { text: `Membuat deret angka ${code("range(" + args + ")", 50)} yang bisa dipakai di loop for. Angka batas akhir tidak ikut.`, related: [] };
+      return { text: `Memanggil fungsi ${code(name, 30)}${args ? ` dengan argumen ${code(args, 55)}` : ""}. Program masuk ke fungsi itu, menjalankan isinya, lalu melanjutkan baris berikutnya.`, related: [] };
+    }
+
+    // fallback
+    return {
+      text: `Baris ini menjalankan perintah ${code(t, 82)}. Perhatikan titik dua di akhir blok dan indentasi 4 spasi untuk baris-baris di dalam blok.`,
+      related: []
+    };
+  }
+
+  /* ======================================================================
      API publik
      ====================================================================== */
 
@@ -948,7 +1277,7 @@
       }
       let explanation = null;
       try {
-        explanation = lang === "java" ? explainJavaLine(lines, idx) : explainGoLine(lines, idx);
+        explanation = lang === "python" ? explainPythonLine(lines, idx) : lang === "java" ? explainJavaLine(lines, idx) : explainGoLine(lines, idx);
       } catch (err) {
         explanation = null;
       }

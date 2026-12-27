@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anhar Lab — Belajar Interaktif</title>
-<meta name="description" content="Anhar Lab: web pendidikan interaktif berbahasa Indonesia. Materi Golang, Java Dasar, dan Matematika Dasar dengan alat peraga, praktikum, dan latihan.">
+<meta name="description" content="Anhar Lab: web pendidikan interaktif berbahasa Indonesia. Materi Golang, Java Dasar, Python Dasar, dan Matematika Dasar dengan alat peraga, praktikum, dan latihan.">
 <meta name="theme-color" content="#07111f" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
 <script>
@@ -75,9 +75,11 @@ h2{font:800 clamp(30px,4vw,44px)/1.1 var(--fh);margin:0 0 8px}
 .links a:hover{transform:translateY(-2px)}
 .go{--tint:rgba(0,173,216,.14);--tint2:rgba(0,173,216,.36);--deep:#7dd3fc;--on-deep:#04212b;--wm:rgba(125,211,252,.15)}
 .java{--tint:rgba(248,152,32,.14);--tint2:rgba(248,152,32,.36);--deep:#fdba74;--on-deep:#2a1504;--wm:rgba(253,186,116,.13)}
+.py{--tint:rgba(75,139,190,.16);--tint2:rgba(75,139,190,.42);--deep:#93c5fd;--on-deep:#08213a;--wm:rgba(147,197,253,.16)}
 .mtk{--tint:rgba(250,204,21,.13);--tint2:rgba(250,204,21,.36);--deep:#fcd34d;--on-deep:#2a1c03;--wm:rgba(253,230,138,.13)}
 html[data-theme="light"] .go{--tint:#e0f7fc;--tint2:#a5e8f7;--deep:#0b6e87;--on-deep:#fff;--wm:#cbeef7}
 html[data-theme="light"] .java{--tint:#ffedd5;--tint2:#fdba74;--deep:#c2410c;--on-deep:#fff;--wm:#fde2c4}
+html[data-theme="light"] .py{--tint:#e0f2fe;--tint2:#7dd3fc;--deep:#075985;--on-deep:#fff;--wm:#c9e9fc}
 html[data-theme="light"] .mtk{--tint:#fef3c7;--tint2:#fcd34d;--deep:#b45309;--on-deep:#fff;--wm:#fde9b5}
 .go .ic{background:linear-gradient(135deg,#00add8,#5dc9e2)}
 .go::after{content:"func main() {}";position:absolute;right:-10px;top:18px;font:700 13px var(--fm);color:var(--wm);transform:rotate(8deg);pointer-events:none}
@@ -85,6 +87,8 @@ html[data-theme="light"] .mtk{--tint:#fef3c7;--tint2:#fcd34d;--deep:#b45309;--on
 .mtk::after{content:"2 + 3 = 5";position:absolute;right:6px;top:18px;font:800 22px var(--fh);color:var(--wm);transform:rotate(8deg);pointer-events:none}
 .java .ic{background:linear-gradient(135deg,#f89820,#e76f00)}
 .java::after{content:"new Object()";position:absolute;right:-6px;top:18px;font:700 13px var(--fm);color:var(--wm);transform:rotate(8deg);pointer-events:none}
+.py .ic{background:linear-gradient(135deg,#4b8bbe,#ffd43b)}
+.py::after{content:"print(\"Halo!\")";position:absolute;right:-10px;top:18px;font:700 13px var(--fm);color:var(--wm);transform:rotate(8deg);pointer-events:none}
 .soon{border:2px dashed var(--line-2);background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);min-height:260px}
 .soon:hover{transform:none;box-shadow:none}
 .soon .ic{background:var(--surface-2);border:1px solid var(--line);transition:background-color .25s,border-color .25s}
@@ -126,16 +130,19 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
 
   <header class="hero">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <span class="badge"><b>3 kelas</b> Belajar sambil mencoba, bukan cuma membaca</span>
+    <span class="badge"><b>4 kelas</b> Belajar sambil mencoba, bukan cuma membaca</span>
     <h1>Belajar jadi <span class="g">seru</span><br>di Anhar Lab</h1>
-    <p class="sub">Web pendidikan interaktif berbahasa Indonesia. Materi, alat peraga, kuis, dan slide bisa dibuka di browser. Untuk menjalankan kode Go &amp; Java di web publik, gunakan aplikasi desktop Anhar Lab.</p>
+    <p class="sub">Web pendidikan interaktif berbahasa Indonesia. Materi, alat peraga, kuis, dan slide bisa dibuka di browser. Untuk menjalankan kode Go, Java &amp; Python di web publik, gunakan aplikasi desktop Anhar Lab.</p>
     <div class="cta">
       <a class="btn p" href="download.html">💻 Unduh Aplikasi Desktop</a>
       <a class="btn s" href="#kelas">Pilih kelas →</a>
+      <a class="btn s" href="python/">🐍 Langsung ke Python</a>
       <a class="btn s" href="matematika/">🧮 Langsung ke Matematika</a>
     </div>
     <div class="floaters">
+      <span class="fl">print("Halo, Python!")</span>
       <span class="fl">fmt.Println("Halo!")</span>
+      <span class="fl">for i in range(3): 🐍</span>
       <span class="fl">7 + 5 = 12</span>
       <span class="fl">for i := 0; i &lt; 3; i++</span>
       <span class="fl">47 &gt; 43 🐊</span>
@@ -172,6 +179,19 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
         <div class="links"><a class="m" href="java/slides.html">🎬 Mode Slide</a><a class="o" href="java/index.html">📚 Situs Materi</a></div>
       </article>
 
+      <article class="course py">
+        <div class="top"><span class="ic">🐍</span><div><h3>Python Dasar</h3><div class="lvl">Pemrograman · Ramah pemula sampai proyek mini</div></div></div>
+        <p>Belajar Python dari nol dengan analogi sehari-hari: variabel, input, percabangan, perulangan, fungsi, list, dictionary, string, error, file, modul, sampai proyek Buku Kas.</p>
+        <div class="stats"><span>13 materi</span><span>39 kuis</span><span>8 latihan</span><span>21 slide</span></div>
+        <ul class="feat">
+          <li>🧠 Penjelasan per baris + analogi yang ramah awam</li>
+          <li>▶️ Playground Python dengan input dan output asli</li>
+          <li>🎬 Mode slide interaktif: simulasi, kuis, praktikum</li>
+          <li>🏁 Proyek mini: aplikasi Buku Kas Sederhana</li>
+        </ul>
+        <div class="links"><a class="m" href="python/slides.html">🎬 Mode Slide</a><a class="o" href="python/index.html">📚 Situs Materi</a></div>
+      </article>
+
       <article class="course mtk">
         <div class="top"><span class="ic">🧮</span><div><h3>Matematika Dasar</h3><div class="lvl">Kelas 1 SD · Bilangan 0–99</div></div></div>
         <p>Penjumlahan, perbandingan, genap-ganjil, bentuk, pengukuran, nilai tempat, sampai soal cerita. Dibuat ramah anak dengan gambar dan suara.</p>
@@ -183,19 +203,14 @@ footer{padding:40px 0 50px;color:var(--muted);text-align:center;font-weight:600}
         </ul>
         <div class="links"><a class="m" href="matematika/">🚀 Mulai Belajar</a><a class="o" href="matematika/#/campuran">🎯 Kuis Campuran</a></div>
       </article>
-
-      <article class="course soon">
-        <span class="ic">✨</span>
-        <div><h3 style="font-size:24px">Kelas berikutnya</h3><p style="margin-top:8px">Materi baru akan muncul di sini.</p></div>
-      </article>
     </div>
   </section>
 
   <section id="cara">
     <h2>Cara pakai</h2>
-    <p class="sec-sub">Materi &amp; slide jalan di browser. Kode Go &amp; Java dijalankan lewat aplikasi desktop, atau lewat <code>server.py</code> di localhost.</p>
+    <p class="sec-sub">Materi &amp; slide jalan di browser. Kode Go, Java &amp; Python dijalankan lewat aplikasi desktop, atau lewat <code>server.py</code> di localhost.</p>
     <div class="how">
-      <div>💻<b>Browser vs aplikasi desktop</b><p>Di browser kamu bisa membaca materi, mencoba alat peraga, dan membuka slide. Untuk tombol <i>Jalankan</i> di kelas Golang dan Java, unduh <a href="download.html" style="color:var(--sky);font-weight:700">aplikasi desktop Anhar Lab</a> — kode dieksekusi di komputermu, tanpa server. Butuh Go SDK dan JDK 11+ untuk menjalankan kode.</p></div>
+      <div>💻<b>Browser vs aplikasi desktop</b><p>Di browser kamu bisa membaca materi, mencoba alat peraga, dan membuka slide. Untuk tombol <i>Jalankan</i> di kelas Golang, Java, dan Python, unduh <a href="download.html" style="color:var(--sky);font-weight:700">aplikasi desktop Anhar Lab</a> — kode dieksekusi di komputermu, tanpa server. Butuh Go SDK, JDK 11+, dan/atau Python 3 sesuai kelas yang dipakai.</p></div>
       <div>🧑‍🏫<b>Mengajar online</b><p>Bagikan layar, tekan <code>F</code> untuk layar penuh. Gunakan tab Materi, Praktikum, dan Latihan/Ujian secara berurutan.</p></div>
       <div>⌨️<b>Pintasan</b><p><code>←</code> <code>→</code> pindah materi, <code>1</code> <code>2</code> <code>3</code> pindah tab, <code>1</code>–<code>4</code> memilih jawaban saat latihan matematika.</p></div>
       <div>✏️<b>Alat mengajar</b><p>Dok di tepi layar: <code>D</code> coret layar, <code>L</code> laser, <code>W</code> papan tulis (khusus kelas matematika), <code>T</code> timer, <code>P</code> pilih peserta acak. <code>Esc</code> untuk menutup.</p></div>

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Anhar Lab local server (GopherLab + JavaLab).
+Anhar Lab local server (GopherLab + JavaLab + PythonLab).
 
 Serves the static site, proxies Go execution/formatting to the official
-Go Playground API, and runs Java code with the local JDK (javac + java,
-JDK 11+). No third-party dependencies required.
+Go Playground API, runs Java code with the local JDK (javac + java,
+JDK 11+), and runs Python code with the local Python 3 interpreter.
+No third-party dependencies required.
 
 Usage:
     python3 server.py
@@ -35,6 +36,7 @@ GO_FMT_URL = "https://go.dev/_/fmt"
 MAX_BODY = 128 * 1024
 REQUEST_TIMEOUT = 40
 JAVA_TIMEOUT = 15
+PYTHON_TIMEOUT = 15
 MAX_OUTPUT = 64 * 1024
 
 
@@ -117,6 +119,103 @@ def _decode(out) -> str:
     if isinstance(out, bytes):
         return out.decode("utf-8", "replace")
     return out
+
+
+def find_python() -> str | None:
+    """Cari interpreter Python 3: PYTHON_BIN, venv/ANHARLAB_PYTHON_HOME, lalu PATH."""
+    candidates = [os.environ.get("PYTHON_BIN")]
+    for var in ("ANHARLAB_PYTHON_HOME", "PYTHON_HOME"):
+        home = os.environ.get(var)
+        if home:
+            candidates.extend([
+                os.path.join(home, "bin", "python3"),
+                os.path.join(home, "bin", "python"),
+                os.path.join(home, "python.exe"),
+                os.path.join(home, "Scripts", "python.exe"),
+            ])
+    candidates.extend([sys.executable, shutil.which("python3"), shutil.which("python")])
+    for candidate in candidates:
+        if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+_python_info: dict | None = None
+
+
+def python_info() -> dict:
+    """Periksa sekali apakah Python 3 bisa dipakai (minimal 3.8)."""
+    global _python_info
+    if _python_info is not None:
+        return _python_info
+    path = find_python()
+    info = {"ok": False, "path": path, "version": "", "major": 0, "minor": 0}
+    if path:
+        try:
+            r = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=10)
+            text = (r.stdout or r.stderr).strip()
+            m = re.search(r"Python\s+(\d+)\.(\d+)(?:\.(\d+))?", text)
+            if m:
+                major, minor = int(m.group(1)), int(m.group(2))
+                info.update(
+                    ok=r.returncode == 0 and (major > 3 or (major == 3 and minor >= 8)),
+                    version=f"Python {m.group(0).split()[-1]}",
+                    major=major,
+                    minor=minor,
+                )
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    _python_info = info
+    return info
+
+
+def run_python(code: str, stdin: str = "") -> dict:
+    info = python_info()
+    if not info["ok"]:
+        return {"ok": False, "error": "Python 3 (minimal 3.8) tidak ditemukan di komputer ini."}
+    python = info["path"]
+    with tempfile.TemporaryDirectory(prefix="anharlab-python-") as tmp:
+        src = os.path.join(tmp, "main.py")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(code)
+        try:
+            r = subprocess.run(
+                [python, "-I", "-B", "-X", "utf8", src],
+                input=stdin,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=PYTHON_TIMEOUT,
+                cwd=tmp,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return {
+                "ok": False,
+                "stdout": _decode(exc.stdout)[:MAX_OUTPUT],
+                "stderr": "",
+                "errors": f"Program dihentikan: lebih dari {PYTHON_TIMEOUT} detik. "
+                          "Cek perulangan tanpa akhir atau input() yang menunggu ketikan.",
+                "exit": None,
+            }
+        stdout = (r.stdout or "")[:MAX_OUTPUT]
+        stderr = (r.stderr or "")[:MAX_OUTPUT].replace(tmp + os.sep, "").replace(tmp, "main.py")
+        if r.returncode != 0:
+            message = stderr.strip() or f"Program keluar dengan kode {r.returncode}."
+            return {
+                "ok": False,
+                "stdout": stdout,
+                "stderr": "",
+                "errors": message,
+                "exit": r.returncode,
+            }
+        return {
+            "ok": True,
+            "stdout": stdout,
+            "stderr": stderr,
+            "errors": "",
+            "exit": 0,
+        }
 
 
 def run_java(code: str, stdin: str = "") -> dict:
@@ -237,6 +336,10 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
             info = java_info()
             self.send_json({"ok": info["ok"], "service": "anharlab-java", "version": info["version"]})
             return
+        if path == "/api/python/health":
+            info = python_info()
+            self.send_json({"ok": info["ok"], "service": "anharlab-python", "version": info["version"]})
+            return
         if path == "/api/version":
             self.send_json({"ok": True, "version": "1.0.0"})
             return
@@ -250,6 +353,8 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
             self.handle_fmt()
         elif path == "/api/java/run":
             self.handle_java_run()
+        elif path == "/api/python/run":
+            self.handle_python_run()
         else:
             self.send_json({"ok": False, "error": "Endpoint tidak ditemukan."}, 404)
 
@@ -333,6 +438,26 @@ class GopherLabHandler(SimpleHTTPRequestHandler):
             return
         self.send_json(result)
 
+    def handle_python_run(self) -> None:
+        payload = self.read_json()
+        if payload is None:
+            return
+        code = payload.get("code", "")
+        stdin = payload.get("stdin", "") or ""
+        if not isinstance(code, str) or not code.strip():
+            self.send_json({"ok": False, "error": "Kode tidak boleh kosong."}, 400)
+            return
+        if not isinstance(stdin, str):
+            stdin = ""
+        if len(code.encode("utf-8")) > MAX_BODY:
+            self.send_json({"ok": False, "error": "Kode terlalu besar."}, 413)
+            return
+        result = run_python(code, stdin)
+        if result.get("error"):
+            self.send_json(result, 503)
+            return
+        self.send_json(result)
+
     def handle_fmt(self) -> None:
         payload = self.read_json()
         if payload is None:
@@ -389,6 +514,8 @@ def main() -> None:
     print("  Runner Go: aktif (via Go Playground API)")
     jinfo = java_info()
     print("  Runner Java: " + (f"aktif ({jinfo['version']})" if jinfo["ok"] else "tidak aktif (pasang JDK 11+)"))
+    pinfo = python_info()
+    print("  Runner Python: " + (f"aktif ({pinfo['version']})" if pinfo["ok"] else "tidak aktif (pasang Python 3)"))
     print("  Tekan Ctrl+C untuk berhenti.")
     print()
     try:
